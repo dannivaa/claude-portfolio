@@ -5,6 +5,10 @@
 - Plain CSS files with namespaced classes (cs- prefix for case study pages)
 - No Tailwind, no CSS Modules
 
+## Check before calling it done
+- `npm run build` must pass, then `npm run lint`.
+- Screenshot the changed page at 375, 768, 1024 and 1440 px. Look for overflow, clipped text and tiny phone frames.
+
 ## Breakpoints
 Always use exactly these three:
 - 1024px — tablet
