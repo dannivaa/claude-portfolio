@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- decorative scene assets */
 import { Check, RotateCw, Truck } from 'lucide-react';
 import { CardScene } from '@/components/home/scenes/CardScene';
+import { Surface } from '@/components/home/scenes/parts';
 import { EASE, shot, type Key, type Rect } from '@/components/home/scenes/shot';
 import type { Project } from '@/lib/projects';
 
@@ -9,7 +10,7 @@ import type { Project } from '@/lib/projects';
 // into the order as Order again, and that button shrinks into the truck of the next delivery.
 
 const T = shot('gf', 10.4);
-const { layer, show } = T;
+const { layer, show, surface } = T;
 
 const CARD: Rect = { x: 230, y: 150, w: 740, h: 375, rad: 36 };
 const SHEET: Rect = { x: 290, y: 36, w: 620, h: 603, rad: 40 };
@@ -24,11 +25,9 @@ const AGAIN_TAP = 8.4;
 const RESTART = 8.85; // Order again to the next delivery
 const HIDDEN = 8.9;
 
-const DRIVES = [
-  [0.45, 1],
-  [1.15, 1.7],
-  [1.9, 2.55],
-];
+/* One uninterrupted drive; PASS is when the truck rolls over each stop on the way */
+const DRIVE: [number, number] = [0.4, 2.6];
+const PASS = [1.16, 1.55, 2.32];
 
 const camera = layer({ s: 1, y: 0 }, [
   [0.4, 2.6, { s: 1.05 }, EASE.glide],
@@ -43,24 +42,25 @@ const light = layer({ x: -170, s: 1 }, [
   [RESTART, 10, { x: -170, s: 1 }, EASE.glide],
 ]);
 
-const surface = layer(CARD, [[UNFOLD, 3.9, SHEET, EASE.morph], [FOLD, 7.6, CARD, EASE.morph]]);
+const card = surface(CARD, [[UNFOLD, 3.9, SHEET, EASE.morph], [FOLD, 7.6, CARD, EASE.morph]]);
 
 /* One orange object: truck, Done, Order again, truck */
-const orange = layer(truckAt(0), [
-  ...DRIVES.map(([a, b], i): Key => [a, b, truckAt(i + 1), EASE.inOut]),
+const orange = surface(truckAt(0), [
+  [...DRIVE, truckAt(3), EASE.drive],
   [UNFOLD, 3.9, DONE, EASE.morph],
   [FOLD, 7.6, AGAIN, EASE.morph],
   [RESTART, 9.6, truckAt(0), EASE.morph],
 ]);
 const orangeShadow = layer({ o: 0 }, [[UNFOLD, 3.9, { o: 1 }], [RESTART, 9.3, { o: 0 }]]);
 const truckX = layer({ x: 0, o: 1 }, [
-  ...DRIVES.map(([a, b], i): Key => [a, b, { x: STEP * (i + 1) }, EASE.inOut]),
+  [...DRIVE, { x: STEP * 3 }, EASE.drive],
   [2.98, 3.1, { o: 0 }, EASE.fade],
   [5, 5.01, { x: 0 }, EASE.linear],
   [9.3, 9.5, { o: 1 }],
 ]);
 const truckLean = layer({ r: 0, s: 1 }, [
-  ...DRIVES.flatMap(([a, b]): Key[] => [[a, a + 0.2, { r: -9 }], [b - 0.15, b + 0.14, { r: 0 }, EASE.pop]]),
+  [0.4, 0.85, { r: -8 }, EASE.glide],
+  [1.95, 2.75, { r: 0 }, EASE.morph],
   [5, 5.01, { s: 0.5 }, EASE.linear],
   [9.3, 9.8, { s: 1 }, EASE.pop],
 ]);
@@ -80,9 +80,9 @@ const delivered = layer({ o: 0, y: 14, s: 1 }, [
   [8.95, 9.12, { o: 0, y: -14 }],
 ], { reset: 9.5 });
 const track = layer({ o: 1 }, [[3, 3.14, { o: 0 }, EASE.fade], [9.05, 9.45, { o: 1 }]]);
-const fill = layer({ sx: 0.001 }, DRIVES.map(([a, b], i): Key => [a, b, { sx: (i + 1) / 3 }, EASE.inOut]), { reset: 5, origin: '0 50%' });
-const nodes = DRIVES.map(([, b]) => layer({ s: 0.4, o: 0 }, [[b - 0.1, b + 0.3, { s: 1, o: 1 }, EASE.pop]], { reset: 5 }));
-const names = DRIVES.map(([, b]) => layer({ o: 0.5 }, [[b - 0.1, b + 0.15, { o: 1 }]], { reset: 5 }));
+const fill = layer({ sx: 0.001 }, [[...DRIVE, { sx: 1 }, EASE.drive]], { reset: 5, origin: '0 50%' });
+const nodes = PASS.map((b) => layer({ s: 0.4, o: 0 }, [[b - 0.1, b + 0.3, { s: 1, o: 1 }, EASE.pop]], { reset: 5 }));
+const names = PASS.map((b) => layer({ o: 0.5 }, [[b - 0.1, b + 0.15, { o: 1 }]], { reset: 5 }));
 const eta = layer({ o: 1, y: 0 }, [[2.42, 2.6, { o: 0, y: -10 }], [5, 5.01, { y: 10 }, EASE.linear], [9.15, 9.5, { o: 1, y: 0 }]]);
 const arrived = layer({ o: 0, y: 10 }, [[2.5, 2.8, { o: 1, y: 0 }], [3, 3.14, { o: 0 }, EASE.fade]], { reset: 5 });
 const dishes = [0, 1, 2].map((i) =>
@@ -156,7 +156,7 @@ export function GudFoodScene({ project, label }: { project: Project; label: stri
     <CardScene label={label} stage={project.stage} css={T.css()} className="gs">
       <div className="shot-light" style={light} />
       <div className="shot-fill" style={camera}>
-        <div className="shot-surface gs-surface" style={surface} />
+        <Surface className="gs-surface" parts={card} />
 
         <img className="shot-at gs-logo" style={logo} src="/images/motion/hanh.png" alt="" />
         <div className="gs-heading" style={heading}>
@@ -229,9 +229,7 @@ export function GudFoodScene({ project, label }: { project: Project; label: stri
 
         <div className="shot-fill" style={pressDone}>
           <div className="shot-fill" style={pressAgain}>
-            <div className="shot-surface gs-orange" style={orange}>
-              <div className="gs-orange-shadow" style={orangeShadow} />
-            </div>
+            <Surface className="gs-orange" parts={orange} shadeStyle={orangeShadow} />
             <span className="gs-label gs-label--done" style={doneLabel}>
               Done
             </span>

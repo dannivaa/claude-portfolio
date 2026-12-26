@@ -1,127 +1,111 @@
 import type { CSSProperties } from 'react';
+import { Check, GraduationCap, Hourglass } from 'lucide-react';
 import { CardScene } from '@/components/home/scenes/CardScene';
+import { Surface } from '@/components/home/scenes/parts';
 import { EASE, shot, type Key, type Rect } from '@/components/home/scenes/shot';
 import type { Project } from '@/lib/projects';
 
-// Skvot: the countdown is the lead. The task with a deadline floods the frame with its clock,
-// the clock settles into the task, and Extend deadline floods it again while the hours roll
-// from 08 to 32. Hard edges and black outlines come from the app's own interface.
+// Skvot: the row with a deadline lifts out of the week's roadmap in the app's black outline and
+// opens into the task, carrying its timer into the header. Extend deadline answers inside the
+// button, the timer turns over from 08 to 32 hours, and the task folds back into its row.
 
-const T = shot('sk', 9.6);
-const { layer, show } = T;
+const T = shot('sk', 9);
+const { layer, show, surface } = T;
 
-const ROW: Rect = { x: 274, y: 226, w: 652, h: 122, rad: 0 };
-const FULL: Rect = { x: -40, y: -40, w: 1280, h: 755, rad: 0 };
-const TASK: Rect = { x: 230, y: 38, w: 740, h: 599, rad: 0 };
-const BUTTON: Rect = { x: 266, y: 532, w: 668, h: 76, rad: 0 };
+const ROW: Rect = { x: 266, y: 236, w: 668, h: 116, rad: 0 };
+const TASK: Rect = { x: 250, y: 40, w: 700, h: 595, rad: 32 };
+const inside = (r: Rect, by: number): Rect => ({ x: r.x + by, y: r.y + by, w: r.w - 2 * by, h: r.h - 2 * by, rad: r.rad });
 
-const FLOOD = 1; // row to clock
-const OPEN = 2.9; // clock to task
-const EXTEND = 5.65; // button to clock
-const LAND = 7.75; // clock back to the row
-const COVERED = 7.4;
-
-/* The clock is one element throughout, authored at full size and scaled down */
-const DIGIT = 330;
-const clock = layer({ x: 768, y: 264, s: 0.13, o: 1 }, [
-  [FLOOD, 1.75, { x: 84, y: 128, s: 1 }, EASE.morph],
-  [OPEN, 3.65, { x: 766, y: 62, s: 0.162 }, EASE.morph],
-  [EXTEND, 6.35, { x: 84, y: 128, s: 1 }, EASE.morph],
-  [LAND, 8.45, { x: 768, y: 264, s: 0.13 }, EASE.settle],
-  [8.5, 8.65, { o: 0 }, EASE.fade],
-  [8.85, 9.1, { o: 1 }, EASE.fade],
-]);
-const clockRed = layer({ o: 1 }, [[EXTEND, 5.95, { o: 0 }, EASE.fade]], { reset: 8.7 });
-const clockWhite = layer({ o: 0 }, [[EXTEND, 5.95, { o: 1 }, EASE.fade]], { reset: 8.7 });
-const hourTens = layer({ y: 0 }, [[6.2, 7.05, { y: -3 * DIGIT }, EASE.settle]], { reset: 8.7 });
-const hourOnes = layer({ y: 0 }, [[6.1, 7.15, { y: -4 * DIGIT }, EASE.settle]], { reset: 8.7 });
-const seconds = layer({ y: 0 }, [2, 3, 4, 5, 6, 7, 8].map((t, i): Key => [t, t + 0.22, { y: -DIGIT * (i + 1) }]), { reset: 8.7 });
+const TAP = 0.88;
+const OPEN = 1.02; // row to task
+const EXTEND = 4.75;
+const RETURN = 6.75; // task back to the row
+const REWIND = 8.15; // the timer goes back to 08 for the next loop
+const HIDDEN = 7.6;
 
 const camera = layer({ s: 1 }, [
-  [1.8, 2.85, { s: 1.04 }, EASE.glide],
-  [OPEN, 3.65, { s: 1 }, EASE.settle],
-  [4.4, 5.5, { s: 1.03 }, EASE.glide],
-  [6.4, 7.7, { s: 1.07 }, EASE.glide],
-  [LAND, 8.5, { s: 1 }, EASE.settle],
+  [OPEN, 1.9, { s: 1.03 }, EASE.settle],
+  [4.1, 5.5, { s: 1.06 }, EASE.glide],
+  [RETURN, 7.8, { s: 1 }, EASE.settle],
 ]);
-const light = layer({ x: 0, y: 0 }, [[2.9, 5, { x: 180, y: 60 }, EASE.glide], [7.7, 9.2, { x: 0, y: 0 }, EASE.glide]]);
+const pressRow = T.press([TAP], 0.985, '600px 294px');
 
-/* Roadmap */
-const road = layer({ s: 1, o: 1, y: 0 }, [
-  [2, 2.01, { s: 0.84, o: 0.4, y: -40 }, EASE.linear],
-  [LAND, 8.55, { s: 1, o: 1, y: 0 }, EASE.settle],
+/* The outline is a black surface with a white one just inside it; it thins out as the task opens */
+const outline = surface(ROW, [
+  [OPEN, 1.8, TASK, EASE.morph],
+  [RETURN, 7.55, ROW, EASE.settle],
 ]);
-const pressRow = T.press([0.88], 0.98, '600px 287px');
-const surface = layer({ ...ROW, o: 1 }, [
-  [FLOOD, 1.75, FULL, EASE.morph],
-  [OPEN, 3.65, TASK, EASE.morph],
-  [COVERED, COVERED + 0.01, { ...ROW, o: 0 }, EASE.linear],
-  [8.6, 8.61, { o: 1 }, EASE.linear],
+const paper = surface(inside(ROW, 3), [
+  [OPEN, 1.8, TASK, EASE.morph],
+  [RETURN, 7.55, inside(ROW, 3), EASE.settle],
 ]);
-const paper = layer({ o: 0 }, [[OPEN + 0.05, 3.35, { o: 1 }, EASE.fade]], { reset: COVERED });
-const rowText = layer({ o: 1, x: 0 }, [[0.98, 1.1, { o: 0 }, EASE.fade], [2, 2.01, { x: -14 }, EASE.linear], [8.45, 8.85, { o: 1, x: 0 }]]);
+const lifted = layer({ o: 0 }, [[TAP - 0.06, TAP + 0.06, { o: 1 }, EASE.fade], [7.6, 7.9, { o: 0 }, EASE.fade]]);
+const shadow = layer({ o: 0 }, [[OPEN, 1.7, { o: 1 }], [RETURN, 7.4, { o: 0 }]]);
 
-const caption = show(1.42, 2.84, 26);
+/* Carried from the row into the header */
+const icon = layer({ x: 290, y: 258 }, [
+  [OPEN, 1.8, { x: 744, y: 69 }, EASE.morph],
+  [RETURN, 7.55, { x: 290, y: 258 }, EASE.settle],
+]);
+const timer = layer({ x: 730, y: 257 }, [
+  [OPEN, 1.8, { y: 71 }, EASE.morph],
+  [RETURN, 7.55, { y: 257 }, EASE.settle],
+]);
+const before = layer({ o: 1, y: 0 }, [[EXTEND + 0.3, EXTEND + 0.6, { o: 0, y: -22 }], [7, 7.01, { y: 0 }, EASE.linear], [REWIND, REWIND + 0.4, { o: 1 }, EASE.fade]]);
+const after = layer({ o: 0, y: 22 }, [[EXTEND + 0.38, EXTEND + 0.8, { o: 1, y: 0 }], [REWIND, REWIND + 0.4, { o: 0 }, EASE.fade]], { reset: 8.7 });
+// Seconds change on the beat, without rolling, the way a digital clock does
+const seconds = layer({ y: 0 }, [1, 2, 3, 4, 5, 6, 7].map((t, i): Key => [t, t + 0.01, { y: -32 * (i + 1) }, EASE.linear]), { reset: 8.58 });
+
+const rowText = layer({ o: 1 }, [[OPEN, OPEN + 0.14, { o: 0 }, EASE.fade], [7.08, 7.38, { o: 1 }, EASE.fade]]);
+const due = layer({ o: 1 }, [[5, 5.01, { o: 0 }, EASE.linear], [REWIND, REWIND + 0.4, { o: 1 }, EASE.fade]]);
+const extended = layer({ o: 0 }, [[5, 5.01, { o: 1 }, EASE.linear], [REWIND, REWIND + 0.4, { o: 0 }, EASE.fade]]);
 
 /* Task */
-const head = show(3.12, EXTEND, 0);
-const titleIn = show(3.18, EXTEND);
-const segIn = show(3.26, EXTEND);
-const bodyIn = show(3.32, EXTEND);
-const thumb = layer({ x: 0 }, [[4.38, 4.85, { x: 334 }, EASE.morph]], { reset: COVERED });
-const lecture = layer({ o: 1, x: 0 }, [[4.36, 4.52, { o: 0, x: -30 }]], { reset: COVERED });
-const homework = layer({ o: 0, x: 40 }, [[4.44, 4.9, { o: 1, x: 0 }]], { reset: COVERED });
-const pressExtend = T.press([5.52], 0.96, '600px 570px');
-const button = layer({ ...BUTTON, y: BUTTON.y + 22, o: 0 }, [
-  [3.36, 3.9, { y: BUTTON.y, o: 1 }],
-  [EXTEND, 6.35, FULL, EASE.morph],
-  [LAND, 8.5, ROW, EASE.settle],
-  [8.62, 8.63, { o: 0 }, EASE.linear],
-], { reset: 9 });
-const buttonLabel = layer({ o: 0 }, [[3.45, 3.85, { o: 1 }], [EXTEND, 5.77, { o: 0 }, EASE.fade]]);
-const gained = layer({ o: 0, y: 40 }, [[6.62, 7.1, { o: 1, y: 0 }], [LAND - 0.06, 7.8, { o: 0 }, EASE.fade]], { reset: 8.5 });
+const head = show(1.16, RETURN, 10);
+const title = show(1.2, RETURN, 16);
+const tabs = show(1.26, RETURN, 16);
+const body = show(1.32, RETURN, 16);
+const action = show(1.38, RETURN, 16);
+const thumb = layer({ x: 0 }, [[3.02, 3.42, { x: 310 }, EASE.morph]], { reset: HIDDEN });
+const lecture = layer({ o: 1 }, [[3.02, 3.2, { o: 0 }, EASE.fade]], { reset: HIDDEN });
+const homework = layer({ o: 0, y: 12 }, [[3.14, 3.6, { o: 1, y: 0 }]], { reset: HIDDEN });
+const pressExtend = T.press([EXTEND - 0.1], 0.965);
+const ask = layer({ o: 1 }, [[EXTEND + 0.3, EXTEND + 0.31, { o: 0 }, EASE.linear]], { reset: HIDDEN });
+const answer = layer({ o: 0 }, [[EXTEND + 0.04, EXTEND + 0.28, { o: 1 }, EASE.fade]], { reset: HIDDEN });
 
 const touchX = layer({ x: 1040 }, [
-  [0.1, 0.8, { x: 640 }, EASE.glide],
-  [1.3, 2, { x: 1040 }, EASE.glide],
-  [3.5, 4.2, { x: 768 }, EASE.glide],
-  [4.8, 5.42, { x: 640 }, EASE.glide],
-  [6, 6.8, { x: 1040 }, EASE.glide],
+  [0.05, 0.8, { x: 640 }, EASE.glide],
+  [1.2, 1.9, { x: 1040 }, EASE.glide],
+  [2.2, 2.86, { x: 790 }, EASE.glide],
+  [3.9, 4.55, { x: 650 }, EASE.glide],
+  [5.1, 5.9, { x: 1040 }, EASE.glide],
 ]);
 const touchY = layer({ y: 740 }, [
-  [0.1, 0.8, { y: 300 }],
-  [1.3, 2, { y: 740 }],
-  [3.5, 4.2, { y: 240 }],
-  [4.8, 5.42, { y: 574 }],
-  [6, 6.8, { y: 740 }],
+  [0.05, 0.8, { y: 312 }],
+  [1.2, 1.9, { y: 740 }],
+  [2.2, 2.86, { y: 262 }],
+  [3.9, 4.55, { y: 580 }],
+  [5.1, 5.9, { y: 740 }],
 ]);
-const finger = T.press([0.88, 4.3, 5.52], 0.74, '0 0');
+const finger = T.press([TAP, 2.94, EXTEND - 0.1], 0.74, '0 0');
 
 const ROWS = [
-  { title: '67/ Online meeting with the client', time: '19:30 · 04.04' },
-  { title: '68/ Feedback session', time: '19:30 · 09.04' },
+  { title: '67/ Online meeting with the client', date: '04.04' },
+  { title: '68/ Feedback session', date: '09.04' },
 ];
+const SECONDS = ['27', '26', '25', '24', '23', '22', '21', '20'];
 
-function Clock({ className, style }: { className: string; style: CSSProperties }) {
-  const digit = (chars: string, run?: CSSProperties) => (
-    <span className="ks-digit">
-      <span style={run}>
-        {[...chars].map((c, i) => (
-          <i key={i}>{c}</i>
-        ))}
-      </span>
-    </span>
-  );
+function Timer({ hours, className, style }: { hours: string; className: string; style: CSSProperties }) {
   return (
-    <span className={`ks-clock ${className}`} style={style}>
-      {digit('0123', hourTens)}
-      {digit('89012', hourOnes)}
-      <b>:</b>
-      {digit('1')}
-      {digit('3')}
-      <b>:</b>
-      {digit('2')}
-      {digit('76543210', seconds)}
+    <span className={`ks-timer ${className}`} style={style}>
+      {hours}:13:
+      <span className="ks-seconds">
+        <span style={seconds}>
+          {SECONDS.map((s) => (
+            <i key={s}>{s}</i>
+          ))}
+        </span>
+      </span>
     </span>
   );
 }
@@ -129,9 +113,8 @@ function Clock({ className, style }: { className: string; style: CSSProperties }
 export function SkvotScene({ project, label }: { project: Project; label: string }) {
   return (
     <CardScene label={label} stage={project.stage} css={T.css()} className="ks">
-      <div className="shot-light" style={light} />
       <div className="shot-fill" style={camera}>
-        <div className="ks-road" style={road}>
+        <div className="ks-road">
           <p className="ks-h">This week</p>
           <div className="ks-chips">
             <span>All</span>
@@ -139,67 +122,76 @@ export function SkvotScene({ project, label }: { project: Project; label: string
             <span>System Game Designer</span>
           </div>
           {ROWS.map((row, i) => (
-            <div key={row.title} className="ks-row" style={{ top: 300 + i * 122 }}>
+            <div key={row.title} className="ks-row" style={{ top: 292 + i * 104 }}>
+              <GraduationCap size={34} strokeWidth={2} />
               <b>{row.title}</b>
               <small>Lecture</small>
-              <span>{row.time}</span>
+              <span>
+                19:30
+                <br />
+                {row.date}
+              </span>
             </div>
           ))}
         </div>
 
         <div className="shot-fill" style={pressRow}>
-          <div className="shot-surface ks-surface" style={surface}>
-            <div className="ks-paper" style={paper} />
+          <div className="shot-fill" style={lifted}>
+            <Surface className="ks-outline" parts={outline} shadeStyle={shadow} />
+            <Surface className="ks-paper" parts={paper} />
           </div>
           <div className="ks-first" style={rowText}>
             <b>66/ Prepare for a briefing with a real client</b>
-            <small>Deadline</small>
+            <small className="is-red" style={due}>
+              Deadline
+            </small>
+            <small style={extended}>Extended by 24 hours</small>
           </div>
         </div>
-        <p className="ks-caption" style={caption}>
-          66/ Prepare for a briefing with a real client
-        </p>
 
-        <span className="ks-back" style={head}>
-          ←
-        </span>
-        <p className="ks-title" style={titleIn}>
+        <div className="ks-head" style={head}>
+          <span className="ks-back">←</span>
+        </div>
+        <p className="ks-title" style={title}>
           66/ Prepare for a briefing with a real client
         </p>
-        <div className="ks-seg" style={segIn}>
+        <div className="ks-seg" style={tabs}>
           <span className="ks-thumb" style={thumb} />
           <span>Lecture</span>
           <span>Homework</span>
         </div>
-        <div className="ks-body" style={bodyIn}>
+        <div className="ks-body" style={body}>
           <div style={lecture}>
             <p>
-              <b>Lecture · 19:30, 02.04</b>
+              <b>Lecture, 02.04 at 19:30</b>
             </p>
             <p>How to run a first briefing with a real client: goals, questions and expectations.</p>
-            <p>— Recording, 1 h 24 min</p>
           </div>
           <div style={homework}>
             <p>
-              <b>Hi!</b> Your next homework: prepare questions for a briefing with a real client.
+              <b>Hi! Your next homework:</b> prepare questions for a briefing with a real client.
             </p>
-            <p>— Read the brief</p>
-            <p>— Prepare questions for the client meeting</p>
+            <p>
+              – Read the brief
+              <br />– Write down questions for the client
+            </p>
+          </div>
+        </div>
+        <div className="ks-action" style={action}>
+          <div className="ks-button" style={pressExtend}>
+            <span style={ask}>Extend deadline</span>
+            <span className="is-done" style={answer}>
+              <Check size={28} strokeWidth={3.25} /> Extended by 24 hours
+            </span>
           </div>
         </div>
 
-        <div className="shot-fill" style={pressExtend}>
-          <div className="shot-surface ks-button" style={button} />
-          <span className="ks-button-label" style={buttonLabel}>
-            Extend deadline
-          </span>
+        <div className="shot-at" style={icon}>
+          <Hourglass size={34} strokeWidth={2} />
         </div>
-        <p className="ks-gained" style={gained}>
-          Deadline +24 hours
-        </p>
-        <div className="shot-at" style={clock}>
-          <Clock className="is-red" style={clockRed} />
-          <Clock className="is-white" style={clockWhite} />
+        <div className="shot-at ks-clock" style={timer}>
+          <Timer hours="08" className="is-red" style={before} />
+          <Timer hours="32" className="is-new" style={after} />
         </div>
 
         <div className="shot-at" style={touchX}>

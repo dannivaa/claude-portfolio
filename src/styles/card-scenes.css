@@ -44,11 +44,20 @@
   transform-origin: 0 0;
 }
 
-/* The surfaces that morph. Empty and out of flow, so changing their size moves nothing else */
-.shot-surface {
+/* A morphing surface: flat pieces scaled into place, over a shadow that follows them */
+.shot-piece,
+.shot-shade {
   position: absolute;
   top: 0;
   left: 0;
+}
+
+.shot-piece {
+  background: var(--fill);
+}
+
+.shot-shade {
+  box-shadow: var(--shade, none);
 }
 
 .shot-light {
@@ -253,17 +262,8 @@
 }
 
 .qs-surface {
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgba(16, 24, 20, 0.1),
-    0 2px 8px rgba(16, 24, 20, 0.06);
-}
-
-.qs-shadow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 60px 110px -40px rgba(8, 64, 44, 0.6);
+  --fill: #fff;
+  --shade: 0 60px 110px -40px rgba(8, 64, 44, 0.6);
 }
 
 .qs-client,
@@ -577,10 +577,8 @@
 }
 
 .qs-go {
-  background: linear-gradient(#17ad77, #0c9160);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 24px 44px -20px rgba(10, 125, 83, 0.8);
+  --fill: #119e6b;
+  --shade: 0 24px 44px -20px rgba(10, 125, 83, 0.8);
 }
 
 .qs-go-label {
@@ -649,10 +647,8 @@
 }
 
 .gs-surface {
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgba(33, 33, 33, 0.05),
-    0 60px 110px -40px rgba(140, 60, 10, 0.55);
+  --fill: #fff;
+  --shade: 0 60px 110px -40px rgba(140, 60, 10, 0.55);
 }
 
 .gs-logo {
@@ -863,14 +859,8 @@
 }
 
 .gs-orange {
-  background: var(--gs-brand);
-}
-
-.gs-orange-shadow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 22px 36px -18px rgba(196, 64, 23, 0.75);
+  --fill: var(--gs-brand);
+  --shade: 0 22px 36px -18px rgba(196, 64, 23, 0.75);
 }
 
 .gs-label {
@@ -908,62 +898,85 @@
 }
 
 /* ── Skvot ── */
-/* Skvot's condensed display face, subset to Latin and Cyrillic */
-@font-face{font-family:'WM Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/oswald-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'WM Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/oswald-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'WM Oswald';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/oswald-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'WM Oswald';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/oswald-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Archivo stands in for the app's type. Its width axis covers both faces: the heavy condensed
+   headings and the wide bold labels. Latin subset, weights 700 to 900 */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(/fonts/archivo-latin.woff2) format('woff2');
+}
 
 .ks {
   --ks-red: #ff2424;
-  --ks-display: 'WM Oswald', var(--ff-geist), sans-serif;
+  --ks-mute: #808080;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   line-height: 1.3;
   color: #000;
 }
 
-.ks-road {
-  position: absolute;
-  left: 270px;
-  top: 48px;
-  width: 660px;
-  height: 548px;
-  border: 4px solid #000;
-  background: #fff;
+.ks i {
+  font-style: normal;
 }
 
 .ks-h,
 .ks-title,
-.ks-caption,
-.ks-gained {
-  font-family: var(--ks-display);
-  font-weight: 700;
+.ks-chips,
+.ks-seg,
+.ks-button {
+  font-family: 'Archivo', var(--ff-geist), sans-serif;
+  font-weight: 850;
+  font-stretch: 66%;
+  letter-spacing: 0.005em;
+  word-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.ks-row,
+.ks-first,
+.ks-clock {
+  font-family: 'Archivo', var(--ff-geist), sans-serif;
+  font-weight: 800;
+  font-stretch: 110%;
+  word-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ks-road {
+  position: absolute;
+  left: 250px;
+  top: 60px;
+  width: 700px;
+  height: 535px;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.45);
 }
 
 .ks-h {
   position: absolute;
-  left: 28px;
-  top: 14px;
-  font-size: 50px;
-  line-height: 64px;
+  left: 40px;
+  top: 30px;
+  font-size: 54px;
+  line-height: 60px;
 }
 
 .ks-chips {
   position: absolute;
-  left: 28px;
-  top: 92px;
+  left: 40px;
+  top: 104px;
   display: flex;
-  background: #ededed;
-  font-family: var(--ks-display);
-  font-weight: 600;
-  font-size: 23px;
-  line-height: 48px;
-  text-transform: uppercase;
+  justify-content: space-between;
+  width: 620px;
+  background: #efefef;
+  font-size: 25px;
+  line-height: 54px;
 }
 
 .ks-chips span {
-  padding: 0 22px;
+  padding: 0 24px;
 }
 
 .ks-chips .is-on {
@@ -971,178 +984,154 @@
   box-shadow: inset 0 0 0 3px #000;
 }
 
-.ks-row,
-.ks-first {
-  position: absolute;
-  height: 122px;
-  font-weight: 700;
-}
-
 .ks-row {
-  left: 28px;
-  width: 596px;
-}
-
-.ks-row + .ks-row {
+  position: absolute;
+  left: 40px;
+  width: 620px;
+  height: 104px;
   border-top: 2px solid #dcdcdc;
 }
 
-.ks-first {
-  left: 302px;
-  top: 226px;
-  width: 440px;
-  color: #fff;
+.ks-row > *,
+.ks-first > * {
+  position: absolute;
+}
+
+.ks-row svg {
+  left: 0;
+  top: 22px;
 }
 
 .ks-row b,
 .ks-first b {
-  position: absolute;
-  left: 0;
-  top: 24px;
+  left: 54px;
+  top: 20px;
   width: 400px;
-  font-size: 23px;
-  line-height: 29px;
+  font-weight: inherit;
+  font-size: 20px;
+  line-height: 28px;
+  text-transform: uppercase;
 }
 
-.ks-first b {
-  top: 14px;
+.ks-row b {
+  width: 480px;
 }
 
 .ks-row small,
 .ks-first small {
-  position: absolute;
-  left: 0;
-  top: 62px;
-  font-size: 17px;
+  left: 54px;
+  top: 52px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ks-mute);
   text-transform: uppercase;
-  color: #808080;
-}
-
-.ks-first small {
-  top: 80px;
-  color: var(--ks-red);
+  white-space: nowrap;
 }
 
 .ks-row > span {
-  position: absolute;
   right: 0;
-  top: 24px;
-  font-size: 22px;
+  top: 20px;
+  font-size: 21px;
+  line-height: 28px;
+  text-align: right;
 }
 
-.ks-surface,
-.ks-button {
-  background: #000;
-}
-
-.ks-paper {
+.ks-first {
   position: absolute;
-  inset: 0;
-  border: 4px solid #000;
-  background: #fff;
+  left: 290px;
+  top: 236px;
+  width: 620px;
 }
 
-.ks-caption,
-.ks-gained {
-  position: absolute;
-  left: 0;
-  width: 1200px;
-  color: #fff;
-  text-align: center;
+.ks-first small {
+  top: 78px;
 }
 
-.ks-caption {
-  top: 486px;
-  font-size: 40px;
-  line-height: 56px;
-}
-
-.ks-gained {
-  top: 474px;
-  font-size: 64px;
-  line-height: 84px;
-}
-
-/* 1032px wide at full size: six digits and two colons */
-.ks-clock {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  font-family: var(--ks-display);
-  font-weight: 700;
-  font-size: 300px;
-  line-height: 330px;
-}
-
-.ks-clock.is-red {
+.ks-first .is-red {
   color: var(--ks-red);
 }
 
-.ks-clock.is-white {
-  color: #fff;
+.ks-outline {
+  --fill: #000;
+  --shade: 0 60px 100px -40px rgba(0, 0, 0, 0.5);
 }
 
-.ks-digit {
-  width: 150px;
-  height: 330px;
+.ks-paper {
+  --fill: #fff;
+}
+
+/* The timer: one line, right aligned to the row and to the header */
+.ks-clock {
+  width: 180px;
+  height: 32px;
+  font-size: 22px;
+  line-height: 32px;
+}
+
+.ks-timer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ks-timer.is-red {
+  color: var(--ks-red);
+}
+
+.ks-seconds {
+  height: 32px;
   overflow: hidden;
-  /* Digits roll out of the dark instead of being cut off */
-  mask-image: linear-gradient(transparent 2%, #000 13%, #000 95%, transparent);
 }
 
-.ks-digit > span,
-.ks-digit i {
+.ks-seconds > span,
+.ks-seconds i {
   display: block;
 }
 
-.ks-digit i,
-.ks-clock > b {
-  font-style: normal;
-  text-align: center;
-}
-
-.ks-clock > b {
-  width: 66px;
+.ks-head {
+  position: absolute;
+  left: 250px;
+  top: 40px;
+  width: 700px;
+  height: 92px;
+  border-bottom: 2px solid #000;
 }
 
 .ks-back {
   position: absolute;
-  left: 266px;
-  top: 64px;
+  left: 40px;
+  top: 27px;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
   border: 3px solid #000;
   font-weight: 700;
-  font-size: 26px;
+  font-size: 22px;
+  line-height: 1;
 }
 
 .ks-title {
   position: absolute;
-  left: 266px;
-  top: 128px;
-  width: 668px;
-  font-size: 32px;
-  line-height: 48px;
+  left: 290px;
+  top: 156px;
+  font-size: 31px;
+  line-height: 44px;
   white-space: nowrap;
 }
 
 .ks-seg {
   position: absolute;
-  left: 266px;
-  top: 196px;
+  left: 290px;
+  top: 218px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  width: 668px;
-  height: 66px;
-  background: #ededed;
-  font-family: var(--ks-display);
-  font-weight: 600;
-  font-size: 26px;
-  line-height: 66px;
-  text-transform: uppercase;
+  width: 620px;
+  height: 64px;
+  background: #efefef;
+  font-size: 27px;
+  line-height: 64px;
   text-align: center;
 }
 
@@ -1154,17 +1143,17 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 334px;
-  height: 66px;
+  width: 310px;
+  height: 64px;
   background: #fff;
-  box-shadow: inset 0 0 0 4px #000;
+  box-shadow: inset 0 0 0 3px #000;
 }
 
 .ks-body {
   position: absolute;
-  left: 266px;
-  top: 290px;
-  width: 668px;
+  left: 290px;
+  top: 314px;
+  width: 620px;
   font-size: 25px;
   line-height: 35px;
 }
@@ -1175,21 +1164,38 @@
 }
 
 .ks-body p + p {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
-.ks-button-label {
+.ks-action {
   position: absolute;
-  left: 266px;
-  top: 532px;
-  width: 668px;
-  font-family: var(--ks-display);
-  font-weight: 600;
+  left: 290px;
+  top: 521px;
+  width: 620px;
+  height: 76px;
+}
+
+.ks-button {
+  position: relative;
+  height: 100%;
   font-size: 30px;
-  line-height: 76px;
-  text-transform: uppercase;
+}
+
+.ks-button span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #000;
   color: #fff;
-  text-align: center;
+}
+
+.ks-button .is-done {
+  background: #fff;
+  box-shadow: inset 0 0 0 3px #000;
+  color: #000;
 }
 
 /* ── Safey (frame "01" from Figma, 1500×844) ── */
@@ -1693,6 +1699,7 @@
 }
 
 .sfy-trial-btn {
+  position: relative;
   height: 56px;
   border-radius: 28px;
   background: #ea8843;
@@ -1704,23 +1711,21 @@
   text-align: center;
 }
 
-.sfy-orange {
-  overflow: hidden;
-}
-
-.sfy-orange-fill {
+.sfy-trial-label {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: #ea8843;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-.sfy-orange-fill.is-white {
-  background: #fff;
+.sfy-orange {
+  --fill: #ea8843;
 }
 
-.sfy-orange-fill.sfy-list-glass {
-  background: rgba(255, 255, 255, 0.34);
+.sfy-orange-white {
+  --fill: #fff;
 }
 
 .sfy-getai {
@@ -1732,46 +1737,17 @@
   text-align: center;
 }
 
-.sfy-start {
-  position: absolute;
-  left: 347.5px;
-  top: 362px;
-  width: 805px;
-  font-weight: 500;
-  font-size: 36.8px;
-  line-height: 129px;
-  letter-spacing: -1.1px;
-  color: #fff;
-  text-align: center;
-}
-
 .sfy .sfy-spinner {
-  position: absolute;
-  left: 718px;
-  top: 394.5px;
-  width: 64px;
-  height: 64px;
+  width: 20px;
+  height: 20px;
 }
 
-.sfy-paid-mark {
+/* The pill at rest in the header, under the moving one */
+.sfy-pill {
   position: absolute;
-  left: 690px;
-  top: 240px;
-  width: 120px;
-  height: 120px;
-  background: #fff;
-  color: #ea8843;
-}
-
-.sfy-paid {
-  position: absolute;
-  left: 0;
-  top: 396px;
-  width: 1500px;
-  font-weight: 600;
-  font-size: 104px;
-  line-height: 124px;
-  letter-spacing: -4px;
-  color: #fff;
-  text-align: center;
+  left: 93px;
+  top: 5px;
+  height: 34px;
+  border-radius: 17px;
+  background: #ea8843;
 }

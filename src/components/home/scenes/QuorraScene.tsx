@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Lock } from 'lucide-react';
 import { CardScene } from '@/components/home/scenes/CardScene';
-import { DrawnCheck } from '@/components/home/scenes/parts';
+import { DrawnCheck, Surface } from '@/components/home/scenes/parts';
 import { EASE, shot, type Key, type Rect } from '@/components/home/scenes/shot';
 import type { Project } from '@/lib/projects';
 
@@ -9,7 +9,7 @@ import type { Project } from '@/lib/projects';
 // payout becomes the receipt, then shrinks into the next order's Ready tag.
 
 const T = shot('qr', 9.6);
-const { layer, show } = T;
+const { layer, show, surface } = T;
 
 const ROW: Rect = { x: 292, y: 181, w: 616, h: 92, rad: 18 };
 const ORDER: Rect = { x: 180, y: 66, w: 840, h: 543, rad: 30 };
@@ -47,14 +47,13 @@ const queue = layer({ o: 1, s: 1, y: 0, rx: 0 }, [
 
 const pressRow = T.press([0.95], 0.975, '600px 227px');
 const pressSend = T.press([6.03], 0.955, '600px 553px');
-const surface = layer({ ...ROW, o: 1 }, [
+const sheet = surface(ROW, [
   [OPEN, 1.95, ORDER, EASE.morph],
   [CONFIRM, 4.5, MODAL, EASE.morph],
   [SEND, 6.5, RECEIPT],
-  [6.5, 6.56, { o: 0 }, EASE.linear],
   [7.3, 7.31, ROW, EASE.linear],
-  [8.2, 8.5, { o: 1 }],
 ]);
+const sheetIn = layer({ o: 1 }, [[6.5, 6.56, { o: 0 }, EASE.linear], [8.2, 8.5, { o: 1 }]]);
 const shadow = layer({ o: 0 }, [[OPEN, 1.8, { o: 1 }], [SEND, 6.5, { o: 0 }]]);
 
 /* Carried from the row into the order */
@@ -131,12 +130,12 @@ const caret = layer({ x: 0, o: 0 }, [
 const matches = layer({ o: 0, x: -10 }, [[5.46, 5.8, { o: 1, x: 0 }], [6.14, 6.3, { o: 0 }, EASE.fade]], { reset: RESET });
 
 /* Button, receipt, tag */
-const go = layer({ ...BUTTON, y: BUTTON.y + 22, o: 0 }, [
-  [4.04, 4.6, { y: BUTTON.y, o: 1 }],
+const go = surface({ ...BUTTON, y: BUTTON.y + 22 }, [
+  [4.04, 4.6, { y: BUTTON.y }],
   [SEND, 6.6, RECEIPT, EASE.morph],
   [RETURN, 8.5, TAG, EASE.settle],
-  [8.5, 8.75, { o: 0 }, EASE.fade],
 ], { reset: 9 });
+const goIn = layer({ o: 0 }, [[4.04, 4.6, { o: 1 }], [8.5, 8.75, { o: 0 }, EASE.fade]]);
 const goLabel = layer({ o: 0 }, [[4.12, 4.5, { o: 1 }, EASE.fade], [6.13, 6.25, { o: 0 }, EASE.fade]]);
 const done = layer({ s: 0.6, o: 0 }, [[6.4, 6.9, { s: 1, o: 1 }, EASE.pop], [RETURN, 7.86, { o: 0 }, EASE.fade]], { reset: 8 });
 const doneMark = layer({ d: 1 }, [[6.6, 6.95, { d: 0 }]], { reset: 8 });
@@ -219,9 +218,7 @@ export function QuorraScene({ project, label }: { project: Project; label: strin
 
         <div className="shot-fill" style={pressRow}>
           <div className="shot-fill" style={pressSend}>
-            <div className="shot-surface qs-surface" style={surface}>
-              <div className="qs-shadow" style={shadow} />
-            </div>
+            <Surface className="qs-surface" parts={sheet} style={sheetIn} shadeStyle={shadow} />
             <span className="shot-at qs-client" style={client}>
               Olena Kovalenko
             </span>
@@ -314,7 +311,7 @@ export function QuorraScene({ project, label }: { project: Project; label: strin
             {waves.map((style, i) => (
               <div key={i} className="qs-wave" style={style} />
             ))}
-            <div className="shot-surface qs-go" style={go} />
+            <Surface className="qs-go" parts={go} style={goIn} />
             <span className="qs-go-label" style={goLabel}>
               Send payout
             </span>
