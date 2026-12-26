@@ -7,11 +7,11 @@ import { PROJECTS } from '@/lib/projects';
 /** field: what the company does, so a recruiter knows the domain without looking it up. */
 type Job = { company: string; field: string; role: string; platform: string; period: string };
 
-/** Years only. Keep roles and years in step with the About page, the CV and LinkedIn. */
+/** One year per role, no ranges. Keep roles and years in step with the About page, the CV and LinkedIn. */
 const EXPERIENCE: Job[] = [
   { company: 'Homecrowd', field: 'Sports-fan rewards', role: 'Product Designer', platform: 'iOS', period: '2026' },
-  { company: 'Lyxonn', field: 'Crypto & fintech', role: 'Product Designer', platform: 'Mobile & desktop', period: '2025 – Present' },
-  { company: 'Cake Alliance', field: 'Digital agency', role: 'UX/UI Designer', platform: 'Mobile & desktop', period: '2024 – 2025' },
+  { company: 'Lyxonn', field: 'Crypto & fintech', role: 'Product Designer', platform: 'Mobile & desktop', period: '2026' },
+  { company: 'Cake Alliance', field: 'Digital agency', role: 'UX/UI Designer', platform: 'Mobile & desktop', period: '2025' },
   { company: 'GudFood Vdoma', field: 'Food delivery', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
   { company: 'Skvot', field: 'Edtech', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
 ];
