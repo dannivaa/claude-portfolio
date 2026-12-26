@@ -33,9 +33,9 @@ export default function Home() {
                 <span className="hero-line">obsessed with craft.</span>
               </h1>
               <p className="hero-lede">
-                <strong>I work out what users need and what the business needs, then design the simplest thing that
-                serves both.</strong> I start with data, talk to users and test early. AI speeds up the groundwork, so
-                more of my time goes into the&nbsp;details.
+                <strong>Before I design anything, I want to know why it&rsquo;s needed.</strong> I look at the data, talk
+                to users and get clear on what the business is after. AI speeds up the groundwork, so I can test more
+                ideas and spend longer on the&nbsp;details.
               </p>
             </div>
           </section>
