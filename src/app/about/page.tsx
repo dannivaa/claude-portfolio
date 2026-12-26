@@ -16,7 +16,13 @@ type Job = { title: string; field: string; platform: string; period: string; sum
 
 /** Years only. Keep roles and years in step with the home page, the CV and LinkedIn. */
 const EXPERIENCE: Job[] = [
-  { title: 'Product Designer at Homecrowd', field: 'Sports-fan rewards', platform: 'iOS', period: '2026' },
+  {
+    title: 'Product Designer at Homecrowd',
+    field: 'Sports-fan rewards',
+    platform: 'iOS',
+    period: '2026',
+    summary: 'This work is under NDA for now.',
+  },
   {
     title: 'Product Designer at Lyxonn',
     field: 'Crypto & fintech',

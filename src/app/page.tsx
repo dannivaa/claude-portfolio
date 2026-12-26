@@ -33,9 +33,10 @@ export default function Home() {
                 <span className="hero-line">obsessed with craft.</span>
               </h1>
               <p className="hero-lede">
-                <strong>I started with a pop-culture school&rsquo;s first mobile app</strong> and went on to food delivery,
-                crypto and sports. AI speeds up my research, prototypes and specs, and I put the time I save into the
-                details people notice. After hours I build my own apps, write songs and play a lot of&nbsp;drums.
+                <strong>I make complex products easy to use.</strong> One redesign got a crypto exchange&rsquo;s finance
+                team completing orders about 35% faster. I take products from research to developer handoff, and AI
+                speeds up the groundwork so I can test more ideas along the way. After hours I build my own apps and
+                play a lot of&nbsp;drums.
               </p>
             </div>
           </section>
