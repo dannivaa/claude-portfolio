@@ -1,197 +1,346 @@
-import '@/styles/admin-concept.css';
-import { ArrowRight, Check, Clock, CornerDownLeft, Lock, Send } from 'lucide-react';
+import { ArrowRight, Check, Lock } from 'lucide-react';
 import { CardScene } from '@/components/home/scenes/CardScene';
-import { EASE, timeline, type Key, type Pose } from '@/components/home/scenes/timeline';
-import { Pair } from '@/components/case-study/admin/AdminConcept';
+import { DrawnCheck } from '@/components/home/scenes/parts';
+import { EASE, shot, type Key, type Rect } from '@/components/home/scenes/shot';
 import type { Project } from '@/lib/projects';
 
-// Quorra: the queue up close, a tap on the next order, the order rises and its four checks
-// tick through, the camera closes in on "Review and send", the confirmation asks for the
-// card's last four digits, and the payout goes out. Same beats and easings as Safey.
+// Quorra: one surface all the way through. The clicked row opens into the order, its checks
+// pass one by one, the order folds into the confirmation, and the green button that sends the
+// payout becomes the receipt, then shrinks into the next order's Ready tag.
 
-const T = timeline('qr', 9.6);
-const RESET = 8.12;
-const back = (pose: Pose): Key => [RESET + 0.01, pose];
+const T = shot('qr', 9.6);
+const { layer, show } = T;
 
-// The tap lands first; only then does the camera move and the queue clear
-const queue = T.layer({ s: 1.85, y: 20 }, [
-  [1.12, {}],
-  [1.52, { s: 1.98 }, EASE.camera],
-  [1.75, { o: 0 }, EASE.fade],
-  [RESET, { s: 1.7, y: 20 }],
-  [8.95, { o: 1, s: 1.85 }, EASE.rise],
+const ROW: Rect = { x: 292, y: 181, w: 616, h: 92, rad: 18 };
+const ORDER: Rect = { x: 180, y: 66, w: 840, h: 543, rad: 30 };
+const MODAL: Rect = { x: 310, y: 54, w: 580, h: 567, rad: 30 };
+const BUTTON: Rect = { x: 342, y: 517, w: 516, h: 72, rad: 16 };
+const RECEIPT: Rect = { x: 330, y: 278, w: 540, h: 120, rad: 60 };
+const TAG: Rect = { x: 806, y: 229, w: 78, h: 30, rad: 9 };
+
+const OPEN = 1.08; // row to order
+const CONFIRM = 3.72; // order to confirmation
+const SEND = 6.17; // confirmation to receipt
+const RETURN = 7.72; // receipt to the next order
+
+/* The camera leans toward whatever is happening; the queue steps back but never leaves */
+const camera = layer({ s: 1, x: 0, y: 0 }, [
+  [1.1, 2.1, { s: 1.03 }, EASE.glide],
+  [2.3, 3.6, { s: 1.06, x: -10, y: -14 }, EASE.glide],
+  [3.75, 4.6, { s: 1.02, x: 0, y: 0 }, EASE.glide],
+  [4.7, 6, { s: 1.06, y: -12 }, EASE.glide],
+  [6.15, 6.9, { s: 1.1, y: 0 }, EASE.settle],
+  [7.75, 8.7, { s: 1 }, EASE.glide],
 ]);
-const rowPress = T.layer({}, [[0.7, {}], [0.87, { s: 0.97 }, EASE.press], [1.08, { s: 1 }, EASE.press]]);
-
-const order = T.layer({ o: 0, s: 1.32, y: 90 }, [
-  [1.6, {}],
-  [2.4, { o: 1, y: 20 }, EASE.rise],
-  [3.7, {}],
-  [4.3, { s: 1.8, y: -170 }, EASE.zoom],
-  [4.75, {}],
-  [5.05, { o: 0 }, EASE.fade],
-  back({ o: 0, s: 1.32, y: 90 }),
+const light = layer({ x: 0, y: 0, s: 1 }, [
+  [1, 2.6, { x: -150, y: 30 }, EASE.glide],
+  [3.6, 5, { x: 90, y: -40, s: 1.1 }, EASE.glide],
+  [6.1, 7, { x: 0, y: 0, s: 1.45 }],
+  [7.6, 9.3, { s: 1 }, EASE.glide],
 ]);
-const rise = (at: number, from = 28) =>
-  T.layer({ o: 0, y: from }, [[at, {}], [at + 0.7, { o: 1, y: 0 }, EASE.rise], [RESET, {}], back({ o: 0, y: from })]);
-const orderHead = rise(1.75, 20);
-const orderChecks = rise(1.95);
-const orderBar = rise(2.15, 20);
-const ticks = [0, 1, 2, 3].map((i) =>
-  T.layer({ o: 0, s: 0.3 }, [[2.65 + i * 0.22, {}], [2.92 + i * 0.22, { o: 1, s: 1 }, EASE.pop], [RESET, {}], back({ o: 0, s: 0.3 })]),
+const queue = layer({ o: 1, s: 1, y: 0, rx: 0 }, [
+  [1.1, 1.95, { s: 0.86, y: -58, rx: 9, o: 0.5 }, EASE.settle],
+  [CONFIRM, 4.5, { s: 0.78, y: -84, o: 0.34 }, EASE.settle],
+  [6.2, 6.9, { o: 0.2 }],
+  [7.75, 8.65, { s: 1, y: 0, rx: 0, o: 1 }, EASE.settle],
+]);
+
+const pressRow = T.press([0.95], 0.975, '600px 227px');
+const pressSend = T.press([6.03], 0.955, '600px 553px');
+const surface = layer({ ...ROW, o: 1 }, [
+  [OPEN, 1.95, ORDER, EASE.morph],
+  [CONFIRM, 4.5, MODAL, EASE.morph],
+  [SEND, 6.5, RECEIPT],
+  [6.5, 6.56, { o: 0 }, EASE.linear],
+  [7.3, 7.31, ROW, EASE.linear],
+  [8.2, 8.5, { o: 1 }],
+]);
+const shadow = layer({ o: 0 }, [[OPEN, 1.8, { o: 1 }], [SEND, 6.5, { o: 0 }]]);
+
+/* Carried from the row into the order */
+const coins = layer({ x: 312, y: 209, s: 0.72, o: 1 }, [
+  [OPEN, 1.95, { x: 220, y: 148, s: 1 }, EASE.morph],
+  [3.68, 3.86, { o: 0 }, EASE.fade],
+  [7.3, 7.31, { x: 312, y: 209, s: 0.6 }, EASE.linear],
+  [8.32, 8.72, { o: 1, s: 0.72 }, EASE.pop],
+]);
+const usdt = layer({ x: 386, y: 194, s: 0.565, o: 1 }, [
+  [OPEN, 1.95, { x: 324, y: 143, s: 1 }, EASE.morph],
+  [3.68, 3.86, { o: 0 }, EASE.fade],
+  [7.3, 7.31, { x: 386, y: 202, s: 0.565 }, EASE.linear],
+  [8.36, 8.72, { o: 1, y: 194 }],
+]);
+const client = layer({ o: 1, y: 0 }, [
+  [1.06, 1.2, { o: 0 }, EASE.fade],
+  [7.3, 7.31, { y: 8 }, EASE.linear],
+  [8.42, 8.78, { o: 1, y: 0 }],
+]);
+const age = layer({ o: 1 }, [[1.06, 1.2, { o: 0 }, EASE.fade], [8.5, 8.8, { o: 1 }, EASE.fade]]);
+const ready = layer({ o: 1 }, [[1.06, 1.2, { o: 0 }, EASE.fade], [8.42, 8.7, { o: 1 }, EASE.fade]]);
+
+/* The order. The band walks down the checks, each tick lands as it arrives, and the pace picks up */
+const orderId = show(1.24, 3.68, 10);
+const arrow = layer({ o: 0, x: -16 }, [[1.3, 1.8, { o: 1, x: 0 }], [3.68, 3.84, { o: 0 }, EASE.fade]], { reset: 4 });
+const checkRows = [1.28, 1.36, 1.42, 1.46].map((t) => show(t, 3.68));
+const bar = show(1.5, 3.68, 26);
+const HITS = [2.32, 2.66, 2.94, 3.16];
+const RESET = 7.2; // everything below is long gone by now
+const band = layer({ o: 0, y: 0 }, [
+  [2.05, 2.25, { o: 1 }, EASE.fade],
+  [2.4, 2.64, { y: 62 }, EASE.inOut],
+  [2.7, 2.92, { y: 124 }, EASE.inOut],
+  [2.96, 3.14, { y: 186 }, EASE.inOut],
+  [3.24, 3.45, { o: 0 }, EASE.fade],
+], { reset: RESET });
+const ticks = HITS.map((t) => ({
+  dot: layer({ s: 0.5, o: 0 }, [[t, t + 0.5, { s: 1, o: 1 }, EASE.pop]], { reset: RESET }),
+  mark: layer({ d: 1 }, [[t + 0.06, t + 0.3, { d: 0 }]], { reset: RESET }),
+  segment: layer({ x: -92 }, [[t, t + 0.35, { x: 0 }]], { reset: RESET }),
+}));
+const count = layer({ y: 0 }, HITS.map((t, i): Key => [t, t + 0.21, { y: -34 * (i + 1) }]), { reset: RESET });
+const lit = layer({ o: 0 }, [[3.2, 3.42, { o: 1 }]], { reset: RESET });
+const shine = layer({ x: -140 }, [[3.26, 3.75, { x: 330 }, EASE.inOut]], { reset: RESET });
+const pressReview = T.press([3.62], 0.95);
+
+/* The payout amount is the thread: a header, then the headline, then the receipt */
+const uah = layer({ x: 730, y: 143, s: 0.622, o: 0 }, [
+  [1.32, 1.8, { o: 1 }],
+  [CONFIRM, 4.5, { x: 418, y: 196, s: 1 }, EASE.morph],
+  [SEND, 6.6, { x: 462, y: 308, s: 0.66 }, EASE.morph],
+  [RETURN, 7.9, { o: 0 }, EASE.fade],
+], { reset: 8 });
+const uahInk = layer({ o: 1 }, [[6.24, 6.36, { o: 0 }, EASE.fade]], { reset: 8 });
+const uahPaper = layer({ o: 0 }, [[6.24, 6.36, { o: 1 }, EASE.fade]], { reset: 8 });
+
+/* The confirmation. Every typed digit also lights up in the card number above it */
+const modalHead = show(3.84, 6.14, 14);
+const modalAmount = show(3.86, 6.14, 0);
+const modalTo = show(3.94, 6.14, 12);
+const modalOtp = show(3.98, 6.14, 20);
+const KEYS = [4.8, 4.99, 5.12, 5.33];
+const digits = KEYS.map((t) => ({
+  value: layer({ o: 0, y: -26, s: 1.15 }, [[t, t + 0.34, { o: 1, y: 0, s: 1 }, EASE.pop]], { reset: RESET }),
+  box: layer({ o: 0 }, [[t, t + 0.12, { o: 1 }, EASE.fade]], { reset: RESET }),
+  card: layer({ o: 0 }, [[t, t + 0.1, { o: 1 }, EASE.fade]], { reset: RESET }),
+}));
+const caret = layer({ x: 0, o: 0 }, [
+  [4.4, 4.5, { o: 1 }, EASE.linear],
+  ...KEYS.slice(0, 3).map((t, i): Key => [t, t + 0.12, { x: 92 * (i + 1) }]),
+  [5.33, 5.4, { o: 0 }, EASE.linear],
+], { reset: RESET });
+const matches = layer({ o: 0, x: -10 }, [[5.46, 5.8, { o: 1, x: 0 }], [6.14, 6.3, { o: 0 }, EASE.fade]], { reset: RESET });
+
+/* Button, receipt, tag */
+const go = layer({ ...BUTTON, y: BUTTON.y + 22, o: 0 }, [
+  [4.04, 4.6, { y: BUTTON.y, o: 1 }],
+  [SEND, 6.6, RECEIPT, EASE.morph],
+  [RETURN, 8.5, TAG, EASE.settle],
+  [8.5, 8.75, { o: 0 }, EASE.fade],
+], { reset: 9 });
+const goLabel = layer({ o: 0 }, [[4.12, 4.5, { o: 1 }, EASE.fade], [6.13, 6.25, { o: 0 }, EASE.fade]]);
+const done = layer({ s: 0.6, o: 0 }, [[6.4, 6.9, { s: 1, o: 1 }, EASE.pop], [RETURN, 7.86, { o: 0 }, EASE.fade]], { reset: 8 });
+const doneMark = layer({ d: 1 }, [[6.6, 6.95, { d: 0 }]], { reset: 8 });
+const sent = layer({ o: 0, x: -14 }, [[6.55, 7, { o: 1, x: 0 }], [RETURN, 7.86, { o: 0 }, EASE.fade]], { reset: 8 });
+const waves = [0, 1].map((i) =>
+  layer({ s: 0.9, o: 0 }, [
+    [6.42 + i * 0.13, 6.46 + i * 0.13, { o: 0.55 - i * 0.2 }, EASE.linear],
+    [6.46 + i * 0.13, 7.5 + i * 0.13, { s: 1.75 + i * 0.35, o: 0 }],
+  ], { reset: 8 }),
 );
-const allPassed = T.layer({ o: 0 }, [[3.55, {}], [3.8, { o: 1 }, EASE.fade], [RESET, {}], back({ o: 0 })]);
-const reviewPress = T.layer({}, [[4.36, {}], [4.52, { s: 0.95 }, EASE.press], [4.72, { s: 1 }, EASE.press]]);
 
-const modal = T.layer({ o: 0, s: 1.55, y: 90 }, [
-  [4.8, {}],
-  [5.55, { o: 1, y: 10 }, EASE.rise],
-  [7.75, {}],
-  [8.05, { o: 0 }, EASE.fade],
-  back({ o: 0, s: 1.55, y: 90 }),
-]);
-const digits = [0, 1, 2, 3].map((i) =>
-  T.layer({ o: 0, s: 0.4 }, [[5.7 + i * 0.16, {}], [5.92 + i * 0.16, { o: 1, s: 1 }, EASE.pop], [RESET, {}], back({ o: 0, s: 0.4 })]),
-);
-const matches = T.layer({ o: 0, x: -6 }, [[6.35, {}], [6.57, { o: 1, x: 0 }, EASE.fade], [RESET, {}], back({ o: 0, x: -6 })]);
-const sendPress = T.layer({}, [[6.7, {}], [6.85, { s: 0.95 }, EASE.press], [7.03, { s: 1 }, EASE.press]]);
-const sendOut = T.layer({}, [[6.93, {}], [7.1, { o: 0, y: -8 }, EASE.fade], [RESET, {}], back({ o: 1, y: 0 })]);
-const sendIn = T.layer({ o: 0, y: 8 }, [[7.01, {}], [7.23, { o: 1, y: 0 }, EASE.fade], [RESET, {}], back({ o: 0, y: 8 })]);
-
-const QUEUE = [
-  { from: 'USDT', amount: '2,400.00 USDT', client: 'Olena Kovalenko', age: '2m', sla: 'ok', state: 'Ready', tone: 'ok' },
-  { from: 'BTC', amount: '0.0510 BTC', client: 'Taras Melnyk', age: '4m', sla: 'ok', state: 'Flagged', tone: 'danger' },
-  { from: 'USDT', amount: '880.00 USDT', client: 'Andrii Savchuk', age: '9m', sla: 'warn', state: 'New', tone: 'neutral' },
-  { from: 'ETH', amount: '1.2000 ETH', client: 'Sofiia Lysenko', age: '11m', sla: 'warn', state: 'New', tone: 'neutral' },
+/* The pointer's x and y ease differently, so it travels in arcs */
+const TRIPS: [number, number, number, number][] = [
+  [0.1, 0.86, 600, 232],
+  [2.75, 3.55, 905, 556],
+  [3.95, 4.6, 960, 430],
+  [5.45, 6, 640, 560],
+  [6.95, 7.75, 1010, 760],
+];
+const pointerX = layer({ x: 1010 }, TRIPS.map(([a, b, x]): Key => [a, b, { x }, EASE.glide]));
+const pointerY = layer({ y: 760 }, TRIPS.map(([a, b, , y]): Key => [a, b, { y }, 'cubic-bezier(0.2, 0.6, 0.2, 1)']));
+const click = T.press([0.95, 3.62, 6.03], 0.82, '0 0');
+const RIPPLES = [
+  { at: T.ripple(0.98), left: 560, top: 192 },
+  { at: T.ripple(3.65), left: 865, top: 516 },
+  { at: T.ripple(6.06), left: 600, top: 520 },
 ];
 
+const QUEUE = [
+  { coin: 'btc', amount: '0.0510 BTC', client: 'Taras Melnyk', age: '4m', state: 'Flagged' },
+  { coin: 'usdt', amount: '880.00 USDT', client: 'Andrii Savchuk', age: '9m', state: 'New', late: true },
+  { coin: 'eth', amount: '1.2000 ETH', client: 'Sofiia Lysenko', age: '11m', state: 'New', late: true },
+];
 const CHECKS = [
   ['Incoming transfer', '20 / 20 confirmations'],
   ['KYC', 'Verified · Tier 2'],
   ['AML screening', 'Clear'],
   ['Recipient name', 'Matches card holder'],
 ];
+const LAST4 = ['4', '4', '1', '7'];
+
+function Coins({ from }: { from: string }) {
+  return (
+    <>
+      <span className={`qs-coin qs-coin--${from}`}>{from[0].toUpperCase()}</span>
+      <span className="qs-coin qs-coin--uah">₴</span>
+    </>
+  );
+}
 
 export function QuorraScene({ project, label }: { project: Project; label: string }) {
   return (
-    <CardScene label={label} stage={project.stage} css={T.css()} className="scq">
-      <div className="scq-panel scq-queue" style={queue}>
-        <div className="ac-tabs scq-tabs">
-          <span className="is-on">
-            Mine <i className="num">6</i>
-          </span>
-          <span>
-            All <i className="num">14</i>
-          </span>
-          <span>
-            Flagged <i className="num">2</i>
-          </span>
-        </div>
-        {QUEUE.map((q, i) => (
-          <div key={q.amount} className={`ac-row${i === 0 ? ' is-selected' : ''}`} style={i === 0 ? rowPress : undefined}>
-            <Pair from={q.from} to="UAH" />
-            <span className="ac-row-main">
-              <span className="ac-row-top">
-                <b className="num">{q.amount}</b>
-                <span className={`ac-age ac-age--${q.sla} num`}>
-                  <Clock size={11} />
-                  {q.age}
-                </span>
-              </span>
-              <span className="ac-row-bottom">
-                {q.client}
-                <span className={`ac-state ac-state--${q.tone}`}>{q.state}</span>
-              </span>
+    <CardScene label={label} stage={project.stage} css={T.css()} className="qs">
+      <div className="shot-light qs-light" style={light} />
+      <div className="shot-fill qs-camera" style={camera}>
+        <div className="qs-queue" style={queue}>
+          <div className="qs-tabs">
+            <span className="is-on">
+              Mine <i>6</i>
+            </span>
+            <span>
+              All <i>14</i>
+            </span>
+            <span>
+              Flagged <i>2</i>
             </span>
           </div>
-        ))}
-      </div>
-
-      <div className="scq-panel scq-order" style={order}>
-        <div style={orderHead}>
-          <p className="ac-order-id">Order 48213</p>
-          <p className="scq-amount num">
-            2,400.00 USDT <ArrowRight size={18} className="ac-dim" /> ₴99,480.00
-          </p>
-          <p className="ac-order-sub">
-            <Pair from="USDT" to="UAH" />
-            Tessel · rate 41.45 · to Visa •••• 4417
-          </p>
+          {QUEUE.map((q, i) => (
+            <div key={q.amount} className="qs-row" style={{ top: 160 + i * 92 }}>
+              <span className="qs-row-coins">
+                <Coins from={q.coin} />
+              </span>
+              <b>{q.amount}</b>
+              <small>{q.client}</small>
+              <span className={`qs-age${q.late ? ' is-late' : ''}`}>{q.age}</span>
+              <span className={`qs-state${q.state === 'Flagged' ? ' is-flagged' : ''}`}>{q.state}</span>
+            </div>
+          ))}
         </div>
-        <div className="scq-checks" style={orderChecks}>
-          <p className="ac-sec-title">
-            Checks
-            <span className="ac-ok num" style={allPassed}>
-              4 / 4 passed
+
+        <div className="shot-fill" style={pressRow}>
+          <div className="shot-fill" style={pressSend}>
+            <div className="shot-surface qs-surface" style={surface}>
+              <div className="qs-shadow" style={shadow} />
+            </div>
+            <span className="shot-at qs-client" style={client}>
+              Olena Kovalenko
             </span>
-          </p>
-          <ul>
+            <span className="shot-at qs-first-age" style={age}>
+              2m
+            </span>
+            <span className="qs-ready" style={ready}>
+              Ready
+            </span>
+
+            <span className="shot-at qs-order-id" style={orderId}>
+              Order 48213 · rate 41.45 · to Visa •••• 4417
+            </span>
+            <span className="shot-at qs-coins" style={coins}>
+              <Coins from="usdt" />
+            </span>
+            <span className="shot-at qs-usdt" style={usdt}>
+              2,400.00 USDT
+            </span>
+            <span className="shot-at qs-arrow" style={arrow}>
+              <ArrowRight size={36} />
+            </span>
+            <div className="qs-band" style={band} />
             {CHECKS.map(([name, detail], i) => (
-              <li key={name}>
-                <span className="scq-tick">
-                  <span className="ac-tick" style={ticks[i]}>
-                    <Check size={10} strokeWidth={3} />
-                  </span>
-                </span>
+              <div key={name} className="qs-check" style={{ ...checkRows[i], top: 234 + i * 62 }}>
+                <span className="qs-ring" />
+                <DrawnCheck className="qs-dot" style={ticks[i].dot} markStyle={ticks[i].mark} />
                 {name}
                 <small>{detail}</small>
-              </li>
+              </div>
             ))}
-          </ul>
-        </div>
-        <div className="ac-sendbar scq-bar" style={orderBar}>
-          <span className="ac-sendbar-text">
-            Sending <b className="num">₴99,480.00</b>
-          </span>
-          <span className="ac-btn ac-btn--go" style={reviewPress}>
-            Review and send
-            <kbd>
-              ⌘<CornerDownLeft size={10} />
-            </kbd>
-          </span>
-        </div>
-      </div>
+            <div className="qs-bar" style={bar}>
+              <div className="qs-count">
+                <div style={count}>
+                  {[0, 1, 2, 3, 4].map((v) => (
+                    <span key={v}>{v}</span>
+                  ))}
+                </div>
+              </div>
+              <span className="qs-count-of">/ 4 passed</span>
+              <div className="qs-segments">
+                {ticks.map((t, i) => (
+                  <span key={i}>
+                    <i style={t.segment} />
+                  </span>
+                ))}
+              </div>
+              <div className="qs-review" style={pressReview}>
+                <span>Review and send</span>
+                <div className="qs-review-lit" style={lit}>
+                  <span>Review and send</span>
+                  <div className="qs-review-shine" style={shine} />
+                </div>
+              </div>
+            </div>
 
-      <div className="scq-panel scq-modal" style={modal}>
-        <div className="ac-modal-head">
-          <span className="ac-modal-icon">
-            <Lock size={16} />
-          </span>
-          <div>
-            <p className="ac-modal-title">Confirm payout</p>
-            <p className="ac-modal-sub">A sent payout can&rsquo;t be recalled.</p>
-          </div>
-        </div>
-        <div className="ac-modal-amount scq-modal-amount">
-          <span className="ac-modal-label">You&rsquo;re sending</span>
-          <b className="num">₴99,480.00</b>
-          <span className="ac-modal-to">Olena Kovalenko · Visa •••• 4417</span>
-        </div>
-        <div className="ac-confirm">
-          <p>Type the last 4 digits of the card</p>
-          <div className="ac-otp num">
-            {['4', '4', '1', '7'].map((d, i) => (
-              <span key={i} className="scq-otp-box">
-                <span className="scq-otp-digit" style={digits[i]}>
-                  {d}
-                </span>
+            <div className="qs-modal-head" style={modalHead}>
+              <span className="qs-lock">
+                <Lock size={26} />
               </span>
+              <b>Confirm payout</b>
+              <small>A sent payout can&rsquo;t be recalled.</small>
+            </div>
+            <div className="qs-modal-amount" style={modalAmount}>
+              You&rsquo;re sending
+            </div>
+            <div className="qs-modal-to" style={modalTo}>
+              Olena Kovalenko · Visa ••••{' '}
+              {LAST4.map((d, i) => (
+                <span key={i} className="qs-card-digit">
+                  {d}
+                  <i style={digits[i].card}>{d}</i>
+                </span>
+              ))}
+            </div>
+            <div className="qs-otp" style={modalOtp}>
+              <p>Type the last 4 digits of the card</p>
+              {LAST4.map((d, i) => (
+                <div key={i} className="qs-box" style={{ left: i * 92 }}>
+                  <i style={digits[i].box} />
+                  <b style={digits[i].value}>{d}</b>
+                </div>
+              ))}
+              <span className="qs-caret" style={caret} />
+            </div>
+            <span className="qs-matches" style={matches}>
+              <Check size={20} strokeWidth={2.5} /> Matches
+            </span>
+
+            {waves.map((style, i) => (
+              <div key={i} className="qs-wave" style={style} />
             ))}
-            <span className="ac-otp-match" style={matches}>
-              <Check size={13} strokeWidth={2.5} /> Matches
+            <div className="shot-surface qs-go" style={go} />
+            <span className="qs-go-label" style={goLabel}>
+              Send payout
+            </span>
+            <span className="shot-at qs-uah" style={uah}>
+              <span style={uahInk}>₴99,480.00</span>
+              <span className="qs-uah-paper" style={uahPaper}>
+                ₴99,480.00
+              </span>
+            </span>
+            <DrawnCheck className="qs-done" style={done} markStyle={doneMark} />
+            <span className="shot-at qs-sent" style={sent}>
+              sent
             </span>
           </div>
         </div>
-        <span className="ac-btn ac-btn--go ac-btn--lg scq-send" style={sendPress}>
-          <span className="scq-send-a" style={sendOut}>
-            <Send size={13} />
-            Send ₴99,480.00
-          </span>
-          <span className="scq-send-b" style={sendIn}>
-            <Check size={15} strokeWidth={2.75} />
-            Payout sent
-          </span>
-        </span>
+
+        {RIPPLES.map((r, i) => (
+          <div key={i} className="shot-ripple" style={{ ...r.at, left: r.left, top: r.top }} />
+        ))}
+        <div className="shot-at" style={pointerX}>
+          <div className="shot-at" style={pointerY}>
+            <svg className="shot-at" style={click} width="46" height="46" viewBox="0 0 24 24">
+              <path d="M4 2.5l15.5 8.2-6.8 1.9-3.4 6.4z" fill="#14203a" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+            </svg>
+          </div>
+        </div>
       </div>
     </CardScene>
   );
