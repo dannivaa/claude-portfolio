@@ -645,6 +645,11 @@ html[data-boot] .nav {
   font-variant-numeric: tabular-nums;
 }
 
+/* A period never splits at its dash */
+.about-item-period {
+  white-space: nowrap;
+}
+
 .about-playlist {
   display: block;
   width: 100%;

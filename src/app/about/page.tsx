@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 /** field: what the company does, so a recruiter knows the domain without looking it up. */
 type Job = { title: string; field: string; platform: string; period: string; summary?: string };
 
-/** One year per role, no ranges. Keep roles and years in step with the home page, the CV and LinkedIn. */
+/** Years only, no months. Keep roles and years in step with the home page, the CV and LinkedIn. */
 const EXPERIENCE: Job[] = [
   {
     title: 'Product Designer at Homecrowd',
@@ -27,17 +27,9 @@ const EXPERIENCE: Job[] = [
     title: 'Product Designer at Lyxonn',
     field: 'Crypto & fintech',
     platform: 'Mobile & desktop',
-    period: '2026',
+    period: '2024 – 2026',
     summary:
-      'Designed payments and KYC flows for mobile and web. Drove conversion work through UX research, usability testing and validated hypotheses. Built and maintained the design system in Figma.',
-  },
-  {
-    title: 'UX/UI Designer at Cake Alliance',
-    field: 'Digital agency',
-    platform: 'Mobile & desktop',
-    period: '2025',
-    summary:
-      'Designed mobile-first and responsive interfaces, informed by user research, competitive analysis and usability testing. Worked on the design system and handed off to developers.',
+      'Designed payments and KYC flows and responsive interfaces for mobile and web. Drove conversion work through user research, competitive analysis and usability testing. Built and maintained the design system in Figma and handed off to developers.',
   },
   {
     title: 'UX/UI Designer at GudFood Vdoma',
@@ -109,7 +101,7 @@ export default function AboutPage() {
                     {job.summary && <p className="about-item-summary">{job.summary}</p>}
                     <p className="about-item-meta">
                       {job.field} <span aria-hidden="true">·</span> {job.platform} <span aria-hidden="true">·</span>{' '}
-                      {job.period}
+                      <span className="about-item-period">{job.period}</span>
                     </p>
                   </li>
                 ))}
