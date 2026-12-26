@@ -5,14 +5,15 @@ import { WorkCard } from '@/components/home/WorkCard';
 import { PROJECTS } from '@/lib/projects';
 
 /** field: what the company does, so a recruiter knows the domain without looking it up. */
-type Job = { company: string; field: string; role: string; period: string };
+type Job = { company: string; field: string; role: string; platform: string; period: string };
 
-/** Matches the CV role for role and month for month: a mismatch reads as hiding something. */
+/** Years only. Keep roles and years in step with the About page, the CV and LinkedIn. */
 const EXPERIENCE: Job[] = [
-  { company: 'Lyxonn', field: 'Crypto & fintech', role: 'Product Designer', period: 'Sep 2025 – Present' },
-  { company: 'Cake Alliance', field: 'Digital agency', role: 'UX/UI Designer', period: 'Jul 2024 – Sep 2025' },
-  { company: 'GudFood Vdoma', field: 'Food delivery', role: 'UX/UI Designer', period: 'Sep – Nov 2024' },
-  { company: 'Skvot', field: 'Edtech', role: 'UX/UI Designer', period: 'Feb – May 2024' },
+  { company: 'Homecrowd', field: 'Sports-fan rewards', role: 'Product Designer', platform: 'iOS', period: '2026' },
+  { company: 'Lyxonn', field: 'Crypto & fintech', role: 'Product Designer', platform: 'Mobile & desktop', period: '2025 – Present' },
+  { company: 'Cake Alliance', field: 'Digital agency', role: 'UX/UI Designer', platform: 'Mobile & desktop', period: '2024 – 2025' },
+  { company: 'GudFood Vdoma', field: 'Food delivery', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
+  { company: 'Skvot', field: 'Edtech', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
 ];
 
 export default function Home() {
@@ -32,8 +33,9 @@ export default function Home() {
                 <span className="hero-line">obsessed with craft.</span>
               </h1>
               <p className="hero-lede">
-                <strong>I use AI to move faster</strong> on research synthesis, prototypes and specs, so more of my time
-                goes into the details that actually ship. After hours I build my own apps, write songs and play a lot of&nbsp;drums.
+                <strong>I started with a pop-culture school&rsquo;s first mobile app</strong> and went on to food delivery,
+                crypto and sports. AI speeds up my research, prototypes and specs, and I put the time I save into the
+                details people notice. After hours I build my own apps, write songs and play a lot of&nbsp;drums.
               </p>
             </div>
           </section>
@@ -62,7 +64,9 @@ export default function Home() {
                     <h3 className="xp-org">
                       {job.company} <span>· {job.field}</span>
                     </h3>
-                    <p className="xp-role">{job.role}</p>
+                    <p className="xp-role">
+                      {job.role} <span>· {job.platform}</span>
+                    </p>
                   </li>
                 ))}
               </ol>
