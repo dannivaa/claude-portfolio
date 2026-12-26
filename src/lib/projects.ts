@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
     category: 'Food delivery app',
     year: '2024',
     status: 'Handed off',
-    title: 'The loop that brought users back',
+    title: 'A loop built to bring users back',
     summary:
       'A feedback loop that closes the trust gap for a frozen-food delivery service shipping to 26 cities.',
     thumbnail: '/images/GudFood/gudfood-thumbnail.png',

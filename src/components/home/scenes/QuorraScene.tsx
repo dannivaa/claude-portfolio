@@ -78,7 +78,7 @@ export function QuorraScene({ project, label }: { project: Project; label: strin
       <div className="scq-panel scq-queue" style={queue}>
         <div className="ac-tabs scq-tabs">
           <span className="is-on">
-            Mine <i className="num">5</i>
+            Mine <i className="num">6</i>
           </span>
           <span>
             All <i className="num">14</i>

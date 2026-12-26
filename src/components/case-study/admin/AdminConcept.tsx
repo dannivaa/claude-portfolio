@@ -518,7 +518,7 @@ function OrdersScreen({ dim = false }: { dim?: boolean }) {
         <div className="ac-list">
           <div className="ac-tabs">
             <span className="is-on">
-              Mine <i className="num">5</i>
+              Mine <i className="num">6</i>
             </span>
             <span>
               All <i className="num">14</i>
