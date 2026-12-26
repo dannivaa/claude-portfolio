@@ -33,10 +33,9 @@ export default function Home() {
                 <span className="hero-line">obsessed with craft.</span>
               </h1>
               <p className="hero-lede">
-                <strong>I make complex products easy to use.</strong> One redesign got a crypto exchange&rsquo;s finance
-                team completing orders about 35% faster. I take products from research to developer handoff, and AI
-                speeds up the groundwork so I can test more ideas along the way. After hours I build my own apps and
-                play a lot of&nbsp;drums.
+                <strong>I find what slows people down, fix it and measure the result.</strong> For a crypto
+                exchange&rsquo;s finance team, that meant completing orders about 35% faster. AI speeds up my groundwork,
+                so I can test more ideas before I commit to&nbsp;one.
               </p>
             </div>
           </section>
