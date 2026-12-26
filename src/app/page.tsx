@@ -33,9 +33,9 @@ export default function Home() {
                 <span className="hero-line">obsessed with craft.</span>
               </h1>
               <p className="hero-lede">
-                <strong>I find what slows people down, fix it and measure the result.</strong> For a crypto
-                exchange&rsquo;s finance team, that meant completing orders about 35% faster. AI speeds up my groundwork,
-                so I can test more ideas before I commit to&nbsp;one.
+                <strong>I work out what users need and what the business needs, then design the simplest thing that
+                serves both.</strong> I start with data, talk to users and test early. AI speeds up the groundwork, so
+                more of my time goes into the&nbsp;details.
               </p>
             </div>
           </section>
