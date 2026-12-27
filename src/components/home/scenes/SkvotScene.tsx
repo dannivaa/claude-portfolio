@@ -1,152 +1,203 @@
-import { Check, Hourglass } from 'lucide-react';
+import type { CSSProperties } from 'react';
+import { Check, GraduationCap, Hourglass } from 'lucide-react';
 import { CardScene } from '@/components/home/scenes/CardScene';
-import { EASE, timeline, type Key, type Pose } from '@/components/home/scenes/timeline';
+import { Surface } from '@/components/home/scenes/parts';
+import { EASE, shot, type Key, type Rect } from '@/components/home/scenes/shot';
 import type { Project } from '@/lib/projects';
 
-// Skvot: the week's roadmap up close, a tap on the task with a deadline, the task rises with
-// its Lecture / Homework switch, the camera closes in on "Extend deadline", and the timer
-// gains a day. Same beats and easings as the Safey loop.
+// Skvot: the row with a deadline lifts out of the week's roadmap in the app's black outline and
+// opens into the task, carrying its timer into the header. Extend deadline answers inside the
+// button, the timer turns over from 08 to 32 hours, and the task folds back into its row.
 
-const T = timeline('sk', 9.6);
-const RESET = 8.12;
-const back = (pose: Pose): Key => [RESET + 0.01, pose];
+const T = shot('sk', 9);
+const { layer, show, surface } = T;
 
-// The tap lands first; only then does the camera move and the roadmap clear
-const road = T.layer({ s: 1.5, y: -14 }, [
-  [1.12, {}],
-  [1.55, { s: 1.62 }, EASE.camera],
-  [1.8, { o: 0 }, EASE.fade],
-  [RESET, { s: 1.35, y: -14 }],
-  [8.95, { o: 1, s: 1.5 }, EASE.rise],
+const ROW: Rect = { x: 266, y: 236, w: 668, h: 116, rad: 0 };
+const TASK: Rect = { x: 250, y: 40, w: 700, h: 595, rad: 32 };
+const inside = (r: Rect, by: number): Rect => ({ x: r.x + by, y: r.y + by, w: r.w - 2 * by, h: r.h - 2 * by, rad: r.rad });
+
+const TAP = 0.88;
+const OPEN = 1.02; // row to task
+const EXTEND = 4.75;
+const RETURN = 6.75; // task back to the row
+const REWIND = 8.15; // the timer goes back to 08 for the next loop
+const HIDDEN = 7.6;
+
+const camera = layer({ s: 1 }, [
+  [OPEN, 1.9, { s: 1.03 }, EASE.settle],
+  [4.1, 5.5, { s: 1.06 }, EASE.glide],
+  [RETURN, 7.8, { s: 1 }, EASE.settle],
 ]);
-const rowPress = T.layer({}, [[0.7, {}], [0.87, { s: 0.97 }, EASE.press], [1.08, { s: 1 }, EASE.press]]);
-const rowHint = T.layer({ o: 0 }, [[0.7, {}], [0.85, { o: 1 }, EASE.fade], [1.6, {}], [1.8, { o: 0 }, EASE.fade]]);
+const pressRow = T.press([TAP], 0.985, '600px 294px');
 
-const task = T.layer({ o: 0, s: 1.3, y: 60 }, [
-  [1.6, {}],
-  [2.4, { o: 1, y: 20 }, EASE.rise],
-  [5.5, {}],
-  [6.1, { s: 1.75, y: -170 }, EASE.zoom],
-  [7.7, {}],
-  [8.05, { o: 0 }, EASE.fade],
-  back({ o: 0, s: 1.3, y: 60 }),
+/* The outline is a black surface with a white one just inside it; it thins out as the task opens */
+const outline = surface(ROW, [
+  [OPEN, 1.8, TASK, EASE.morph],
+  [RETURN, 7.55, ROW, EASE.settle],
 ]);
-const rise = (at: number, from = 32) =>
-  T.layer({ o: 0, y: from }, [[at, {}], [at + 0.7, { o: 1, y: 0 }, EASE.rise], [RESET, {}], back({ o: 0, y: from })]);
-const head = rise(1.75, 24);
-const titleIn = rise(1.9);
-const segIn = rise(2.05);
-const bodyIn = rise(2.2);
-// The switch swaps what's below it: the lecture first, the homework once it flips
-const lectureBody = T.layer({}, [[3.28, {}], [3.48, { o: 0, y: -8 }, EASE.fade], [RESET, {}], back({ o: 1, y: 0 })]);
-const homeworkBody = T.layer({ o: 0, y: 8 }, [[3.36, {}], [3.62, { o: 1, y: 0 }, EASE.rise], [RESET, {}], back({ o: 0, y: 8 })]);
-const buttonIn = rise(2.35, 24);
+const paper = surface(inside(ROW, 3), [
+  [OPEN, 1.8, TASK, EASE.morph],
+  [RETURN, 7.55, inside(ROW, 3), EASE.settle],
+]);
+const lifted = layer({ o: 0 }, [[TAP - 0.06, TAP + 0.06, { o: 1 }, EASE.fade], [7.6, 7.9, { o: 0 }, EASE.fade]]);
+const shadow = layer({ o: 0 }, [[OPEN, 1.7, { o: 1 }], [RETURN, 7.4, { o: 0 }]]);
 
-// The switch slides from Lecture to Homework, like the Monthly / Yearly toggle on Safey
-const thumb = T.layer({}, [[3.25, {}], [3.55, { x: 199 }, EASE.toggle], [RESET, {}], back({ x: 0 })]);
-const segPress = T.layer({}, [[3.12, {}], [3.28, { s: 0.98 }, EASE.press], [3.45, { s: 1 }, EASE.press]]);
-const lectureText = T.layer({}, [[3.3, {}], [3.5, { o: 0 }, EASE.fade], [RESET, {}], back({ o: 1 })]);
-const homeworkText = T.layer({ o: 0 }, [[3.32, {}], [3.55, { o: 1 }, EASE.fade], [RESET, {}], back({ o: 0 })]);
+/* Carried from the row into the header */
+const icon = layer({ x: 290, y: 258 }, [
+  [OPEN, 1.8, { x: 744, y: 69 }, EASE.morph],
+  [RETURN, 7.55, { x: 290, y: 258 }, EASE.settle],
+]);
+const timer = layer({ x: 730, y: 257 }, [
+  [OPEN, 1.8, { y: 71 }, EASE.morph],
+  [RETURN, 7.55, { y: 257 }, EASE.settle],
+]);
+const before = layer({ o: 1, y: 0 }, [[EXTEND + 0.3, EXTEND + 0.6, { o: 0, y: -22 }], [7, 7.01, { y: 0 }, EASE.linear], [REWIND, REWIND + 0.4, { o: 1 }, EASE.fade]]);
+const after = layer({ o: 0, y: 22 }, [[EXTEND + 0.38, EXTEND + 0.8, { o: 1, y: 0 }], [REWIND, REWIND + 0.4, { o: 0 }, EASE.fade]], { reset: 8.7 });
+// Seconds change on the beat, without rolling, the way a digital clock does
+const seconds = layer({ y: 0 }, [1, 2, 3, 4, 5, 6, 7].map((t, i): Key => [t, t + 0.01, { y: -32 * (i + 1) }, EASE.linear]), { reset: 8.58 });
 
-const press = T.layer({}, [[6.3, {}], [6.47, { s: 0.95 }, EASE.press], [6.66, { s: 1 }, EASE.press]]);
-const btnOut = T.layer({}, [[6.56, {}], [6.76, { o: 0, y: -10 }, EASE.fade], [RESET, {}], back({ o: 1, y: 0 })]);
-const btnIn = T.layer({ o: 0, y: 10 }, [[6.66, {}], [6.92, { o: 1, y: 0 }, EASE.fade], [RESET, {}], back({ o: 0, y: 10 })]);
-const timerOut = T.layer({}, [[6.8, {}], [7.0, { o: 0, y: -8 }, EASE.fade], [RESET, {}], back({ o: 1, y: 0 })]);
-const timerIn = T.layer({ o: 0, y: 8 }, [[6.9, {}], [7.12, { o: 1, y: 0 }, EASE.fade], [RESET, {}], back({ o: 0, y: 8 })]);
+const rowText = layer({ o: 1 }, [[OPEN, OPEN + 0.14, { o: 0 }, EASE.fade], [7.08, 7.38, { o: 1 }, EASE.fade]]);
+const due = layer({ o: 1 }, [[5, 5.01, { o: 0 }, EASE.linear], [REWIND, REWIND + 0.4, { o: 1 }, EASE.fade]]);
+const extended = layer({ o: 0 }, [[5, 5.01, { o: 1 }, EASE.linear], [REWIND, REWIND + 0.4, { o: 0 }, EASE.fade]]);
+
+/* Task */
+const head = show(1.16, RETURN, 10);
+const title = show(1.2, RETURN, 16);
+const tabs = show(1.26, RETURN, 16);
+const body = show(1.32, RETURN, 16);
+const action = show(1.38, RETURN, 16);
+const thumb = layer({ x: 0 }, [[3.02, 3.42, { x: 310 }, EASE.morph]], { reset: HIDDEN });
+const lecture = layer({ o: 1 }, [[3.02, 3.2, { o: 0 }, EASE.fade]], { reset: HIDDEN });
+const homework = layer({ o: 0, y: 12 }, [[3.14, 3.6, { o: 1, y: 0 }]], { reset: HIDDEN });
+const pressExtend = T.press([EXTEND - 0.1], 0.965);
+const ask = layer({ o: 1 }, [[EXTEND + 0.3, EXTEND + 0.31, { o: 0 }, EASE.linear]], { reset: HIDDEN });
+const answer = layer({ o: 0 }, [[EXTEND + 0.04, EXTEND + 0.28, { o: 1 }, EASE.fade]], { reset: HIDDEN });
+
+const touchX = layer({ x: 1040 }, [
+  [0.05, 0.8, { x: 640 }, EASE.glide],
+  [1.2, 1.9, { x: 1040 }, EASE.glide],
+  [2.2, 2.86, { x: 790 }, EASE.glide],
+  [3.9, 4.55, { x: 650 }, EASE.glide],
+  [5.1, 5.9, { x: 1040 }, EASE.glide],
+]);
+const touchY = layer({ y: 740 }, [
+  [0.05, 0.8, { y: 312 }],
+  [1.2, 1.9, { y: 740 }],
+  [2.2, 2.86, { y: 262 }],
+  [3.9, 4.55, { y: 580 }],
+  [5.1, 5.9, { y: 740 }],
+]);
+const finger = T.press([TAP, 2.94, EXTEND - 0.1], 0.74, '0 0');
 
 const ROWS = [
-  { title: '66/ Prepare for a briefing with a real client', kind: 'Deadline', time: '08:13:23', deadline: true },
-  { title: '67/ Online meeting with the client', kind: 'Lecture', time: '19:30 · 04.04' },
-  { title: '68/ Feedback session', kind: 'Lecture', time: '19:30 · 09.04' },
+  { title: '67/ Online meeting with the client', date: '04.04' },
+  { title: '68/ Feedback session', date: '09.04' },
 ];
+const SECONDS = ['27', '26', '25', '24', '23', '22', '21', '20'];
+
+function Timer({ hours, className, style }: { hours: string; className: string; style: CSSProperties }) {
+  return (
+    <span className={`ks-timer ${className}`} style={style}>
+      {hours}:13:
+      <span className="ks-seconds">
+        <span style={seconds}>
+          {SECONDS.map((s) => (
+            <i key={s}>{s}</i>
+          ))}
+        </span>
+      </span>
+    </span>
+  );
+}
 
 export function SkvotScene({ project, label }: { project: Project; label: string }) {
   return (
-    <CardScene label={label} stage={project.stage} css={T.css()} className="scs">
-      <div className="scs-panel scs-road" style={road}>
-        <p className="scs-h">This week</p>
-        <div className="scs-chips">
-          <span className="is-on">All</span>
-          <span>UX/UI Designer</span>
-          <span>System Game Designer</span>
-        </div>
-        <p className="scs-group">UX/UI Designer</p>
-        <ul className="scs-rows">
-          {ROWS.map((row) => (
-            <li key={row.title} style={row.deadline ? rowPress : undefined}>
-              {row.deadline && <span className="scs-row-hint" style={rowHint} />}
-              <span className="scs-row-title">
-                {row.title}
-                <small className={row.deadline ? 'is-red' : undefined}>{row.kind}</small>
+    <CardScene label={label} stage={project.stage} css={T.css()} className="ks">
+      <div className="shot-fill" style={camera}>
+        <div className="ks-road">
+          <p className="ks-h">This week</p>
+          <div className="ks-chips">
+            <span>All</span>
+            <span className="is-on">UX/UI Designer</span>
+            <span>System Game Designer</span>
+          </div>
+          {ROWS.map((row, i) => (
+            <div key={row.title} className="ks-row" style={{ top: 292 + i * 104 }}>
+              <GraduationCap size={34} strokeWidth={2} />
+              <b>{row.title}</b>
+              <small>Lecture</small>
+              <span>
+                19:30
+                <br />
+                {row.date}
               </span>
-              <span className={`scs-row-time${row.deadline ? ' is-red' : ''}`}>{row.time}</span>
-            </li>
+            </div>
           ))}
-        </ul>
-      </div>
-
-      <div className="scs-panel scs-task" style={task}>
-        <div className="scs-task-top" style={head}>
-          <span className="scs-back">←</span>
-          <span className="scs-timer">
-            <Hourglass size={15} strokeWidth={2} />
-            <span className="scs-timer-val">
-              <span style={timerOut}>08:13:20</span>
-              <span className="is-new" style={timerIn}>32:13:20</span>
-            </span>
-          </span>
         </div>
-        <p className="scs-task-title" style={titleIn}>
+
+        <div className="shot-fill" style={pressRow}>
+          <div className="shot-fill" style={lifted}>
+            <Surface className="ks-outline" parts={outline} shadeStyle={shadow} />
+            <Surface className="ks-paper" parts={paper} />
+          </div>
+          <div className="ks-first" style={rowText}>
+            <b>66/ Prepare for a briefing with a real client</b>
+            <small className="is-red" style={due}>
+              Deadline
+            </small>
+            <small style={extended}>Extended by 24 hours</small>
+          </div>
+        </div>
+
+        <div className="ks-head" style={head}>
+          <span className="ks-back">←</span>
+        </div>
+        <p className="ks-title" style={title}>
           66/ Prepare for a briefing with a real client
         </p>
-        <div style={segIn}>
-          <div className="scs-seg" style={segPress}>
-            <span className="scs-seg-thumb" style={thumb} />
-            <span className="scs-seg-a">
-              <span className="scs-seg-dim">Lecture</span>
-              <span className="scs-seg-strong" style={lectureText}>
-                Lecture
-              </span>
-            </span>
-            <span className="scs-seg-b">
-              <span className="scs-seg-dim">Homework</span>
-              <span className="scs-seg-strong" style={homeworkText}>
-                Homework
-              </span>
-            </span>
-          </div>
+        <div className="ks-seg" style={tabs}>
+          <span className="ks-thumb" style={thumb} />
+          <span>Lecture</span>
+          <span>Homework</span>
         </div>
-        <div className="scs-body" style={bodyIn}>
-          <div className="scs-body-pane" style={lectureBody}>
+        <div className="ks-body" style={body}>
+          <div style={lecture}>
             <p>
-              <b>Lecture · 19:30, 02.04</b> How to run a first briefing with a real client: goals, questions and
-              expectations.
+              <b>Lecture, 02.04 at 19:30</b>
             </p>
-            <p>
-              <b>Attached:</b>
-              <br />— Recording, 1 h 24 min
-              <br />— Slides and the client brief
-            </p>
+            <p>How to run a first briefing with a real client: goals, questions and expectations.</p>
           </div>
-          <div className="scs-body-pane" style={homeworkBody}>
+          <div style={homework}>
             <p>
-              <b>Hi!</b> Your next homework: prepare questions for a briefing with a real client.
+              <b>Hi! Your next homework:</b> prepare questions for a briefing with a real client.
             </p>
             <p>
-              <b>To do this:</b>
-              <br />— Read the brief
-              <br />— Prepare questions for the client meeting
+              – Read the brief
+              <br />– Write down questions for the client
             </p>
           </div>
         </div>
-        <div style={buttonIn}>
-          <span className="scs-btn" style={press}>
-            <span style={btnOut}>Extend deadline</span>
-            <span className="scs-btn-done" style={btnIn}>
-              <Check size={16} strokeWidth={3} />
-              Deadline +24 hours
+        <div className="ks-action" style={action}>
+          <div className="ks-button" style={pressExtend}>
+            <span style={ask}>Extend deadline</span>
+            <span className="is-done" style={answer}>
+              <Check size={28} strokeWidth={3.25} /> Extended by 24 hours
             </span>
-          </span>
+          </div>
+        </div>
+
+        <div className="shot-at" style={icon}>
+          <Hourglass size={34} strokeWidth={2} />
+        </div>
+        <div className="shot-at ks-clock" style={timer}>
+          <Timer hours="08" className="is-red" style={before} />
+          <Timer hours="32" className="is-new" style={after} />
+        </div>
+
+        <div className="shot-at" style={touchX}>
+          <div className="shot-at" style={touchY}>
+            <div className="shot-touch" style={finger} />
+          </div>
         </div>
       </div>
     </CardScene>

@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
-
 /**
- * Frame for a coded work-card scene. Scales the 16:9 artboard (1200×675 unless the scene was
- * authored at its Figma size) to the card's width and
- * pauses every animation together while the card is off screen, so the layers never drift
- * apart. With reduced motion the loop holds on its opening frame.
+ * Frame for a coded case study loop. Scales the 16:9 artboard to the card's width and plays
+ * the loop whenever the card is on screen. With reduced motion the loop holds on its opening
+ * frame.
  */
 export function CardScene({
   label,
@@ -30,13 +28,13 @@ export function CardScene({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState<number | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / width));
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(([entry]) => setPlaying(entry.isIntersecting), { threshold: 0.2 });
     ro.observe(el);
     io.observe(el);
     return () => {
@@ -57,7 +55,7 @@ export function CardScene({
       <div
         className={`card-scene${className ? ` ${className}` : ''}`}
         aria-hidden="true"
-        data-paused={visible ? undefined : ''}
+        data-paused={playing ? undefined : ''}
         style={{ width, height, transform: `scale(${scale ?? 0})`, opacity: scale === null ? 0 : 1 }}
       >
         {children}

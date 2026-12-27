@@ -26,8 +26,7 @@
 
 /* ── Tokens and app frame ── */
 .ac-app,
-.ac-modal-wrap,
-.scq {
+.ac-modal-wrap {
   --ink: #101413;
   --ink-2: #3c4441;
   --mute: #7b8480;
@@ -55,8 +54,7 @@
 }
 
 .ac-app .num,
-.ac-modal-wrap .num,
-.scq .num {
+.ac-modal-wrap .num {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }

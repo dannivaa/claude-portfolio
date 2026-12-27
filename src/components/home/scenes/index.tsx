@@ -9,8 +9,8 @@ import { SkvotScene } from '@/components/home/scenes/SkvotScene';
 const LABELS: Record<Project['slug'], string> = {
   safey: 'Safey: tapping Get AI+ opens the paywall, the yearly plan is picked, the free trial starts and the payment goes through',
   quorra: 'Quorra, a concept recreation: an order passes its checks, the card digits are confirmed and the payout is sent',
-  gudfood: 'GudFood: the order is delivered, the rating sheet rises, five stars and two tags, and Done turns into a thank-you',
-  skvot: 'Skvot: the week roadmap, the task with a deadline opens, the switch moves to homework and the deadline gains a day',
+  gudfood: 'GudFood: the order is delivered and opens into the rating sheet, a swipe gives five stars, two tags are picked, and Order again starts the next delivery',
+  skvot: 'Skvot: a task with a deadline opens from this week’s roadmap, switches to its homework, and extending the deadline turns its timer from 8 to 32 hours',
 };
 
 /** The coded motion loop on a project's homepage card and case study hero. */
