@@ -21,7 +21,8 @@ const EXPERIENCE: Job[] = [
     field: 'Sports-fan rewards',
     platform: 'iOS',
     period: '2026',
-    summary: 'This work is under NDA for now.',
+    summary:
+      'An iOS app that rewards college sports fans and supports their schools. Reworked flows that felt overwhelming and hard to navigate, which reduced friction for users. Built up the design system and improved handoff, which cut back-and-forth with developers. Lead the design work with an external design studio.',
   },
   {
     title: 'Product Designer at Lyxonn',
