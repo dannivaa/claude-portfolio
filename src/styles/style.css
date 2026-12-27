@@ -645,6 +645,11 @@ html[data-boot] .nav {
   font-variant-numeric: tabular-nums;
 }
 
+/* A period never splits at its dash */
+.about-item-period {
+  white-space: nowrap;
+}
+
 .about-playlist {
   display: block;
   width: 100%;
@@ -878,6 +883,11 @@ html[data-boot] .nav {
 
   .hero {
     padding-top: 56px;
+  }
+
+  /* Narrower year column, so company and field stay on one line; the role keeps its 50% start */
+  .xp-row {
+    grid-template-columns: 120px calc(50% - 156px) minmax(0, 1fr);
   }
 
   .hero-grid {
