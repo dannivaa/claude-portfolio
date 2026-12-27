@@ -57,7 +57,7 @@
 }
 
 .shot-shade {
-  box-shadow: var(--shade, none);
+  background: radial-gradient(closest-side, var(--shade, transparent), transparent);
 }
 
 .shot-light {
@@ -263,7 +263,7 @@
 
 .qs-surface {
   --fill: #fff;
-  --shade: 0 60px 110px -40px rgba(8, 64, 44, 0.6);
+  --shade: rgba(8, 64, 44, 0.42);
 }
 
 .qs-client,
@@ -578,7 +578,7 @@
 
 .qs-go {
   --fill: #119e6b;
-  --shade: 0 24px 44px -20px rgba(10, 125, 83, 0.8);
+  --shade: rgba(10, 125, 83, 0.4);
 }
 
 .qs-go-label {
@@ -648,7 +648,7 @@
 
 .gs-surface {
   --fill: #fff;
-  --shade: 0 60px 110px -40px rgba(140, 60, 10, 0.55);
+  --shade: rgba(140, 60, 10, 0.4);
 }
 
 .gs-logo {
@@ -860,7 +860,7 @@
 
 .gs-orange {
   --fill: var(--gs-brand);
-  --shade: 0 22px 36px -18px rgba(196, 64, 23, 0.75);
+  --shade: rgba(196, 64, 23, 0.4);
 }
 
 .gs-label {
@@ -1053,7 +1053,7 @@
 
 .ks-outline {
   --fill: #000;
-  --shade: 0 60px 100px -40px rgba(0, 0, 0, 0.5);
+  --shade: rgba(0, 0, 0, 0.4);
 }
 
 .ks-paper {

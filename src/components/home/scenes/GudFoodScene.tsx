@@ -36,11 +36,6 @@ const camera = layer({ s: 1, y: 0 }, [
   [FOLD, 7.6, { s: 1.08 }, EASE.settle],
   [RESTART, 9.8, { s: 1 }, EASE.glide],
 ]);
-const light = layer({ x: -170, s: 1 }, [
-  [0.45, 2.55, { x: 200 }, EASE.glide],
-  [UNFOLD, 4, { x: 0, s: 1.4 }, EASE.glide],
-  [RESTART, 10, { x: -170, s: 1 }, EASE.glide],
-]);
 
 const card = surface(CARD, [[UNFOLD, 3.9, SHEET, EASE.morph], [FOLD, 7.6, CARD, EASE.morph]]);
 
@@ -50,7 +45,7 @@ const orange = surface(truckAt(0), [
   [UNFOLD, 3.9, DONE, EASE.morph],
   [FOLD, 7.6, AGAIN, EASE.morph],
   [RESTART, 9.6, truckAt(0), EASE.morph],
-]);
+], { depth: 56 });
 const orangeShadow = layer({ o: 0 }, [[UNFOLD, 3.9, { o: 1 }], [RESTART, 9.3, { o: 0 }]]);
 const truckX = layer({ x: 0, o: 1 }, [
   [...DRIVE, { x: STEP * 3 }, EASE.drive],
@@ -154,7 +149,7 @@ const DISHES = ['pho-bo', 'pho-chai', 'mien'];
 export function GudFoodScene({ project, label }: { project: Project; label: string }) {
   return (
     <CardScene label={label} stage={project.stage} css={T.css()} className="gs">
-      <div className="shot-light" style={light} />
+      <div className="shot-light" />
       <div className="shot-fill" style={camera}>
         <Surface className="gs-surface" parts={card} />
 

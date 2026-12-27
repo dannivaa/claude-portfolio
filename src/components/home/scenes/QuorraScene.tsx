@@ -32,12 +32,6 @@ const camera = layer({ s: 1, x: 0, y: 0 }, [
   [6.15, 6.9, { s: 1.1, y: 0 }, EASE.settle],
   [7.75, 8.7, { s: 1 }, EASE.glide],
 ]);
-const light = layer({ x: 0, y: 0, s: 1 }, [
-  [1, 2.6, { x: -150, y: 30 }, EASE.glide],
-  [3.6, 5, { x: 90, y: -40, s: 1.1 }, EASE.glide],
-  [6.1, 7, { x: 0, y: 0, s: 1.45 }],
-  [7.6, 9.3, { s: 1 }, EASE.glide],
-]);
 const queue = layer({ o: 1, s: 1, y: 0, rx: 0 }, [
   [1.1, 1.95, { s: 0.86, y: -58, rx: 9, o: 0.5 }, EASE.settle],
   [CONFIRM, 4.5, { s: 0.78, y: -84, o: 0.34 }, EASE.settle],
@@ -134,7 +128,7 @@ const go = surface({ ...BUTTON, y: BUTTON.y + 22 }, [
   [4.04, 4.6, { y: BUTTON.y }],
   [SEND, 6.6, RECEIPT, EASE.morph],
   [RETURN, 8.5, TAG, EASE.settle],
-], { reset: 9 });
+], { reset: 9, depth: 56 });
 const goIn = layer({ o: 0 }, [[4.04, 4.6, { o: 1 }], [8.5, 8.75, { o: 0 }, EASE.fade]]);
 const goLabel = layer({ o: 0 }, [[4.12, 4.5, { o: 1 }, EASE.fade], [6.13, 6.25, { o: 0 }, EASE.fade]]);
 const done = layer({ s: 0.6, o: 0 }, [[6.4, 6.9, { s: 1, o: 1 }, EASE.pop], [RETURN, 7.86, { o: 0 }, EASE.fade]], { reset: 8 });
@@ -189,7 +183,7 @@ function Coins({ from }: { from: string }) {
 export function QuorraScene({ project, label }: { project: Project; label: string }) {
   return (
     <CardScene label={label} stage={project.stage} css={T.css()} className="qs">
-      <div className="shot-light qs-light" style={light} />
+      <div className="shot-light qs-light" />
       <div className="shot-fill qs-camera" style={camera}>
         <div className="qs-queue" style={queue}>
           <div className="qs-tabs">

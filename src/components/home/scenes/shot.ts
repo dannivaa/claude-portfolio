@@ -104,10 +104,11 @@ export function shot(prefix: string, dur: number) {
    * A rounded rectangle that morphs between rects using transforms alone: two crossed bars and
    * four corner circles in one flat colour. Every piece moves linearly with the rect, so they
    * stay locked together through any easing. Pieces are authored at their largest size and
-   * scaled down, which keeps the edges sharp. `shade` is a box that follows the rect, for the
-   * drop shadow.
+   * scaled down, which keeps the edges sharp. `shade` is the drop shadow: a soft strip along the
+   * bottom edge. A blurred box-shadow would be a layer larger than the surface itself, and with
+   * several loops on screen those cost more to draw than everything else together.
    */
-  function surface(start: Rect, moves: RectKey[], { reset }: { reset?: number } = {}): SurfaceParts {
+  function surface(start: Rect, moves: RectKey[], { reset, depth = 150 }: { reset?: number; depth?: number } = {}): SurfaceParts {
     const rects = [start];
     for (const [, , rect] of moves) rects.push({ ...rects[rects.length - 1], ...rect });
     const W = Math.max(...rects.map((r) => r.w));
@@ -133,7 +134,7 @@ export function shot(prefix: string, dur: number) {
     }));
     return {
       pieces: R ? [...bars, ...corners] : [bars[0]],
-      shade: { borderRadius: R, ...part(W, H, (r) => ({ x: r.x, y: r.y, sx: r.w / W, sy: r.h / H })) },
+      shade: part(W, depth, (r) => ({ x: r.x, y: r.y + r.h - depth / 2, sx: r.w / W })),
     };
   }
 
