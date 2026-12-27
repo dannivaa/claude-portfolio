@@ -1162,7 +1162,7 @@
 
 .sfy-plan--year .sfy-plan-name { left: 0; top: 0; font-weight: 500; }
 .sfy-plan--year .sfy-price { left: 0; top: 20px; }
-.sfy-plan--year .sfy-per { left: 45px; top: 24px; color: rgba(20, 20, 20, 0.75); }
+.sfy-plan--year .sfy-per { left: 65px; top: 24px; color: rgba(20, 20, 20, 0.75); }
 .sfy-plan--year .sfy-month { left: 0; top: 44px; color: rgba(20, 20, 20, 0.75); }
 
 .sfy-badge {

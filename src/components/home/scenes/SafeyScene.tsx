@@ -155,7 +155,7 @@ export function SafeyScene({ project, label }: { project: Project; label: string
       <div className="sfy-pay" style={paywall}>
         <div className="sfy-text" style={text}>
           <p className="sfy-title">Unlock AI+</p>
-          <p className="sfy-sub">First 3 days free, then $6,99/month. Billed annually.</p>
+          <p className="sfy-sub">First 3 days free, then $6.67/month. Billed annually.</p>
         </div>
 
         <div className="sfy-list" style={list}>
@@ -179,16 +179,16 @@ export function SafeyScene({ project, label }: { project: Project; label: string
         <div className="sfy-toggle" style={toggle}>
           <span className="sfy-toggle-thumb" style={toggleThumb} />
           <div className="sfy-plan sfy-plan--month" style={monthly}>
-            <span className="sfy-price">$9,99</span>
+            <span className="sfy-price">$9.99</span>
             <span className="sfy-per">/month</span>
             <span className="sfy-plan-name">Monthly</span>
           </div>
           <div className="sfy-plan sfy-plan--year" style={yearly}>
             <span className="sfy-plan-name">Yearly</span>
-            <span className="sfy-price">$125</span>
+            <span className="sfy-price">$79.99</span>
             <span className="sfy-per">/year</span>
             <span className="sfy-month">
-              $6,99 <span>/month</span>
+              $6.67 <span>/month</span>
             </span>
           </div>
           <span className="sfy-badge">33% OFF</span>

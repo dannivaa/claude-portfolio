@@ -75,7 +75,7 @@ export function GudFoodScene({ project, label }: { project: Project; label: stri
             <img className="scg-logo" src="/images/motion/hanh.png" alt="" />
             <div>
               <p className="scg-name">Hanh cafe &amp; market</p>
-              <p className="scg-sub">21.08.25 · 7 items</p>
+              <p className="scg-sub">21.10.24 · 4 items</p>
             </div>
             <span className="scg-status">
               <span className="scg-status-a" style={outOld}>

@@ -119,7 +119,7 @@ export function SkvotScene({ project, label }: { project: Project; label: string
         <div className="scs-body" style={bodyIn}>
           <div className="scs-body-pane" style={lectureBody}>
             <p>
-              <b>Lecture · 19:30, 04.04</b> How to run a first briefing with a real client: goals, questions and
+              <b>Lecture · 19:30, 02.04</b> How to run a first briefing with a real client: goals, questions and
               expectations.
             </p>
             <p>
