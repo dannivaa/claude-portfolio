@@ -8,6 +8,12 @@ import type { CSSProperties } from 'react';
  * built from scaled pieces (see `surface`) instead of animating width and height.
  */
 
+/**
+ * The loops play like 30 fps video. Every move starts and ends on a frame, and each layer holds
+ * still between frames, so all layers step together. 24 looks filmic, 60 is close to smooth.
+ */
+export const FPS = 30;
+
 /** A damped spring sampled into a CSS linear() easing. Bounce 0 settles flat, 0.4 is lively. */
 function spring(bounce: number) {
   const z = 1 - bounce;
@@ -36,6 +42,42 @@ export const EASE = {
   fade: 'ease',
   linear: 'linear',
 } as const;
+
+/** The progress of a CSS easing at t, for the easings used here: ease, linear, linear(), cubic-bezier(). */
+function progress(ease: string, t: number): number {
+  if (ease === 'linear') return t;
+  const args = ease === 'ease' ? [0.25, 0.1, 0.25, 1] : ease.slice(ease.indexOf('(') + 1, -1).split(',').map(Number);
+  if (args.some(Number.isNaN)) throw new Error(`Unsupported easing: ${ease}`);
+  if (ease.startsWith('linear(')) {
+    const at = t * (args.length - 1);
+    const i = Math.min(Math.floor(at), args.length - 2);
+    return args[i] + (args[i + 1] - args[i]) * (at - i);
+  }
+  const [x1, y1, x2, y2] = args;
+  const bezier = (a: number, b: number, u: number) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (bezier(x1, x2, mid) < t) lo = mid;
+    else hi = mid;
+  }
+  return bezier(y1, y2, lo);
+}
+
+/** An easing held for each of a move's frames: a CSS linear() staircase, so it still runs off the main thread. */
+const stairs = new Map<string, string>();
+function stepped(ease: string, frames: number) {
+  const key = `${frames} ${ease}`;
+  let css = stairs.get(key);
+  if (!css) {
+    const pct = (i: number) => `${+((i / frames) * 100).toFixed(2)}%`;
+    const steps = Array.from({ length: frames }, (_, i) => `${+progress(ease, i / frames).toFixed(3)} ${pct(i)} ${pct(i + 1)}`);
+    css = `linear(${steps.join(',')},1)`;
+    stairs.set(key, css);
+  }
+  return css;
+}
 
 export type Rect = { x: number; y: number; w: number; h: number; rad: number };
 /** o opacity, x/y px, s scale, sx/sy scale per axis, r / rx rotation in degrees, d stroke-dashoffset */
@@ -80,21 +122,28 @@ export function shot(prefix: string, dur: number) {
     };
 
     let pose = { ...REST, ...start };
-    let last = 0;
+    let last = 0; // seconds, as written
+    let lastFrame = 0;
     const first = frame(pose);
     const stops: string[] = [];
-    const stop = (t: number, ease: string) =>
-      stops.push(`${n((t / dur) * 100)}%{${frame(pose)};animation-timing-function:${ease}}`);
+    const total = Math.round(dur * FPS);
+    const stop = (f: number, ease: string) =>
+      stops.push(`${n((f / total) * 100)}%{${frame(pose)};animation-timing-function:${ease}}`);
     if (keys[0]?.[0] !== 0) stop(0, EASE.linear);
     for (const [from, to, p, ease = EASE.out] of keys) {
       if (from < last || to <= from || to > dur) throw new Error(`${name}: key ${from}–${to} overlaps or runs past the loop`);
-      stop(from, ease);
+      // Snap to frames; a move shorter than a frame still takes one
+      const start = Math.max(Math.round(from * FPS), lastFrame);
+      const end = Math.max(Math.round(to * FPS), start + 1);
+      if (end > total) throw new Error(`${name}: key ${from}–${to} runs past the last frame`);
+      stop(start, stepped(ease, end - start));
       pose = { ...pose, ...p };
-      stop(to, EASE.linear);
+      stop(end, EASE.linear);
       last = to;
+      lastFrame = end;
     }
     if (frame(pose) !== first) throw new Error(`${name}: ends on "${frame(pose)}", starts on "${first}"`);
-    if (last < dur) stop(dur, EASE.linear);
+    if (lastFrame < total) stop(total, EASE.linear);
 
     blocks.push(`@keyframes ${name}{${stops.join('')}}`);
     return { animation: `${name} ${dur}s ease infinite both`, transformOrigin: origin };
