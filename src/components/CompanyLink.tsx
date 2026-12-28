@@ -1,10 +1,9 @@
 import type { CSSProperties } from 'react';
 import { COMPANIES, type Company } from '@/lib/companies';
 
-/** A company name that links to its site in a new tab; plain text while it has no link. */
+/** A company name that links to its site in a new tab. */
 export function CompanyLink({ name }: { name: Company }) {
   const company = COMPANIES[name];
-  if (!company) return name;
 
   return (
     <a
