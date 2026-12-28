@@ -25,7 +25,7 @@ const EXPERIENCE: Job[] = [
       'An iOS app that rewards college sports fans and supports their schools. Reworked flows that felt overwhelming and hard to navigate, which reduced friction for users. Built up the design system and improved handoff, which cut back-and-forth with developers. Lead the design work with an external design studio.',
   },
   {
-    title: 'Product Designer at Lyxonn',
+    title: 'Product Designer & UX/UI Designer at Lyxonn',
     field: 'Crypto & fintech',
     platform: 'Mobile & desktop',
     period: '2024 – 2026',

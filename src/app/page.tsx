@@ -10,7 +10,7 @@ type Job = { company: string; field: string; role: string; platform: string; per
 /** Years only, no months. Keep roles and years in step with the About page, the CV and LinkedIn. */
 const EXPERIENCE: Job[] = [
   { company: 'Homecrowd', field: 'Sports-fan rewards', role: 'Product Designer', platform: 'iOS', period: '2026' },
-  { company: 'Lyxonn', field: 'Crypto & fintech', role: 'Product Designer', platform: 'Mobile & desktop', period: '2024 – 2026' },
+  { company: 'Lyxonn', field: 'Crypto & fintech', role: 'Product Designer & UX/UI Designer', platform: 'Mobile & desktop', period: '2024 – 2026' },
   { company: 'GudFood Vdoma', field: 'Food delivery', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
   { company: 'Skvot', field: 'Edtech', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
 ];
