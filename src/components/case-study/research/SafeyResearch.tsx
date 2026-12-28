@@ -21,11 +21,11 @@ export function SafeyRevenueChart() {
   return (
     <CsFigure
       tag="Revenue per download, last month"
-      caption="Six AI companion apps, picked as the category’s top earners and most downloaded."
+      caption="The top-earning and most downloaded AI companion apps I compared."
     >
       <InView className="sf-rpd">
         <div className="sf-rpd-hero">
-          <p className="sf-rpd-label">The reference</p>
+          <p className="sf-rpd-label">Highest of the six</p>
           <p className="sf-rpd-number">${LEAD.rpd.toFixed(2)}</p>
           <p className="sf-rpd-note">
             per download at {LEAD.name}, {Math.round(LEAD.rpd / LAST.rpd)}× {LAST.name}.
@@ -62,7 +62,7 @@ const MOMENTS = [
     apps: [{ app: 'Replika', push: 'Yearly only, no trial' }],
   },
   {
-    when: 'Only when you go looking',
+    when: 'Only if you look for it',
     apps: [
       { app: 'Character AI', push: 'Yearly discount' },
       { app: 'HiWaifu', push: '4 plans, trial on the low tier' },
@@ -97,15 +97,15 @@ export function SafeyPaywallMatrix() {
 }
 
 const USUAL = [
-  { key: 'catalogue', label: 'A catalogue of companions' },
-  { key: 'chat', label: 'Text chats and calls' },
-  { key: 'paywall', label: 'A paywall for the rest' },
+  { key: 'catalogue', label: 'Pick a companion' },
+  { key: 'chat', label: 'Chat or call' },
+  { key: 'paywall', label: 'Pay for more' },
 ] as const;
 
 /** The shape every app in the teardown shares, drawn in grey so it reads as the category and not as Safey. */
 export function SafeyUsualApp() {
   return (
-    <CsFigure tag="The usual companion app" caption="A sketch of the pattern, drawn from my teardown of six apps.">
+    <CsFigure tag="The usual companion app" caption="The flow these apps share, sketched from my comparison.">
       <InView className="sf-usual">
         <ol>
           {USUAL.map((s, i) => (
@@ -124,25 +124,11 @@ export function SafeyUsualApp() {
   );
 }
 
-/** Colours read from the app's own screens: the button orange and the sky behind every screen. */
-const PALETTE = [
-  { name: 'Warm', hex: '#e88641' },
-  { name: 'Cold', hex: '#7bcbe3' },
-];
-
 export function SafeyIdentity() {
   return (
     <InView className="sf-look">
       <div className="sf-look-art">
         <Image src="/images/Safey/02.png" alt="Safey’s line drawing of two people hugging" width={1560} height={3376} sizes="(max-width: 768px) 100vw, 560px" />
-      </div>
-      <div className="sf-look-colors">
-        {PALETTE.map((c) => (
-          <p key={c.hex} style={{ background: c.hex }}>
-            {c.name}
-            <span>{c.hex}</span>
-          </p>
-        ))}
       </div>
       <div className="sf-look-screens">
         <Image src="/images/Safey/02.png" alt="Safey onboarding: “Find someone you can get close with”" width={1560} height={3376} sizes="280px" />
@@ -154,14 +140,14 @@ export function SafeyIdentity() {
 
 /** Median download-to-paid conversion by day 35, RevenueCat State of Subscription Apps 2026. */
 const BENCHMARKS = [
-  { name: 'Freemium apps', note: 'Safey’s bar', value: 2.1, lead: true },
-  { name: 'Hard paywalls', note: 'No free tier', value: 10.7, lead: false },
+  { name: 'Freemium apps', note: 'What Safey has to beat', value: 2.1, lead: true },
+  { name: 'Hard paywalls', note: 'No free version', value: 10.7, lead: false },
 ];
 
 export function SafeyBenchmark() {
   const max = Math.max(...BENCHMARKS.map((b) => b.value));
   return (
-    <CsFigure tag="Downloads that turn into paying users by day 35">
+    <CsFigure tag="Downloads that become paying users by day 35">
       <InView className="sf-bench">
         <ul>
           {BENCHMARKS.map((b) => (
@@ -188,7 +174,7 @@ export function SafeyMetrics() {
   return (
     <CsFigure
       tag="What I’d measure at each step"
-      caption="AI apps churn about 30% faster in the same report, so a sale only counts if the subscriber stays. Refunds catch anyone who forgot to cancel the trial."
+      caption="AI apps lose subscribers about 30% faster, according to the same report, so I’d also watch how many people stay. Refunds would show whether people forgot to cancel the trial."
     >
       <div className="sf-journey">
         <ol className="sf-journey-steps">

@@ -14,11 +14,11 @@
   color: var(--muted);
 }
 
-[data-project='safey'] #the-test .cs-fig-panel {
+[data-project='safey'] #success-metrics .cs-fig-panel {
   background: color-mix(in srgb, var(--cs-soft) 70%, #fff);
 }
 
-[data-project='safey'] #the-test .cs-fig-tag {
+[data-project='safey'] #success-metrics .cs-fig-tag {
   color: var(--cs-primary);
 }
 
@@ -282,7 +282,7 @@
 .sf-look {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: 300px 164px;
+  align-items: start;
   gap: 16px;
 }
 
@@ -298,10 +298,6 @@
   transition-delay: 0.1s;
 }
 
-.sf-look > div:nth-child(3) {
-  transition-delay: 0.2s;
-}
-
 .sf-look[data-reveal='waiting'] > div {
   opacity: 0;
   transform: translateY(28px);
@@ -310,45 +306,24 @@
 /* The onboarding screen, cropped to its drawing */
 .sf-look-art {
   position: relative;
+  aspect-ratio: 0.98;
 }
 
 .sf-look-art img {
   position: absolute;
-  left: 0;
+  left: -9%;
   top: 0;
-  width: 100%;
+  width: 118%;
+  max-width: none;
   height: auto;
-  transform: translateY(-7.5%);
-}
-
-.sf-look-colors {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.sf-look-colors p {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 20px;
-  font-weight: 500;
-  font-size: 19px;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.sf-look-colors span {
-  font-weight: 400;
-  font-size: 15px;
-  letter-spacing: 0;
+  transform: translateY(-6.2%);
 }
 
 .sf-look-screens {
-  grid-column: 2;
-  grid-row: 1 / 3;
   display: flex;
   justify-content: center;
   gap: 20px;
+  aspect-ratio: 0.98;
   padding: 40px 24px 0;
   background: radial-gradient(70% 95% at 50% 50%, var(--cs-c2), var(--cs-c1));
 }
@@ -517,27 +492,11 @@
   }
 
   .sf-look {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
     gap: 12px;
   }
 
   .sf-look > div {
     border-radius: 20px;
-  }
-
-  .sf-look-art {
-    aspect-ratio: 1.7;
-  }
-
-  .sf-look-colors {
-    height: 110px;
-  }
-
-  .sf-look-screens {
-    grid-column: auto;
-    grid-row: auto;
-    height: 380px;
   }
 
   .sf-bench li {
@@ -557,8 +516,13 @@
 }
 
 @media (max-width: 480px) {
-  .sf-look-art {
-    aspect-ratio: 1.2;
+  .sf-look {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sf-look-screens {
+    aspect-ratio: auto;
+    height: 380px;
   }
 
   /* Six app names don't fit side by side here, so the bars lie down */

@@ -8,26 +8,26 @@ type Decision = { title: string; body: string; spot: { x: number; y: number; w: 
 
 const DECISIONS: Decision[] = [
   {
-    title: 'Free and AI+, side by side',
-    body: 'The table shows what you’re missing at the moment you decide, the way CHAI’s does.',
+    title: 'A simple comparison',
+    body: 'You can see what AI+ adds while you’re deciding. CHAI does this too.',
     spot: { x: 4, y: 27, w: 90, h: 43.7, r: 20 },
     camera: 5,
   },
   {
-    title: 'Two plans',
-    body: 'HiWaifu sells four and earns the least per download, $0.40.',
+    title: 'Monthly or yearly',
+    body: 'HiWaifu has four plans and makes the least per download, $0.40, so I kept it to two.',
     spot: { x: 4.6, y: 72.4, w: 90.2, h: 10.6, r: 18 },
     camera: 30,
   },
   {
-    title: 'Yearly is the easy pick',
-    body: 'The 33% badge points to it. Monthly stays for people who won’t commit to a year.',
+    title: 'A discount on yearly',
+    body: 'The yearly plan saves 33%. People who don’t want to commit that long can still pay monthly.',
     spot: { x: 49.8, y: 72.9, w: 44.4, h: 9.6, r: 16 },
     camera: 30,
   },
   {
-    title: 'The trial comes with yearly',
-    body: 'It’s a bet on the product: people who like the three days keep the year.',
+    title: 'A free trial',
+    body: 'It only comes with the yearly plan. If people like Safey after three days, I expect them to stay.',
     spot: { x: 4.6, y: 84.7, w: 90.2, h: 7, r: 24 },
     camera: 30,
   },
