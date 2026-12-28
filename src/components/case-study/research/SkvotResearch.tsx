@@ -1,47 +1,14 @@
 import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { CsFigure } from '@/components/case-study/CaseStudy';
-
-const STAGES = ['App goals', 'Moodboard', 'Analysis', 'Design concept'];
-
-const GOALS = [
-  'Give students one place for every important interaction with their course.',
-  'Steer more people toward Skvot itself, not just the course they bought.',
-];
-
-export function SkvotProcess() {
-  return (
-    <CsFigure tag="Process" title="Four stages, two goals the app had to serve">
-      <ol className="sk-stages">
-        {STAGES.map((s, i) => (
-          <li key={s}>
-            <span className="sk-stage-n" aria-hidden="true">
-              #{i + 1}
-            </span>
-            <span className="sk-stage-name">{s}</span>
-          </li>
-        ))}
-      </ol>
-      <div className="sk-goals">
-        {GOALS.map((g, i) => (
-          <div key={g} className="sk-goal">
-            <p className="sk-goal-tag">Goal 0{i + 1}</p>
-            <p className="sk-goal-body">{g}</p>
-          </div>
-        ))}
-      </div>
-    </CsFigure>
-  );
-}
+import { CsTour, type TourStep } from '@/components/case-study/CsTour';
+import { InView } from '@/components/case-study/InView';
 
 const MOODBOARD = Array.from({ length: 12 }, (_, i) => `/images/Skvot/moodboard/${String(i + 1).padStart(2, '0')}.jpg`);
 
 export function SkvotMoodboard() {
   return (
-    <CsFigure
-      tag="Moodboard"
-      title="Poster type, collage and street style"
-      caption="The brand already lives in pop culture, so the references came from posters, zines and streetwear rather than other learning apps."
-    >
+    <CsFigure tag="Moodboard" tone="context">
       <div className="sk-mood">
         {MOODBOARD.map((src) => (
           <div key={src} className="sk-mood-tile">
@@ -63,9 +30,9 @@ const RATING_LABEL: Record<Rating, string> = {
 };
 
 const RATING_NOTE: Record<Rating, string> = {
-  good: 'Good UX/UI, no notes',
-  minor: 'Unpolished, not critical',
-  poor: 'Poorly done, gets in the way',
+  good: 'Works well',
+  minor: 'Unpolished but usable',
+  poor: 'Gets in the way',
   none: 'The product doesn’t have it',
 };
 
@@ -83,9 +50,9 @@ const FEATURES: { name: string; ratings: Rating[] }[] = [
 export function SkvotCompetitors() {
   return (
     <CsFigure
-      tag="Competitor analysis"
-      title="Where each learning platform’s UX holds up"
-      caption="Prjctr is still the main rival, and now it’s clear where it falls short. Skvot’s edge is everything around the course: content, collabs and podcasts."
+      tag="UX of five learning platforms"
+      tone="context"
+      caption="Skvot also has articles, podcasts and brand collaborations, which I wanted the app to make more use of."
     >
       <table className="sk-matrix">
         <thead>
@@ -146,9 +113,8 @@ const LEGEND = [
 export function SkvotHomeStructure() {
   return (
     <CsFigure
-      tag="Information architecture"
-      title="Homepage: schedule first, culture woven through"
-      caption="Courses are interleaved with Culture content, so the feed keeps pointing students back to Skvot beyond the course they’re on."
+      tag="Home screen structure"
+      caption="Articles and podcasts sit between the courses, so students keep finding other things on Skvot."
     >
       <div className="sk-ia">
         <ul className="sk-ia-notes sk-ia-notes--left" aria-label="Top bar, left">
@@ -181,6 +147,100 @@ export function SkvotHomeStructure() {
           <li key={l.kind}>
             <span className={`sk-swatch sk-key--${l.kind}`} aria-hidden="true" />
             {l.label}
+          </li>
+        ))}
+      </ul>
+    </CsFigure>
+  );
+}
+
+export function SkvotLimits() {
+  return (
+    <CsFigure tag="Homework on a phone">
+      <InView className="sk-limits">
+        <div className="sk-limit">
+          <strong>82%</strong>
+          <p>of students hand in PSD, AI or Figma files, which a phone can’t handle.</p>
+          <div className="sk-share" aria-hidden="true">
+            <span style={{ width: '82%' }} />
+          </div>
+        </div>
+        <div className="sk-limit">
+          <strong>28 of 34</strong>
+          <p>lecturers can’t open those files on their phone.</p>
+          <div className="sk-dots" aria-hidden="true">
+            {Array.from({ length: 34 }, (_, i) => (
+              <i key={i} className={i < 28 ? 'is-on' : undefined} />
+            ))}
+          </div>
+        </div>
+      </InView>
+    </CsFigure>
+  );
+}
+
+const TAB_STEPS: TourStep[] = [
+  {
+    title: 'Home',
+    body: 'This week’s lectures and deadlines are at the top, with new articles below.',
+    spot: { x: 2, y: 13.6, w: 96, h: 38.6, r: 14 },
+    screen: 0,
+  },
+  {
+    title: 'Culture',
+    body: 'Courses, articles, podcasts and guides used to be spread across the site. They’re in one tab now.',
+    spot: { x: 3, y: 19.8, w: 94, h: 6, r: 8 },
+    screen: 1,
+  },
+  {
+    title: 'My courses',
+    body: 'Each lecture has its homework, the grade and the lecturer’s feedback.',
+    spot: { x: 2.4, y: 68, w: 95.2, h: 20.2, r: 10 },
+    screen: 2,
+    camera: 22,
+  },
+  {
+    title: 'Chat',
+    body: 'Students can message lecturers and support here, so they don’t need Telegram.',
+    spot: { x: 2, y: 51.2, w: 96, h: 37.4, r: 14 },
+    screen: 3,
+    camera: 22,
+  },
+];
+
+const shot = (n: number, alt: string) => ({ src: `/images/Skvot/0${n}.png`, alt, width: 1179, height: 2556 });
+
+export function SkvotTabs() {
+  return (
+    <CsTour
+      steps={TAB_STEPS}
+      screens={[
+        shot(2, 'Home: the week’s lectures and deadlines above the latest articles'),
+        shot(3, 'Culture tab with filters for courses and articles'),
+        shot(7, 'Homework for a lecture with the grade and the lecturer’s feedback'),
+        shot(9, 'Conversation with a lecturer about homework'),
+      ]}
+    />
+  );
+}
+
+/** What each part of the app should change. */
+const TRACK = [
+  { change: 'A native app', metric: 'Daily active users' },
+  { change: 'Chat and quicker feedback', metric: 'Course completion' },
+  { change: 'One Culture tab', metric: 'Content consumption' },
+  { change: 'Grading on a phone', metric: 'Feedback turnaround' },
+];
+
+export function SkvotMetrics() {
+  return (
+    <CsFigure tag="What each change should affect">
+      <ul className="sk-track">
+        {TRACK.map((t) => (
+          <li key={t.change}>
+            {t.change}
+            <ArrowRight size={18} strokeWidth={1.75} aria-hidden />
+            <strong>{t.metric}</strong>
           </li>
         ))}
       </ul>

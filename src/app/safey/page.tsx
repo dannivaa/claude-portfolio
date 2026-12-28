@@ -1,22 +1,13 @@
 import type { Metadata } from 'next';
 import '@/styles/case-study.css';
+import '@/styles/case-story.css';
 import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
-import {
-  CsFacts,
-  CsFlows,
-  CsHeader,
-  CsHeroMedia,
-  CsLayout,
-  CsPoints,
-  CsSection,
-  CsText,
-  CsVisuals,
-  type Screen,
-} from '@/components/case-study/CaseStudy';
+import { CsFacts, CsHeader, CsHeroMedia, CsLayout, CsSection, CsText, CsVisuals } from '@/components/case-study/CaseStudy';
 import { getProject } from '@/lib/projects';
-import { SafeyMetrics, SafeyPatterns, SafeyPaywallMatrix, SafeyRevenueChart } from '@/components/case-study/research/SafeyResearch';
+import { CsBars, CsJourney, CsSketches } from '@/components/case-study/CsStory';
+import { SafeyIdentity, SafeyPaywall, SafeyPaywallMatrix, SafeyRevenueChart } from '@/components/case-study/research/SafeyResearch';
 
 const project = getProject('safey');
 
@@ -24,8 +15,6 @@ export const metadata: Metadata = {
   title: `${project.name}: ${project.title}`,
   description: project.summary,
 };
-
-const screen = (n: number, alt: string): Screen => ({ src: `/images/Safey/0${n}.png`, alt, width: 1560, height: 3376 });
 
 export default function SafeyCaseStudy() {
   return (
@@ -41,144 +30,92 @@ export default function SafeyCaseStudy() {
               project={project}
               facts={[
                 { label: 'Role', value: 'Product Designer' },
-                { label: 'Timeline', value: 'March — May 2026' },
+                { label: 'Timeline', value: 'March to May 2026' },
                 { label: 'Scope', value: 'Product Audit · Competitor Research · Brand Identity · Paywall Design' },
               ]}
             />
 
-            <CsSection label="Overview" title="How does an AI companion stand out, and earn, in a market where every app looks the same?">
+            {/* The headlines tell the story on their own, and each section shows what it says */}
+            <CsSection label="Problem" title="AI companion apps are hard to tell apart.">
               <CsText>
-                <p>Safey is an AI companion app built around a single mission: solving social isolation. It&rsquo;s for people aged 15–35 — introverts, people afraid of new connections, anyone who needs a space to be heard without judgment. The name itself is the promise: safety, warmth, a place to be yourself.</p>
-              </CsText>
-              <CsPoints
-                items={[
-                  { title: 'Product audit', body: 'Used and audited Replika, the closest product in the space.' },
-                  { title: 'Competitor research', body: 'Six competitors ranked by what each download is worth.' },
-                  { title: 'Brand and paywall', body: 'A warm identity and a paywall built on what actually converts.' },
-                ]}
-              />
-            </CsSection>
-
-            <CsSection label="Problem" title="Every AI companion looks and feels the same.">
-              <CsText>
-                <p>The AI companion market is growing rapidly but is visually and emotionally undifferentiated. Generic UI, interchangeable feature sets, no distinctive identity.</p>
-                <p>Most products treat monetization as an afterthought, presenting paywalls without strategy or brand alignment.</p>
-              </CsText>
-            </CsSection>
-
-            <CsSection label="Opportunity" title="Own the emotional territory, and monetize like the best in the category.">
-              <CsPoints
-                items={[
-                  { title: 'A distinctive identity', body: 'Nobody in the space had claimed warmth and closeness as a brand.' },
-                  { title: 'Monetization from data', body: 'A model built on what works in the market, not on guesswork.' },
-                ]}
-              />
-            </CsSection>
-
-            <CsSection label="Solution" title="A subscription app with a warm identity and a paywall built on the category’s best earner.">
-              <CsText>
-                <p>In an AI companion, all core value is interdependent. Voice calls, shared photos, personality customization, unlimited messaging: none of them work as standalone purchases. Subscription is the model that matches the product.</p>
-              </CsText>
-            </CsSection>
-
-            <CsSection label="Core flows" title="From the first hello to the paywall.">
-              <CsFlows
-                project={project}
-                items={[
-                  {
-                    screen: screen(2, 'Safey onboarding: “Find someone you can get close with”'),
-                    title: 'Onboarding',
-                    body: 'Sets the tone: someone to get close with, in a warm, hand-drawn style.',
-                  },
-                  {
-                    screen: screen(1, 'Safey home: companion cards filtered by Romance, Sport and Vampire'),
-                    title: 'Choosing a companion',
-                    body: 'A catalogue of personalities, filtered by what you’re into.',
-                  },
-                  {
-                    screen: screen(3, 'Safey AI+ paywall with a Free versus AI+ feature table and monthly or yearly plans'),
-                    title: 'The AI+ paywall',
-                    body: 'Free vs AI+ side by side, with a monthly and a yearly plan.',
-                  },
-                ]}
-              />
-            </CsSection>
-
-            <CsSection label="Research" title="Ranking competitors by what each download is worth.">
-              <CsText>
-                <p>Before designing the monetization, I used and audited Replika, the most conceptually similar product and the second most efficient monetizer in the category at $4.00 per download.</p>
-                <p>Then six competitors were ranked by revenue per download: not raw revenue, but monetization efficiency. CHAI leads at <strong>$6.67 per download</strong> and became the primary reference for Safey&rsquo;s paywall logic.</p>
+                <p>Safey is for people between 15 and 35 who feel lonely: introverts, people who find it hard to meet anyone new, or anyone who wants to talk without being judged. I compared six apps in this space. Their features barely differed, and they looked much the same.</p>
               </CsText>
               <CsVisuals>
-                <SafeyRevenueChart />
-                <SafeyPaywallMatrix />
-                <SafeyPatterns />
+                <CsSketches
+                  tag="The usual companion app"
+                  caption="The flow these apps share, sketched from my comparison."
+                  items={[
+                    { kind: 'catalogue', label: 'Pick a companion' },
+                    { kind: 'chat', label: 'Chat or call' },
+                    { kind: 'paywall', label: 'Pay for more' },
+                  ]}
+                />
               </CsVisuals>
             </CsSection>
 
-            <CsSection label="Key insights" title="People pay for commitment they’ve tried, and for a companion that feels like theirs.">
-              <CsPoints
-                items={[
-                  {
-                    title: 'Don’t ask for everything up front',
-                    body: 'Replika sells annual only, with no trial and no monthly plan: maximum commitment before any value.',
-                  },
-                  {
-                    title: 'Personal is what people pay for',
-                    body: 'The more the companion feels tailored to you, the stronger the reason to subscribe.',
-                  },
-                  {
-                    title: 'Simple beats plentiful',
-                    body: 'HiWaifu’s four-plan structure sits at the bottom of the dataset at $0.40 per download.',
-                  },
-                ]}
-              />
-            </CsSection>
-
-            <CsSection label="Design decisions" title="Every paywall decision traces back to the data.">
-              <CsPoints
-                items={[
-                  {
-                    title: 'Free trial on the yearly plan only',
-                    body: 'If the product delivers, people who try premium commit to the year rather than downgrade.',
-                  },
-                  { title: 'Two tiers: Free and AI+', body: 'Multi-tier structures create decision paralysis.' },
-                  {
-                    title: 'Monthly + yearly, with a 33% badge',
-                    body: 'A lower-friction way in, while the badge anchors yearly as the obvious choice.',
-                  },
-                  {
-                    title: 'A feature comparison table',
-                    body: 'Shows the gap between Free and AI+ at the exact moment of decision, the way CHAI does.',
-                  },
-                  {
-                    title: 'A warm blue and orange identity',
-                    body: 'Hand-drawn illustration and a palette chosen for closeness, in a category that all looks alike.',
-                  },
-                ]}
-              />
-            </CsSection>
-
-            <CsSection label="Outcome" title="A hypothesis with a bar to clear: beat the freemium median.">
+            <CsSection label="Competitor research" title="CHAI makes the most money per download.">
               <CsText>
-                <p>Safey is a concept, so there is no result yet. What it has is a hypothesis, and a public benchmark to test it against.</p>
-                <p>Freemium apps convert a median <strong>2.1%</strong> of downloads to paid within 35 days, according to RevenueCat&rsquo;s <a href="https://www.revenuecat.com/state-of-subscription-apps" target="_blank" rel="noreferrer">State of Subscription Apps 2026</a>. Hard paywalls reach 10.7%, but Safey keeps a free tier, so 2.1% is the honest comparison.</p>
+                <p>Grok has the highest revenue, but it also has 5 million downloads. CHAI made $2M from 300,000, so I studied how it sells its subscription.</p>
               </CsText>
-              <CsPoints
-                items={[
-                  { title: 'Benchmark: 2.1%', body: 'Median download-to-paid conversion for freemium apps, measured at day 35.' },
-                  {
-                    title: 'Hypothesis: above the median',
-                    body: 'Two tiers, the trial on the yearly plan and a comparison table at the moment of decision lift Safey past 2.1%.',
-                  },
-                  {
-                    title: 'Guardrail: churn',
-                    body: 'AI apps churn about 30% faster in the same report, so a conversion only counts if the subscriber stays.',
-                  },
-                ]}
-              />
               <CsVisuals>
-                <SafeyMetrics />
+                <SafeyRevenueChart />
+              </CsVisuals>
+            </CsSection>
+
+            <CsSection label="Key insight" title="CHAI offers a free trial before asking for a full year.">
+              <CsText>
+                <p>Its paywall comes up right after sign-up, with three free days on the yearly plan. Replika, the app closest to Safey, only sells a yearly plan and has no trial. You have to commit to a year before you can try any of the paid features.</p>
+              </CsText>
+              <CsVisuals>
+                <SafeyPaywallMatrix />
+              </CsVisuals>
+            </CsSection>
+
+            <CsSection label="Paywall design" title="I gave Safey a three-day trial on the yearly plan.">
+              <CsText>
+                <p>There is one subscription, AI+, because calls, photos and a custom personality don&rsquo;t make much sense sold separately. I based the rest of the screen on what I&rsquo;d seen in the other apps.</p>
+              </CsText>
+              <CsVisuals>
+                <SafeyPaywall />
+              </CsVisuals>
+            </CsSection>
+
+            <CsSection label="Brand identity" title="I wanted Safey to feel warm and personal.">
+              <CsText>
+                <p>The illustrations are hand-drawn, starting with the hug on the first screen. The companions have their own styles too, from realistic to cartoon and anime.</p>
+              </CsText>
+              <CsVisuals>
+                <SafeyIdentity />
+              </CsVisuals>
+            </CsSection>
+
+            <CsSection label="Success metrics" title="Safey hasn’t launched, so I set a target.">
+              <CsText>
+                <p>The median freemium app turns <strong>2.1%</strong> of downloads into paying users within 35 days, according to RevenueCat&rsquo;s <a href="https://www.revenuecat.com/state-of-subscription-apps" target="_blank" rel="noreferrer">State of Subscription Apps 2026</a>. That&rsquo;s the number I&rsquo;d want Safey to beat, and I think the trial and the comparison table would help.</p>
+              </CsText>
+              <CsVisuals>
+                <CsBars
+                  tag="Downloads that become paying users by day 35"
+                  bars={[
+                    { name: 'Freemium apps', note: 'What Safey has to beat', value: 2.1, label: '2.1%', lead: true },
+                    { name: 'Hard paywalls', note: 'No free version', value: 10.7, label: '10.7%' },
+                  ]}
+                />
+                <CsJourney
+                  tag="What I’d measure at each step"
+                  caption="AI apps lose subscribers about 30% faster, according to the same report, so I’d also watch how many people stay. Refunds would show whether people forgot to cancel the trial."
+                  steps={[
+                    { label: 'Sees the paywall', metric: 'Trial start rate' },
+                    { label: 'Starts the 3-day trial', metric: 'Trial → paid, yearly' },
+                    { label: 'Pays for the year', metric: 'Refund rate' },
+                    { label: 'Stays subscribed' },
+                  ]}
+                  exit={
+                    <>
+                      Leaves at the paywall: <strong>paywall drop-off</strong>
+                    </>
+                  }
+                />
               </CsVisuals>
             </CsSection>
           </CsLayout>

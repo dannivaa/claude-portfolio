@@ -1,46 +1,23 @@
 import { CsFigure } from '@/components/case-study/CaseStudy';
+import { CsTour, type TourStep } from '@/components/case-study/CsTour';
 
-/** From the business ask down to the one question the interviews had to answer. */
-const LADDER = [
-  { label: 'Business challenge', value: 'Grow LTV with a loyalty programme' },
-  { label: 'Problem', value: 'Make loyalty a reason to place the next order' },
-  { label: 'Research goal', value: 'Uncover customers’ needs and barriers' },
-  { label: 'Research question', value: 'What drives the decision to buy frozen food?' },
+/** Two stories from the interviews: what went wrong, and where it ended. */
+const LOST = [
+  { story: 'One customer had a problem with an order and complained through Glovo.', end: 'Nobody replied.' },
+  { story: 'Another was promised a bonus item that never arrived.', end: 'The app had no way to ask about it.' },
 ];
 
-const QUESTIONS = [
-  'Why do you buy frozen food? What makes you reach for it?',
-  'What could stop you, or worries you, when buying frozen food?',
-  'What matters most for you to become a regular customer of a frozen food service or store?',
-  'Tell me about a service with a reward system you enjoy. Why does it work for you?',
-  'Have you ever ordered frozen food for delivery? What was good and what wasn’t?',
-];
-
-export function GudFoodBrief() {
+export function GudFoodLostFeedback() {
   return (
-    <CsFigure
-      tag="Research plan"
-      title="From a business ask to five interview questions"
-      caption="Written after meeting the GudFood product team, so every question traced back to the business problem."
-    >
-      <div className="gf-plan">
-        <ol className="gf-ladder">
-          {LADDER.map((step) => (
-            <li key={step.label}>
-              <p className="gf-ladder-k">{step.label}</p>
-              <p className="gf-ladder-v">{step.value}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="gf-guide">
-          <p className="gf-guide-title">Interview guide</p>
-          <ol>
-            {QUESTIONS.map((q) => (
-              <li key={q}>{q}</li>
-            ))}
-          </ol>
-        </div>
-      </div>
+    <CsFigure tag="What happened when something went wrong" tone="context">
+      <ul className="gf-lost">
+        {LOST.map((l) => (
+          <li key={l.story}>
+            <p>{l.story}</p>
+            <span>{l.end}</span>
+          </li>
+        ))}
+      </ul>
     </CsFigure>
   );
 }
@@ -94,13 +71,12 @@ const CLUSTERS = [
 export function GudFoodAffinity() {
   return (
     <CsFigure
-      tag="Synthesis"
-      title="Affinity map of the interviews"
+      tag="Notes from the interviews"
+      tone="context"
       caption={
         <>
-          &ldquo;Delivery isn&rsquo;t 70 hryvnias, it&rsquo;s 100&ndash;150 because of the dry ice, and I&rsquo;m only
-          buying cutlets for 200. It&rsquo;s out of proportion.&rdquo; One respondent, on why a single order never
-          made sense.
+          &ldquo;Delivery isn&rsquo;t 70 hryvnias, it&rsquo;s 100 to 150 because of the dry ice, and I&rsquo;m only
+          buying cutlets for 200. It&rsquo;s out of proportion.&rdquo; One of the people I interviewed.
         </>
       }
     >
@@ -123,99 +99,27 @@ export function GudFoodAffinity() {
   );
 }
 
-const PERSONA_TAGS = [
-  { tone: 'value', label: 'Goals', items: ['Save time on cooking', 'Food that tastes good', 'Something for “emergency days”'] },
-  { tone: 'idea', label: 'Fears', items: ['Taste fades in storage', 'A blackout means throwing food away'] },
-  { tone: 'pain', label: 'Pains', items: ['No energy to cook', 'Slower than Loko or Glovo', 'Big orders just to justify delivery'] },
-] as const;
-
-const PERSONA_SAYS = [
-  'I usually buy frozen dishes that would be hard to make at home.',
-  'Swamped at work today, but good thing there are dumplings in the freezer.',
-  'I’ll look at what the store has and decide there.',
-];
-
-const PERSONA_HABITS = [
-  { label: 'Does', items: ['Buys frozen food often', 'Stocks up on dishes she’s tried and liked', 'Goes to the store for something unplanned'] },
-  { label: 'Feels', items: ['Calm when she doesn’t have to think about what to eat', 'Happy when the food is tasty'] },
-];
-
-export function GudFoodPersona() {
-  return (
-    <CsFigure tag="Persona" title="Sofia, built from the interview patterns">
-      <div className="gf-persona">
-        <div className="gf-persona-card">
-          <div className="gf-persona-banner" aria-hidden="true" />
-          <span className="gf-persona-avatar" aria-hidden="true">
-            S
-          </span>
-          <p className="gf-persona-name">Sofia, 29</p>
-          <p className="gf-persona-role">Software developer</p>
-          <p className="gf-persona-bio">
-            Work leaves no time to cook, so frozen food is a perfect match, as long as she can get it fast and cook it
-            straight away.
-          </p>
-          <div className="gf-persona-tags">
-            {PERSONA_TAGS.map((g) => (
-              <div key={g.label}>
-                <p className="gf-persona-k">{g.label}</p>
-                <ul className={`gf-tags gf-tags--${g.tone}`}>
-                  {g.items.map((i) => (
-                    <li key={i}>{i}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="gf-persona-voice">
-          <p className="gf-persona-k">Says and thinks</p>
-          <ul className="gf-bubbles">
-            {PERSONA_SAYS.map((q) => (
-              <li key={q}>{q}</li>
-            ))}
-          </ul>
-          {PERSONA_HABITS.map((g) => (
-            <div key={g.label} className="gf-persona-list">
-              <p className="gf-persona-k">{g.label}</p>
-              <ul>
-                {g.items.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </CsFigure>
-  );
-}
-
 const BINS = [
   {
-    label: 'Design can fix',
+    label: 'Design',
     key: true,
     items: [
-      { name: 'Offline alternatives win', note: 'A trust and value-perception problem' },
-      { name: 'Trust gap', note: 'No social proof or feedback anywhere in the app' },
+      { name: 'Shops nearby are easier', note: 'Halya Baluvana has no delivery fee and no wait' },
+      { name: 'People doubt the taste', note: 'Will a reheated dish match the restaurant’s?' },
     ],
   },
   {
-    label: 'Handed to the business',
+    label: 'The business',
     items: [
-      { name: 'Delivery cost friction', note: 'Pricing model' },
-      { name: 'Shrinking assortment', note: 'Logistics coverage outside Kyiv' },
+      { name: 'Delivery costs too much', note: '100 to 150₴ on a 200₴ item' },
+      { name: 'There’s less to choose from', note: 'Fewer marketplace items, and some don’t ship outside Kyiv' },
     ],
   },
 ];
 
 export function GudFoodBarriers() {
   return (
-    <CsFigure
-      tag="Scoping"
-      title="Four barriers, sorted by who can fix them"
-      caption="Only the two on the left became design work. The other two went back to the business with the evidence attached."
-    >
+    <CsFigure tag="The four barriers, by who can fix them">
       <div className="gf-bins">
         {BINS.map((bin) => (
           <div key={bin.label} className={bin.key ? 'gf-bin is-key' : 'gf-bin'}>
@@ -233,5 +137,51 @@ export function GudFoodBarriers() {
         ))}
       </div>
     </CsFigure>
+  );
+}
+
+const FEEDBACK_STEPS: TourStep[] = [
+  {
+    title: 'Stars first',
+    body: 'The question comes up after the order, and a star rating is all it needs.',
+    spot: { x: 10, y: 47.2, w: 80, h: 7.4, r: 18 },
+    screen: 0,
+    camera: 22,
+  },
+  {
+    title: 'Tags for the details',
+    body: 'People can say what they liked without typing. The text field is optional.',
+    spot: { x: 4, y: 60.6, w: 92, h: 19.4, r: 20 },
+    screen: 0,
+    camera: 22,
+  },
+  {
+    title: 'A rating on every dish',
+    body: 'People weren’t sure the food would taste right at home. Now they can see what others thought before they buy.',
+    spot: { x: 4, y: 49.6, w: 90, h: 4.4, r: 12 },
+    screen: 1,
+    camera: 16,
+  },
+  {
+    title: 'A rating for each restaurant',
+    body: 'It comes from the ratings of its dishes, so weak dishes pull it down.',
+    spot: { x: 3, y: 29.2, w: 69.4, h: 24.8, r: 18 },
+    screen: 2,
+    camera: 5,
+  },
+];
+
+const shot = (n: number, alt: string) => ({ src: `/images/GudFood/0${n}.png`, alt, width: 1179, height: 2556 });
+
+export function GudFoodFeedback() {
+  return (
+    <CsTour
+      steps={FEEDBACK_STEPS}
+      screens={[
+        shot(3, 'Rating sheet after an order: “How was your order?” with stars and tags'),
+        shot(4, 'Dish page for a chicken salad with its rating, weight, ingredients and recipe'),
+        shot(7, 'Marketplace with a rating on every restaurant card'),
+      ]}
+    />
   );
 }

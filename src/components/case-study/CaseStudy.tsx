@@ -103,7 +103,7 @@ const sectionId = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, 
 
 /**
  * One chapter of the story, Rachel's way: a small label, a statement headline, a
- * short paragraph, then whatever shows it (points, flows, research artefacts).
+ * short paragraph, then whatever shows it.
  */
 export function CsSection({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
   const id = sectionId(label);
@@ -127,65 +127,21 @@ export function CsNote({ children }: { children: ReactNode }) {
   return <p className="cs-note">{children}</p>;
 }
 
-/** Two to three short points under a section: a title and a line each. */
-export function CsPoints({ label, items }: { label?: string; items: { title: string; body: string }[] }) {
-  return (
-    <div className="cs-points-wrap">
-      {label && <p className="cs-points-label">{label}</p>}
-      <ul className={`cs-points cs-points--${Math.min(items.length, 3)}`}>
-        {items.map((item) => (
-          <li key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/** Core flows: each screen on its own tinted stage with a title and a line underneath. */
-export function CsFlows({ project, items }: { project: Project; items: { screen: Screen; title: string; body: string }[] }) {
-  return (
-    <ul className="cs-flows">
-      {items.map((item) => (
-        <li key={item.screen.src} className="cs-flow">
-          <div className="cs-flow-stage" style={stageStyle(project)}>
-            <Phone screen={item.screen} />
-          </div>
-          <h3>{item.title}</h3>
-          <p>{item.body}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** Research artefacts and screen rows sit in a column under the section text. */
 export function CsVisuals({ children }: { children: ReactNode }) {
   return <div className="cs-visuals">{children}</div>;
 }
 
 /**
- * A research artefact on a tinted panel: a small mono tag in the corner (the way
- * Rachel labels hers), a title, the artefact itself, and an optional caption.
+ * An artefact on a panel: a short tag in the corner, the artefact itself, and an optional
+ * caption. `context` panels are grey, for what was there before (the category, the old product,
+ * raw research); the rest carry the project's tint.
  */
-export function CsFigure({
-  tag,
-  title,
-  caption,
-  children,
-}: {
-  tag: string;
-  title?: string;
-  caption?: ReactNode;
-  children: ReactNode;
-}) {
+export function CsFigure({ tag, caption, tone, children }: { tag: string; caption?: ReactNode; tone?: 'context'; children: ReactNode }) {
   return (
-    <figure className="cs-fig">
+    <figure className={tone ? `cs-fig cs-fig--${tone}` : 'cs-fig'}>
       <div className="cs-fig-panel">
         <p className="cs-fig-tag">{tag}</p>
-        {title && <p className="cs-fig-title">{title}</p>}
         {children}
       </div>
       {caption && <figcaption className="cs-fig-caption">{caption}</figcaption>}

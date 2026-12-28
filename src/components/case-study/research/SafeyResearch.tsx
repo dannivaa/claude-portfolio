@@ -1,4 +1,8 @@
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
 import { CsFigure } from '@/components/case-study/CaseStudy';
+import { CsTour, type TourStep } from '@/components/case-study/CsTour';
+import { InView } from '@/components/case-study/InView';
 
 /** Downloads and revenue for the last month, from Danylo's competitor teardown. */
 const COMPETITORS = [
@@ -17,23 +21,23 @@ const LAST = COMPETITORS[COMPETITORS.length - 1];
 export function SafeyRevenueChart() {
   return (
     <CsFigure
-      tag="Competitor analysis"
-      title="Revenue per download, last month"
-      caption="Six AI companion apps, picked as the category’s top earners and most downloaded. Ranked by what each download is worth, CHAI leads by a distance."
+      tag="Revenue per download, last month"
+      tone="context"
+      caption="The top-earning and most downloaded AI companion apps I compared."
     >
-      <div className="sf-rpd">
+      <InView className="sf-rpd">
         <div className="sf-rpd-hero">
-          <p className="sf-rpd-label">The reference</p>
+          <p className="sf-rpd-label">Highest of the six</p>
           <p className="sf-rpd-number">${LEAD.rpd.toFixed(2)}</p>
           <p className="sf-rpd-note">
-            per download at {LEAD.name}, {Math.round(LEAD.rpd / LAST.rpd)}× {LAST.name}. Safey’s paywall logic starts here.
+            per download at {LEAD.name}, {Math.round(LEAD.rpd / LAST.rpd)}× {LAST.name}.
           </p>
         </div>
         <ol className="sf-cols" aria-label="Revenue per download by app">
           {COMPETITORS.map((c, i) => (
             <li key={c.name} className={i === 0 ? 'is-lead' : undefined}>
               <span className="sf-col-value">${c.rpd.toFixed(2)}</span>
-              <span className="sf-col-bar" style={{ height: `${(c.rpd / LEAD.rpd) * 100}%` }} aria-hidden="true" />
+              <span className="sf-col-bar" style={{ '--share': `${(c.rpd / LEAD.rpd) * 100}%`, transitionDelay: `${i * 70}ms` } as CSSProperties} aria-hidden="true" />
               <span className="sf-col-name">{c.name}</span>
               <span className="sf-col-sub">
                 {c.downloads} · {c.revenue}
@@ -41,7 +45,7 @@ export function SafeyRevenueChart() {
             </li>
           ))}
         </ol>
-      </div>
+      </InView>
     </CsFigure>
   );
 }
@@ -60,7 +64,7 @@ const MOMENTS = [
     apps: [{ app: 'Replika', push: 'Yearly only, no trial' }],
   },
   {
-    when: 'Only when you go looking',
+    when: 'Only if you look for it',
     apps: [
       { app: 'Character AI', push: 'Yearly discount' },
       { app: 'HiWaifu', push: '4 plans, trial on the low tier' },
@@ -71,11 +75,7 @@ const MOMENTS = [
 
 export function SafeyPaywallMatrix() {
   return (
-    <CsFigure
-      tag="Paywall teardown"
-      title="When each app asks you to pay"
-      caption="The best earners ask early and steer people to the yearly plan with a trial or a discount. Safey keeps the trial on yearly only, the way CHAI does."
-    >
+    <CsFigure tag="When each app asks you to pay" tone="context">
       <ol className="sf-moments">
         {MOMENTS.map((m, i) => (
           <li key={m.when} className="sf-moment">
@@ -98,61 +98,52 @@ export function SafeyPaywallMatrix() {
   );
 }
 
-const PATTERNS = [
-  {
-    label: 'Recurring',
-    body: 'Straight after setup, a catalogue of companions. Chats in several formats, text and calls. The paywall only when you want more.',
-  },
-  {
-    label: 'Unusual',
-    body: 'Voice messages (HiWaifu, Replika), building your own companion (Replika, PolyBuzz), animated emotions while chatting (Replika only).',
-  },
-  {
-    label: 'Takeaway',
-    body: 'The catalogue is the norm and the features barely differ. Personalisation, or a more engaging setup, is what stands out.',
-  },
-];
-
-export function SafeyPatterns() {
+export function SafeyIdentity() {
   return (
-    <CsFigure tag="Patterns" title="What the category repeats, and where it breaks the mould">
-      <div className="sf-patterns">
-        {PATTERNS.map((p, i) => (
-          <div key={p.label} className={i === PATTERNS.length - 1 ? 'sf-pattern is-key' : 'sf-pattern'}>
-            <span className="sf-pattern-n">0{i + 1}</span>
-            <p className="sf-pattern-label">{p.label}</p>
-            <p className="sf-pattern-body">{p.body}</p>
-          </div>
-        ))}
+    <InView className="sf-look">
+      <div className="sf-look-art">
+        <Image src="/images/Safey/02.png" alt="Safey’s line drawing of two people hugging" width={1560} height={3376} sizes="(max-width: 768px) 100vw, 560px" />
       </div>
-    </CsFigure>
+      <div className="sf-look-screens">
+        <Image src="/images/Safey/02.png" alt="Safey onboarding: “Find someone you can get close with”" width={1560} height={3376} sizes="280px" />
+        <Image src="/images/Safey/01.png" alt="Safey home: a companion card with Romance, Sport and Vampire filters" width={1560} height={3376} sizes="280px" />
+      </div>
+    </InView>
   );
 }
 
-const JOURNEY = ['Sees the paywall', 'Starts the 3-day trial', 'Pays for the year', 'Stays subscribed'];
-const METRICS = ['Trial start rate', 'Trial → paid, yearly', 'Refund rate'];
+const PAYWALL_STEPS: TourStep[] = [
+  {
+    title: 'A simple comparison',
+    body: 'You can see what AI+ adds while you’re deciding. CHAI does this too.',
+    spot: { x: 4, y: 27, w: 90, h: 43.7, r: 20 },
+    camera: 5,
+  },
+  {
+    title: 'Monthly or yearly',
+    body: 'HiWaifu has four plans and makes the least per download, $0.40, so I kept it to two.',
+    spot: { x: 4.6, y: 72.4, w: 90.2, h: 10.6, r: 18 },
+    camera: 30,
+  },
+  {
+    title: 'A discount on yearly',
+    body: 'The yearly plan saves 33%. People who don’t want to commit that long can still pay monthly.',
+    spot: { x: 49.8, y: 72.9, w: 44.4, h: 9.6, r: 16 },
+    camera: 30,
+  },
+  {
+    title: 'A free trial',
+    body: 'It only comes with the yearly plan. If people like Safey after three days, I expect them to stay.',
+    spot: { x: 4.6, y: 84.7, w: 90.2, h: 7, r: 24 },
+    camera: 30,
+  },
+];
 
-export function SafeyMetrics() {
+export function SafeyPaywall() {
   return (
-    <CsFigure
-      tag="Measurement plan"
-      title="One metric for every step from paywall to paying"
-      caption="Drop-off is read against the category, not against zero: RevenueCat’s benchmarks show roughly 90% of people leaving at a soft paywall. Refunds catch anyone who forgot to cancel the trial."
-    >
-      <div className="sf-journey">
-        <ol className="sf-journey-steps">
-          {JOURNEY.map((step, i) => (
-            <li key={step}>
-              <span className="sf-journey-dot">{i + 1}</span>
-              <span className="sf-journey-step">{step}</span>
-              {i < METRICS.length && <span className="sf-journey-metric">{METRICS[i]}</span>}
-            </li>
-          ))}
-        </ol>
-        <p className="sf-journey-exit">
-          <span aria-hidden="true">↳</span> Leaves at the paywall: <strong>paywall drop-off</strong>
-        </p>
-      </div>
-    </CsFigure>
+    <CsTour
+      steps={PAYWALL_STEPS}
+      screens={[{ src: '/images/Safey/03.png', alt: "Safey AI+ paywall: a Free versus AI+ feature table, monthly and yearly plans, and a 3-day free trial button", width: 1560, height: 3376 }]}
+    />
   );
 }
