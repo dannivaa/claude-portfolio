@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
+import { CompanyLink } from '@/components/CompanyLink';
+import type { Company } from '@/lib/companies';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -12,12 +14,13 @@ export const metadata: Metadata = {
 };
 
 /** field: what the company does, so a recruiter knows the domain without looking it up. */
-type Job = { title: string; field: string; platform: string; period: string; summary?: string };
+type Job = { role: string; company: Company; field: string; platform: string; period: string; summary?: string };
 
 /** Years only, no months. Keep roles and years in step with the home page, the CV and LinkedIn. */
 const EXPERIENCE: Job[] = [
   {
-    title: 'Product Designer at Homecrowd',
+    role: 'Product Designer',
+    company: 'Homecrowd',
     field: 'Sports-fan rewards',
     platform: 'iOS',
     period: '2026',
@@ -25,7 +28,8 @@ const EXPERIENCE: Job[] = [
       'An iOS app that rewards college sports fans and supports their schools. Reworked flows that felt overwhelming and hard to navigate, which reduced friction for users. Built up the design system and improved handoff, which cut back-and-forth with developers. Lead the design work with an external design studio.',
   },
   {
-    title: 'Product Designer & UX/UI Designer at Lyxonn',
+    role: 'Product Designer & UX/UI Designer',
+    company: 'Lyxonn',
     field: 'Crypto & fintech',
     platform: 'Mobile & desktop',
     period: '2024 – 2026',
@@ -33,7 +37,8 @@ const EXPERIENCE: Job[] = [
       'Designed payments and KYC flows and responsive interfaces for mobile and web. Drove conversion work through user research, competitive analysis and usability testing. Built and maintained the design system in Figma and handed off to developers.',
   },
   {
-    title: 'UX/UI Designer at GudFood Vdoma',
+    role: 'UX/UI Designer',
+    company: 'GudFood Home',
     field: 'Food delivery',
     platform: 'iOS',
     period: '2024',
@@ -41,7 +46,8 @@ const EXPERIENCE: Job[] = [
       'Interviewed stakeholders and customers to find out why people didn’t order twice. Designed a feedback system and redesigned the core screens of a frozen-food delivery app shipping to 26 cities.',
   },
   {
-    title: 'UX/UI Designer at Skvot',
+    role: 'UX/UI Designer',
+    company: 'Skvot',
     field: 'Edtech',
     platform: 'iOS',
     period: '2024',
@@ -97,8 +103,10 @@ export default function AboutPage() {
               </h2>
               <ol className="about-list">
                 {EXPERIENCE.map((job) => (
-                  <li key={job.title}>
-                    <p className="about-item-title">{job.title}</p>
+                  <li key={job.company}>
+                    <p className="about-item-title">
+                      {job.role} at <CompanyLink name={job.company} />
+                    </p>
                     {job.summary && <p className="about-item-summary">{job.summary}</p>}
                     <p className="about-item-meta">
                       {job.field} <span aria-hidden="true">·</span> {job.platform} <span aria-hidden="true">·</span>{' '}

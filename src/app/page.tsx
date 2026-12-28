@@ -2,16 +2,18 @@ import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
 import { WorkCard } from '@/components/home/WorkCard';
+import { CompanyLink } from '@/components/CompanyLink';
+import type { Company } from '@/lib/companies';
 import { PROJECTS } from '@/lib/projects';
 
 /** field: what the company does, so a recruiter knows the domain without looking it up. */
-type Job = { company: string; field: string; role: string; platform: string; period: string };
+type Job = { company: Company; field: string; role: string; platform: string; period: string };
 
 /** Years only, no months. Keep roles and years in step with the About page, the CV and LinkedIn. */
 const EXPERIENCE: Job[] = [
   { company: 'Homecrowd', field: 'Sports-fan rewards', role: 'Product Designer', platform: 'iOS', period: '2026' },
   { company: 'Lyxonn', field: 'Crypto & fintech', role: 'Product Designer & UX/UI Designer', platform: 'Mobile & desktop', period: '2024 – 2026' },
-  { company: 'GudFood Vdoma', field: 'Food delivery', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
+  { company: 'GudFood Home', field: 'Food delivery', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
   { company: 'Skvot', field: 'Edtech', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
 ];
 
@@ -61,7 +63,7 @@ export default function Home() {
                   <li key={job.company} className="xp-row">
                     <p className="xp-when">{job.period}</p>
                     <h3 className="xp-org">
-                      {job.company} <span>· {job.field}</span>
+                      <CompanyLink name={job.company} /> <span>· {job.field}</span>
                     </h3>
                     <p className="xp-role">
                       {job.role} <span>· {job.platform}</span>

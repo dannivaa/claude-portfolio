@@ -369,6 +369,7 @@ html[data-boot] .nav {
 }
 
 .hero-lede strong {
+  display: block;
   font-weight: 500;
   color: var(--ink);
 }
@@ -540,6 +541,21 @@ html[data-boot] .nav {
 .xp-org span {
   font-weight: 400;
   color: var(--muted);
+}
+
+/* Company names in Experience, here and on About: a faint underline marks the link, hover brings the brand's colour */
+.company-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 32, 58, 0.25);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.company-link:hover,
+.company-link:focus-visible {
+  color: var(--company-accent);
+  text-decoration-color: currentColor;
 }
 
 /* ─── ABOUT PAGE ──────────────────────────────────────────────────────────── */

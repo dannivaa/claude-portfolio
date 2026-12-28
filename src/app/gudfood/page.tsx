@@ -49,7 +49,7 @@ export default function GudFoodCaseStudy() {
 
             <CsSection label="Overview" title="Why don’t customers come back after their first order?">
               <CsText>
-                <p>GudFood Vdoma is a Ukrainian frozen food delivery service, both a D2C brand and a restaurant marketplace, delivering to 26 cities. The app was struggling with retention: customers ordered once or twice and didn&rsquo;t come back.</p>
+                <p>GudFood Home is a Ukrainian frozen food delivery service, both a D2C brand and a restaurant marketplace, delivering to 26 cities. The app was struggling with retention: customers ordered once or twice and didn&rsquo;t come back.</p>
               </CsText>
               <CsPoints
                 items={[
@@ -145,7 +145,7 @@ export default function GudFoodCaseStudy() {
             <CsSection label="Outcome" title="Aimed at one number: repeat orders.">
               <CsText>
                 <p>The hypothesis: a structured feedback loop, together with a UI that meets expectations set by mature delivery apps, drives a <strong>10–15% improvement in repeat order rate within the first 90 days</strong> after launch.</p>
-                <p>The concept was presented to the GudFood Vdoma product team and validated as aligned with their roadmap. It wasn&rsquo;t shipped, but the direction was confirmed as the right next step.</p>
+                <p>The concept was presented to the GudFood Home product team and validated as aligned with their roadmap. It wasn&rsquo;t shipped, but the direction was confirmed as the right next step.</p>
               </CsText>
             </CsSection>
           </CsLayout>

@@ -30,7 +30,7 @@ export default function Navbar() {
           </span>
           <span className="nav-name">
             Danylo Ivanov
-            <span className="nav-role">Product designer</span>
+            <span className="nav-role">Product Designer &amp; Builder</span>
           </span>
         </Link>
 
