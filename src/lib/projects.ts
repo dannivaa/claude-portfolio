@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'gudfood',
     index: '03',
-    name: 'GudFood Vdoma',
+    name: 'GudFood Home',
     category: 'Food delivery app',
     year: '2024',
     status: 'Handed off',
