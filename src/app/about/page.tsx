@@ -28,9 +28,17 @@ const EXPERIENCE: Job[] = [
     title: 'Product Designer at Lyxonn',
     field: 'Crypto & fintech',
     platform: 'Mobile & desktop',
-    period: '2024 – 2026',
+    period: '2025 – 2026',
     summary:
-      'Designed payments and KYC flows and responsive interfaces for mobile and web. Drove conversion work through user research, competitive analysis and usability testing. Built and maintained the design system in Figma and handed off to developers.',
+      'Sole product designer on the mobile and web product, from onboarding to transactions. Designed the payments and KYC flows, built the design system in Figma and tested ideas with users before developers started on them.',
+  },
+  {
+    title: 'UX/UI Designer at Lyxonn',
+    field: 'Crypto & fintech',
+    platform: 'Mobile & desktop',
+    period: '2024 – 2025',
+    summary:
+      'Ran user research, competitive analysis and usability testing to check designs before handoff. Designed mobile-first responsive interfaces and the UI kits behind them, and worked with PMs and developers to ship them.',
   },
   {
     title: 'UX/UI Designer at GudFood Vdoma',
