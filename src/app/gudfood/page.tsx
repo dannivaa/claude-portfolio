@@ -1,23 +1,13 @@
 import type { Metadata } from 'next';
 import '@/styles/case-study.css';
+import '@/styles/case-story.css';
 import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
-import {
-  CsFacts,
-  CsFlows,
-  CsHeader,
-  CsHeroMedia,
-  CsLayout,
-  CsPoints,
-  CsScreens,
-  CsSection,
-  CsText,
-  CsVisuals,
-  type Screen,
-} from '@/components/case-study/CaseStudy';
+import { CsFacts, CsHeader, CsHeroMedia, CsLayout, CsScreens, CsSection, CsText, CsVisuals, type Screen } from '@/components/case-study/CaseStudy';
+import { CsJourney } from '@/components/case-study/CsStory';
+import { GudFoodAffinity, GudFoodBarriers, GudFoodFeedback, GudFoodLostFeedback } from '@/components/case-study/research/GudFoodResearch';
 import { getProject } from '@/lib/projects';
-import { GudFoodAffinity, GudFoodBarriers, GudFoodBrief, GudFoodPersona } from '@/components/case-study/research/GudFoodResearch';
 
 const project = getProject('gudfood');
 
@@ -42,87 +32,54 @@ export default function GudFoodCaseStudy() {
               project={project}
               facts={[
                 { label: 'Role', value: 'UX/UI Designer' },
-                { label: 'Timeline', value: 'Sep — Nov 2024' },
+                { label: 'Timeline', value: 'September to November 2024' },
                 { label: 'Scope', value: 'Stakeholder Interviews · UX Research · Hypothesis Generation · UI Redesign · Prototyping' },
               ]}
             />
 
-            <CsSection label="Overview" title="Why don’t customers come back after their first order?">
+            <CsSection label="Problem" title="Customers ordered once or twice and didn’t come back.">
               <CsText>
-                <p>GudFood Home is a Ukrainian frozen food delivery service, both a D2C brand and a restaurant marketplace, delivering to 26 cities. The app was struggling with retention: customers ordered once or twice and didn&rsquo;t come back.</p>
-              </CsText>
-              <CsPoints
-                items={[
-                  { title: 'Stakeholder interviews', body: 'Started with the product team to understand the business before the research.' },
-                  { title: 'User research', body: 'Interviews with customers and, more importantly, with people who had never ordered.' },
-                  { title: 'UI redesign', body: 'A feedback system and a full refresh of the core screens.' },
-                ]}
-              />
-            </CsSection>
-
-            <CsSection label="Problem" title="The business was making decisions without a signal from its customers.">
-              <CsText>
-                <p>The team knew users were churning. They had no structured data on why. No feedback mechanism existed in the app: no ratings, no reviews, no complaint resolution.</p>
-                <p>One respondent had complained through Glovo and never heard back. Another was promised a bonus item that never arrived, with no channel to follow up. Users had no voice, and the business had no data.</p>
-              </CsText>
-            </CsSection>
-
-            <CsSection label="Research" title="Talking to the people who never ordered.">
-              <CsText>
-                <p>I interviewed 4 people, a deliberate mix: two who had never ordered from GudFood, one who knew the brand but had reservations, and one existing customer. Existing users adapt to friction over time. Non-users show you what&rsquo;s actually blocking growth.</p>
+                <p>GudFood Home delivers frozen food to 26 Ukrainian cities, both its own dishes and dishes from restaurants. The team could see people leaving but didn&rsquo;t know why. The app had no ratings or reviews, and no way to report a problem with an order.</p>
               </CsText>
               <CsVisuals>
-                <GudFoodBrief />
-                <GudFoodAffinity />
-                <GudFoodPersona />
+                <GudFoodLostFeedback />
               </CsVisuals>
             </CsSection>
 
-            <CsSection label="Key insights" title="Four barriers stood between a first order and a second.">
-              <CsPoints
-                items={[
-                  { title: 'Delivery cost friction', body: '100–150₴ delivery on a single 200₴ item doesn’t justify a casual purchase.' },
-                  { title: 'Offline alternatives win', body: 'Halya Baluvana is nearby: no planning, no waiting, no delivery fee.' },
-                  { title: 'A trust gap', body: 'People doubt a frozen dish reheated at home will match the restaurant.' },
-                  { title: 'A shrinking assortment', body: 'Marketplace items were decreasing, and not all dishes ship outside Kyiv.' },
-                ]}
-              />
+            <CsSection label="User research" title="I interviewed two people who had never ordered.">
+              <CsText>
+                <p>I talked to four people in total. The other two were an existing customer and someone who knew the brand but had doubts about it. Regular customers get used to the annoying parts of an app, so I wanted to hear from people who had decided against it.</p>
+              </CsText>
+              <CsVisuals>
+                <GudFoodAffinity />
+              </CsVisuals>
+            </CsSection>
+
+            <CsSection label="Key insight" title="Design could fix two of the four barriers.">
+              <CsText>
+                <p>The interviews gave me four reasons people didn&rsquo;t order or didn&rsquo;t return. Delivery prices and stock aren&rsquo;t something I can change on a screen, so I wrote those two up and passed them to the business.</p>
+              </CsText>
               <CsVisuals>
                 <GudFoodBarriers />
               </CsVisuals>
             </CsSection>
 
-            <CsSection label="Solution" title="A feedback loop that works for users and the business at once.">
+            <CsSection label="Feedback system" title="I made rating an order take under ten seconds.">
               <CsText>
-                <p>Three touchpoints: rate the order, read reviews before buying, and see how each restaurant performs. The feedback system only works if people trust the app, so the core screens were rebuilt to the standard people expect from Glovo and Bolt Food, without losing GudFood&rsquo;s identity.</p>
+                <p>A long form would get ignored. The ratings also had to be useful to the next customer, so they show up on the dish and on the restaurant.</p>
               </CsText>
+              <CsVisuals>
+                <GudFoodFeedback />
+              </CsVisuals>
             </CsSection>
 
-            <CsSection label="Core flows" title="Rate, read, choose with confidence.">
-              <CsFlows
-                project={project}
-                items={[
-                  {
-                    screen: screen(3, 'Post-order rating sheet: “How was your order?” with stars and quick-feedback tags'),
-                    title: 'Post-order rating',
-                    body: 'Stars, quick-feedback tags and an optional note, in under 10 seconds.',
-                  },
-                  {
-                    screen: screen(4, 'Dish page for a chicken salad with rating, weight, ingredients and recipe'),
-                    title: 'Dish-level reviews',
-                    body: 'Social proof on every product page, right where the trust gap bites.',
-                  },
-                  {
-                    screen: screen(7, 'Marketplace with rated restaurant cards: top Asian spots and pizza'),
-                    title: 'Restaurant ratings',
-                    body: 'Ratings built from dish reviews put pressure on underperforming partners.',
-                  },
-                ]}
-              />
+            <CsSection label="App redesign" title="I redesigned the main screens too.">
+              <CsText>
+                <p>People compare GudFood with Glovo and Bolt Food, and they won&rsquo;t trust its ratings if the rest of the app feels worse. I worked on checkout, order tracking and past orders, where you can now order the same thing again in one tap.</p>
+              </CsText>
               <CsVisuals>
                 <CsScreens
                   project={project}
-                  caption="The rest of the refresh: checkout, live tracking and past orders with one-tap reorder."
                   screens={[
                     screen(5, 'Checkout with address, courier or postal delivery, and Apple Pay'),
                     screen(6, 'Active order tracking from accepted to delivered with an estimated arrival'),
@@ -132,21 +89,21 @@ export default function GudFoodCaseStudy() {
               </CsVisuals>
             </CsSection>
 
-            <CsSection label="Design decisions" title="Design took the two barriers it could fix, and handed back the two it couldn’t.">
-              <CsPoints
-                items={[
-                  { title: 'Low friction or no feedback', body: 'Under 10 seconds to rate. A complex form gets ignored.' },
-                  { title: 'Social proof where the doubt is', body: 'Reviews on the dish page answer “will it taste as good?”' },
-                  { title: 'Operations go back to operations', body: 'Delivery pricing and logistics were documented and handed to the business.' },
-                ]}
-              />
-            </CsSection>
-
-            <CsSection label="Outcome" title="Aimed at one number: repeat orders.">
+            <CsSection label="Success metrics" title="I expected repeat orders to grow by 10 to 15%.">
               <CsText>
-                <p>The hypothesis: a structured feedback loop, together with a UI that meets expectations set by mature delivery apps, drives a <strong>10–15% improvement in repeat order rate within the first 90 days</strong> after launch.</p>
-                <p>The concept was presented to the GudFood Home product team and validated as aligned with their roadmap. It wasn&rsquo;t shipped, but the direction was confirmed as the right next step.</p>
+                <p>That was my estimate for the first 90 days after launch. I presented the concept to the product team and they said it fit their roadmap, but it hasn&rsquo;t shipped, so the number is untested.</p>
               </CsText>
+              <CsVisuals>
+                <CsJourney
+                  tag="How a rating should lead to the next order"
+                  steps={[
+                    { label: 'Gets the order' },
+                    { label: 'Rates it' },
+                    { label: 'The team sees what to fix' },
+                    { label: 'Orders again', metric: 'Repeat order rate' },
+                  ]}
+                />
+              </CsVisuals>
             </CsSection>
           </CsLayout>
         </main>
