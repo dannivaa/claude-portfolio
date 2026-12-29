@@ -13,9 +13,10 @@ const eyeIcon = (
   </svg>
 );
 
-export function WorkCard({ project }: { project: Project }) {
+/** order: the card's place in the list, for the single column on phones. tall: a 570 × 394 frame instead of 16:9. */
+export function WorkCard({ project, order, tall }: { project: Project; order: number; tall?: boolean }) {
   return (
-    <Link href={`/${project.slug}`} className="work-card">
+    <Link href={`/${project.slug}`} className={tall ? 'work-card work-card--tall' : 'work-card'} style={{ order }}>
       <ClickSpark sparkColor="#14203a" sparkSize={10} sparkRadius={15} sparkCount={7} duration={300}>
         <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--accent)" style={{ borderRadius: 16 }}>
           <ProjectScene project={project} />
@@ -24,6 +25,7 @@ export function WorkCard({ project }: { project: Project }) {
       <div className="work-body">
         <h3 className="work-title">{project.title}</h3>
         <p className="work-meta">
+          <span className="work-slash" aria-hidden="true">/ </span>
           {project.name} · {project.status} {project.year}
         </p>
       </div>

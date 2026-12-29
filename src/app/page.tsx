@@ -17,6 +17,13 @@ const EXPERIENCE: Job[] = [
   { company: 'Skvot', field: 'Edtech', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
 ];
 
+/* Two stacks that fill left, right, left, right. Short and tall cards alternate down each one,
+   so the rows are staggered and every four cards the stacks end level. */
+const WORK_COLUMNS = [0, 1].map((c) =>
+  PROJECTS.map((project, i) => ({ project, i })).filter(({ i }) => i % 2 === c),
+);
+const isTall = (i: number) => i % 4 === 1 || i % 4 === 2;
+
 export default function Home() {
   return (
     <>
@@ -45,8 +52,12 @@ export default function Home() {
           <section id="projects" className="section work-section" aria-label="Selected work">
             <div className="wrap wrap--wide">
               <div className="work-grid">
-                {PROJECTS.map((project) => (
-                  <WorkCard key={project.slug} project={project} />
+                {WORK_COLUMNS.map((column, c) => (
+                  <div key={c} className="work-col">
+                    {column.map(({ project, i }) => (
+                      <WorkCard key={project.slug} project={project} order={i} tall={isTall(i)} />
+                    ))}
+                  </div>
                 ))}
               </div>
             </div>

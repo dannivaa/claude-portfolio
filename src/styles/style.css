@@ -350,7 +350,7 @@ html[data-boot] .nav {
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 24px 16px;
   align-items: start;
 }
 
@@ -389,25 +389,37 @@ html[data-boot] .nav {
   padding-top: 72px;
 }
 
-/* Two columns with 24px gutters; an odd card out sits in the left column */
+/* Rachel's grid: two independent stacks, 16px between them and 32px between cards,
+   with short and tall frames mixed so the rows don't line up */
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 32px 16px;
+}
+
+.work-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.work-card--tall .work-stage {
+  aspect-ratio: 570 / 394;
 }
 
 .work-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* One caption line: title left, project and discipline right */
+/* One caption line under the card: title, then project, status and year */
 .work-body {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 24px;
+  gap: 0 6px;
+  container-type: inline-size;
 }
 
 .work-title {
@@ -416,6 +428,17 @@ html[data-boot] .nav {
   font-size: var(--t-m);
   line-height: 1.4;
   letter-spacing: -0.02em;
+}
+
+/* The slash only shows where the caption is sure to stay on one line */
+.work-slash {
+  display: none;
+}
+
+@container (min-width: 560px) {
+  .work-slash {
+    display: inline;
+  }
 }
 
 .work-meta {
@@ -518,7 +541,7 @@ html[data-boot] .nav {
 /* Period · company | role · link: the role starts on the work grid's right column (50% + half the gutter) */
 .xp-row {
   display: grid;
-  grid-template-columns: 200px calc(50% - 236px) minmax(0, 1fr);
+  grid-template-columns: 200px calc(50% - 240px) minmax(0, 1fr);
   align-items: baseline;
   gap: 24px;
   padding: 20px 0;
@@ -580,7 +603,7 @@ html[data-boot] .nav {
 .about-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 24px 16px;
 }
 
 /* The photo stretches to the bio's height and crops to fit */
@@ -911,7 +934,7 @@ html[data-boot] .nav {
 
   /* Narrower year column, so company and field stay on one line; the role keeps its 50% start */
   .xp-row {
-    grid-template-columns: 120px calc(50% - 156px) minmax(0, 1fr);
+    grid-template-columns: 120px calc(50% - 160px) minmax(0, 1fr);
   }
 
   .hero-grid {
@@ -919,11 +942,6 @@ html[data-boot] .nav {
   }
 
 
-
-  .work-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
 
 
   .site-footer {
@@ -1003,17 +1021,17 @@ html[data-boot] .nav {
     padding-top: 40px;
   }
 
+  /* One column: the stacks dissolve and the cards go back to list order */
   .work-grid {
-    gap: 32px;
+    grid-template-columns: 1fr;
+  }
+
+  .work-col {
+    display: contents;
   }
 
   .work-stage {
     border-radius: 12px;
-  }
-
-  .work-body {
-    flex-direction: column;
-    gap: 2px;
   }
 
 
