@@ -1,14 +1,10 @@
-import { ViewTransition, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 /**
- * Crossfades page content on navigation (React's <ViewTransition> on top of the
- * browser View Transitions API): the old page lifts away, the new one settles in.
- * It has to wrap each page, not the layout, because layouts persist across routes.
+ * Settles page content in on navigation (the `page-in` animation in style.css, which plays
+ * when a new page mounts). Plain CSS on purpose: the View Transitions API swallows every
+ * click until its animation ends, so quick clicks between pages got lost.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
-  return (
-    <ViewTransition enter="page-enter" exit="page-exit" default="none">
-      <div className="page-transition">{children}</div>
-    </ViewTransition>
-  );
+  return <div className="page-transition">{children}</div>;
 }
