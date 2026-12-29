@@ -5,6 +5,7 @@ import { useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { SideDot } from '@/components/SideDot';
+import { glideTo } from '@/lib/glide';
 import { PROJECTS } from '@/lib/projects';
 
 // The homepage is the work page, and a case study is part of it
@@ -18,13 +19,12 @@ export default function Navbar() {
   const [crumb, setCrumb] = useState(project ?? PROJECTS[0]);
   if (project && project !== crumb) setCrumb(project);
 
-  // Already home: jump to the top instead of a no-op navigation
-  const toTopIfHome = (e: MouseEvent) => {
-    if (pathname === '/') {
-      e.preventDefault();
-      window.scrollTo(0, 0);
-      history.replaceState(null, '', '/');
-    }
+  // Already on that page: glide back to the top instead of a no-op navigation
+  const toTopIfHere = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.currentTarget.pathname !== pathname) return;
+    e.preventDefault();
+    glideTo(null);
+    history.replaceState(null, '', pathname);
   };
 
   return (
@@ -36,7 +36,7 @@ export default function Navbar() {
         <div className="wrap wrap--wide">
           {/* The name and the way back share one spot and blur into each other, so both stay mounted */}
           <div className="nav-swap" data-off={project ? '' : undefined}>
-            <Link href="/" className="nav-brand" onClick={toTopIfHome}>
+            <Link href="/" className="nav-brand" onClick={toTopIfHere}>
               <span className="nav-name">
                 Danylo Ivanov
                 <span className="nav-role">Product Designer &amp; Builder</span>
@@ -58,13 +58,13 @@ export default function Navbar() {
 
           <nav className="nav-links" aria-label="Sections">
             <SideDot index={WORK_PATHS.has(pathname) ? 0 : ['/about', '/contact'].indexOf(pathname) + 1 || -1} />
-            <Link href="/" aria-current={WORK_PATHS.has(pathname) ? 'page' : undefined} onClick={toTopIfHome}>
+            <Link href="/" aria-current={WORK_PATHS.has(pathname) ? 'page' : undefined} onClick={toTopIfHere}>
               Work
             </Link>
-            <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>
+            <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined} onClick={toTopIfHere}>
               About
             </Link>
-            <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>
+            <Link href="/contact" aria-current={pathname === '/contact' ? 'page' : undefined} onClick={toTopIfHere}>
               Contact
             </Link>
           </nav>

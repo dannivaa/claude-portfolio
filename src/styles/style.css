@@ -128,29 +128,57 @@ a {
   padding: var(--section-y) 0 0;
 }
 
-/* Page change: the new page settles in at once. The header stays mounted and the page is
-   clickable throughout. In a case study only the article moves, so the contents list stays
-   put and blurs in where the page menu was. */
+/* Page change: a crossfade in place (see PageTransition). The header stays mounted and the
+   page is clickable throughout. In a case study only the article fades here, because the
+   contents list blurs in by itself where the page menu was. */
 .page-transition,
 .cs-content {
-  animation: page-in 320ms var(--ease) backwards;
+  animation: page-in 420ms cubic-bezier(0.4, 0, 0.2, 1) 40ms backwards;
 }
 
-.page-transition:has(.cs-layout) {
+.page-transition:has(.cs-layout),
+.page-leaving .page-transition,
+.page-leaving .cs-content {
   animation: none;
+}
+
+.page-leaving {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  animation: page-out 240ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    filter: blur(var(--page-blur, 0px));
+  }
+}
+
+@keyframes page-out {
+  from {
+    opacity: var(--from, 1);
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* Blurring a whole page is heavy, so phones and tablets get the fade alone */
+@media (min-width: 1025px) and (hover: hover) {
+  :root {
+    --page-blur: 6px;
   }
 }
 
 /* First load: the page settles in the way it does after a page change, and the
    header fades up with it. BootReveal clears data-boot once this has played. */
 html[data-boot] .page-transition {
-  animation: page-in 560ms var(--ease) 120ms both;
+  animation: page-in 560ms cubic-bezier(0.4, 0, 0.2, 1) 120ms both;
 }
 
 html[data-boot] .nav {

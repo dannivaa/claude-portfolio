@@ -1,6 +1,7 @@
 'use client';
 
 import { SideDot } from '@/components/SideDot';
+import { glideTo } from '@/lib/glide';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
 export type TocItem = { id: string; label: string };
@@ -62,14 +63,13 @@ export function CsToc({ items }: { items: TocItem[] }) {
     };
   }, [items]);
 
-  const glideTo = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+  const goTo = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     held.current = true;
     setActive(id);
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    glideTo(target);
     history.replaceState(null, '', `#${id}`);
   };
 
@@ -82,7 +82,7 @@ export function CsToc({ items }: { items: TocItem[] }) {
             <a
               href={`#${item.id}`}
               aria-current={active === item.id ? 'location' : undefined}
-              onClick={(e) => glideTo(e, item.id)}
+              onClick={(e) => goTo(e, item.id)}
             >
               {item.label}
             </a>
