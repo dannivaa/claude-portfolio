@@ -6,7 +6,7 @@ export type TocItem = { id: string; label: string };
 
 /**
  * Sticky "on this page" list beside the case study article. The section crossing the
- * upper third of the viewport is the current one; its link turns from muted to ink.
+ * upper third of the viewport is the current one; its link darkens and gets a marker.
  * Clicking a link glides to its section rather than jumping.
  */
 export function CsToc({ items }: { items: TocItem[] }) {
@@ -22,7 +22,12 @@ export function CsToc({ items }: { items: TocItem[] }) {
     const io = new IntersectionObserver(
       (entries) => {
         if (gliding.current) return;
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+          // Scrolled back above the first section: the animation and facts belong to the overview
+          else if (entry.target.id === items[1]?.id && entry.boundingClientRect.top > window.innerHeight * 0.3)
+            setActive(items[0].id);
+        }
       },
       { rootMargin: '-33% 0px -66% 0px' },
     );

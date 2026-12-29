@@ -24,9 +24,9 @@ export function WorkCard({ project, order, frame }: { project: Project; order: n
         </Cursor>
       </ClickSpark>
       <div className="work-body">
-        <h3 className="work-title">{project.title}</h3>
+        <h3 className="work-title">{project.name}</h3>
         <p className="work-meta">
-          {project.name} · {project.status} {project.year}
+          <span aria-hidden="true">/</span> {project.status} {project.year}
         </p>
       </div>
     </Link>

@@ -1,7 +1,7 @@
 import { Children, isValidElement, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getNextProject, type Project } from '@/lib/projects';
 import { CsToc, type TocItem } from '@/components/case-study/CsToc';
 import { ProjectScene } from '@/components/home/scenes';
@@ -41,12 +41,13 @@ function Phone({ screen, eager }: { screen: Screen; eager?: boolean }) {
   );
 }
 
+/** The top of the page, first in the contents list: title, animation and facts. */
+const OVERVIEW: TocItem = { id: 'overview', label: 'Overview' };
+
+/** The project's name is in the header's breadcrumb and its status in the facts, so only the title shows here. */
 export function CsHeader({ project }: { project: Project }) {
   return (
-    <section className="cs-head">
-      <p className="cs-project">
-        {project.name} · {project.status} {project.year}
-      </p>
+    <section id={OVERVIEW.id} className="cs-head">
       <h1 className="cs-title">{project.title}</h1>
     </section>
   );
@@ -175,7 +176,7 @@ function CsNext({ project }: { project: Project }) {
         </div>
         <div className="cs-next-copy">
           <span className="cs-next-label">Next case study</span>
-          <span className="cs-next-title">{next.title}</span>
+          <span className="cs-next-title">{next.name}</span>
         </div>
         <ArrowRight className="cs-next-arrow" size={24} strokeWidth={1.75} aria-hidden />
       </Link>
@@ -193,7 +194,7 @@ function tocFrom(children: ReactNode): TocItem[] {
 }
 
 /**
- * Case study page frame: back link and a sticky contents list in a narrow left column,
+ * Case study page frame: a sticky contents list where the other pages have the navigation,
  * everything else (header, screens, story, next project) in the column beside it.
  */
 export function CsLayout({ project, children }: { project: Project; children: ReactNode }) {
@@ -201,11 +202,7 @@ export function CsLayout({ project, children }: { project: Project; children: Re
     <div className="wrap wrap--wide cs-layout" data-project={project.slug} style={brandStyle(project)}>
       <aside className="cs-side">
         <div className="cs-side-inner">
-          <Link className="cs-back" href="/#projects">
-            <ArrowLeft size={16} strokeWidth={2} aria-hidden />
-            All work
-          </Link>
-          <CsToc items={tocFrom(children)} />
+          <CsToc items={[OVERVIEW, ...tocFrom(children)]} />
         </div>
       </aside>
       <div className="cs-content">

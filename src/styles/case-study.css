@@ -16,39 +16,12 @@
 /* ─── CASE STUDY: HEADER ──────────────────────────────────────────────────── */
 .cs-head {
   padding: var(--page-top) 0 40px;
-}
-
-.cs-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  font-size: var(--t-xs);
-  color: var(--muted);
-  transition: color 0.12s;
-}
-
-.cs-back svg {
-  transition: transform 0.15s var(--ease);
-}
-
-.cs-back:hover {
-  color: var(--ink);
-}
-
-.cs-back:hover svg {
-  transform: translateX(-3px);
-}
-
-.cs-project {
-  font-size: var(--t-s);
-  color: var(--muted);
+  scroll-margin-top: var(--nav-h);
 }
 
 .cs-title {
   max-width: 900px;
   color: var(--accent);
-  margin-top: 12px;
   font-family: var(--display);
   font-weight: 500;
   font-size: var(--t-xl);
@@ -292,28 +265,38 @@
 
 .cs-toc {
   position: relative;
-  margin-top: 40px;
+  margin-top: -3px;
 }
 
 .cs-toc-list {
   list-style: none;
 }
 
+/* Same links as the site navigation, which they stand in for */
 .cs-toc-list a {
+  position: relative;
   display: block;
-  padding: 5px 0;
+  padding: 3px 0;
   font-size: var(--t-xs);
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--muted);
-  transition: color 0.2s ease;
+  transition: color 0.15s;
 }
 
-.cs-toc-list a:hover {
-  color: var(--ink);
-}
-
+.cs-toc-list a:hover,
 .cs-toc-list a[aria-current='location'] {
-  color: var(--ink);
+  color: var(--accent);
+}
+
+.cs-toc-list a[aria-current='location']::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -11px;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--accent);
 }
 
 .cs-prose {
@@ -424,17 +407,7 @@
     display: block;
   }
 
-  .cs-side-inner {
-    position: static;
-    padding-top: var(--page-top);
-  }
-
-  /* The back link holds the page start here, so the title follows close behind */
-  .cs-head {
-    padding-top: 24px;
-  }
-
-  .cs-toc {
+  .cs-side {
     display: none;
   }
 
@@ -469,11 +442,10 @@
 
 @media (max-width: 768px) {
   .cs-head {
-    padding: 20px 0 32px;
+    padding-bottom: 32px;
   }
 
   .cs-title {
-    margin-top: 8px;
   }
 
   .cs-facts {
