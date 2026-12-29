@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import type { MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
@@ -39,9 +38,6 @@ export default function Navbar() {
           </div>
         ) : (
           <Link href="/" className="nav-brand" onClick={toTopIfHome}>
-            <span className="nav-avatar">
-              <Image src="/images/pfp3d.png" alt="" width={3920} height={3920} sizes="40px" loading="eager" />
-            </span>
             <span className="nav-name">
               Danylo Ivanov
               <span className="nav-role">Product Designer &amp; Builder</span>

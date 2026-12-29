@@ -299,7 +299,7 @@ html[data-boot] .nav {
 .nav-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  padding: 10px 0;
   font-weight: 500;
   font-size: var(--t-xs);
   white-space: nowrap;
@@ -345,27 +345,6 @@ html[data-boot] .nav {
 
 .nav-role::before {
   content: '·';
-}
-
-.nav-avatar {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--panel);
-  flex-shrink: 0;
-}
-
-.nav-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.12s var(--ease);
-}
-
-.nav-brand:hover .nav-avatar img {
-  transform: scale(1.1);
 }
 
 .nav-links {
@@ -1097,12 +1076,6 @@ html[data-boot] .nav {
     padding: 8px 10px;
   }
 
-  .nav-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
-  }
-
   .hero-title,
   .nf-title {
     line-height: 1.04;
@@ -1175,9 +1148,13 @@ html[data-boot] .nav {
     display: none;
   }
 
-  /* Four links need the room: the brand shrinks to the avatar */
-  .nav-name {
-    display: none;
+  /* Room for the name beside the three links down to 320px */
+  .nav-links {
+    margin-right: -7px;
+  }
+
+  .nav-links a {
+    padding: 8px 7px;
   }
 }
 
