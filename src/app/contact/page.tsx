@@ -35,7 +35,7 @@ export default function ContactPage() {
             </h1>
             <div className="contact-intro">
               <p className="contact-lede">
-                <strong>Hiring a designer, or bringing AI into your product?</strong> Book a 30-minute intro call, or
+                <strong>Hiring a designer, or bringing AI into your product?</strong> Book a 30&#8209;minute intro call, or
                 write to me if that&rsquo;s easier.
               </p>
               <p className="contact-local">

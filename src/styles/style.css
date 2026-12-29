@@ -19,6 +19,16 @@
   --gutter: 32px;
   --section-y: 120px;
   --nav-h: 72px;
+  /* Where content starts under the nav, the same on every page */
+  --page-top: 96px;
+
+  /* The five text sizes pages are set in: page title, section title, reading, interface, label.
+     Smaller screens change the values here, never per element. The research visuals keep their own. */
+  --t-xl: 40px;
+  --t-l: 28px;
+  --t-m: 19px;
+  --t-s: 16px;
+  --t-xs: 14px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -190,7 +200,7 @@ html[data-boot] .nav {
   margin-bottom: 40px;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 40px;
+  font-size: var(--t-l);
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -207,7 +217,7 @@ html[data-boot] .nav {
   border-radius: 16px;
   font-family: var(--text);
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -269,7 +279,7 @@ html[data-boot] .nav {
   align-items: center;
   gap: 12px;
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--t-s);
   white-space: nowrap;
 }
 
@@ -322,7 +332,7 @@ html[data-boot] .nav {
 .nav-links a {
   padding: 10px 16px;
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--t-s);
   color: rgba(20, 32, 58, 0.36);
   transition: color 0.15s;
 }
@@ -334,14 +344,14 @@ html[data-boot] .nav {
 
 /* ─── HERO ────────────────────────────────────────────────────────────────── */
 .hero {
-  padding-top: 22vh;
+  padding-top: var(--page-top);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  align-items: end;
+  align-items: start;
 }
 
 .hero-title {
@@ -349,15 +359,15 @@ html[data-boot] .nav {
   color: var(--accent);
   font-family: var(--display);
   font-weight: 500;
-  font-size: 64px;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .hero-lede {
   max-width: 560px;
-  font-size: 20px;
+  font-size: var(--t-m);
   line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
@@ -376,7 +386,7 @@ html[data-boot] .nav {
 
 /* ─── WORK ────────────────────────────────────────────────────────────────── */
 .work-section {
-  padding-top: 48px;
+  padding-top: 72px;
 }
 
 /* Two columns with 24px gutters; an odd card out sits in the left column */
@@ -403,14 +413,14 @@ html[data-boot] .nav {
 .work-title {
   font-family: var(--text);
   font-weight: 500;
-  font-size: 19px;
+  font-size: var(--t-m);
   line-height: 1.4;
   letter-spacing: -0.02em;
 }
 
 .work-meta {
   flex-shrink: 0;
-  font-size: 16px;
+  font-size: var(--t-s);
   color: var(--muted);
 }
 
@@ -516,20 +526,20 @@ html[data-boot] .nav {
 }
 
 .xp-when {
-  font-size: 16px;
+  font-size: var(--t-s);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .xp-org {
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--t-m);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 
 .xp-role {
-  font-size: 17px;
+  font-size: var(--t-s);
   color: var(--ink-2);
 }
 
@@ -561,7 +571,7 @@ html[data-boot] .nav {
 /* ─── ABOUT PAGE ──────────────────────────────────────────────────────────── */
 /* One narrow reading column: photo, bio, then ruled lists the way a CV reads */
 .about {
-  padding: 72px 0 0;
+  padding: var(--page-top) 0 0;
 }
 
 /* The home hero's two equal columns. The photo gives up 64px on its right so there's room
@@ -604,7 +614,7 @@ html[data-boot] .nav {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  font-size: 19px;
+  font-size: var(--t-m);
   line-height: 1.65;
   color: var(--ink-2);
 }
@@ -623,13 +633,13 @@ html[data-boot] .nav {
 
 .about-heading {
   font-weight: 500;
-  font-size: 24px;
+  font-size: var(--t-l);
   letter-spacing: -0.02em;
   color: var(--accent);
 }
 
 .about-lede {
-  font-size: 19px;
+  font-size: var(--t-m);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -642,21 +652,21 @@ html[data-boot] .nav {
 
 .about-item-title {
   font-weight: 500;
-  font-size: 19px;
+  font-size: var(--t-m);
   line-height: 1.4;
   color: var(--ink);
 }
 
 .about-item-summary {
   margin-top: 6px;
-  font-size: 17px;
+  font-size: var(--t-s);
   line-height: 1.6;
   color: var(--ink-2);
 }
 
 .about-item-meta {
   margin-top: 6px;
-  font-size: 16px;
+  font-size: var(--t-s);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -676,7 +686,7 @@ html[data-boot] .nav {
 
 .about-colophon {
   margin-top: 64px;
-  font-size: 15px;
+  font-size: var(--t-xs);
   line-height: 1.7;
   color: var(--muted);
 }
@@ -714,7 +724,7 @@ html[data-boot] .nav {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.4;
 }
 
@@ -863,22 +873,20 @@ html[data-boot] .nav {
 /* ─── NOT FOUND ───────────────────────────────────────────────────────────── */
 .nf-main {
   min-height: calc(100svh - var(--nav-h) - 200px);
-  display: flex;
-  align-items: center;
-  padding-top: 80px;
+  padding-top: var(--page-top);
 }
 
 .nf-title {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 80px;
+  font-size: var(--t-xl);
   line-height: 1.02;
   letter-spacing: -0.04em;
 }
 
 .nf-copy {
   margin: 20px 0 32px;
-  font-size: 20px;
+  font-size: var(--t-m);
   color: var(--muted);
 }
 
@@ -895,10 +903,10 @@ html[data-boot] .nav {
   :root {
     --gutter: 24px;
     --section-y: 96px;
-  }
-
-  .hero {
-    padding-top: 56px;
+    --page-top: 56px;
+    --t-xl: 36px;
+    --t-l: 26px;
+    --t-m: 18px;
   }
 
   /* Narrower year column, so company and field stay on one line; the role keeps its 50% start */
@@ -910,23 +918,13 @@ html[data-boot] .nav {
     grid-template-columns: 1fr;
   }
 
-  .hero-title,
-  .nf-title {
-    font-size: 60px;
-  }
 
-  .hero-lede {
-    font-size: 18px;
-  }
 
   .work-grid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
-  .section-title {
-    font-size: 32px;
-  }
 
   .site-footer {
     padding-top: 80px;
@@ -934,10 +932,6 @@ html[data-boot] .nav {
 }
 
 @media (max-width: 768px) {
-  .about {
-    padding-top: 32px;
-  }
-
   .about-intro,
   .about-row {
     grid-template-columns: 1fr;
@@ -957,33 +951,23 @@ html[data-boot] .nav {
     border-radius: 16px;
   }
 
-  .about-bio {
-    font-size: 17px;
-  }
 
-  .about-heading {
-    font-size: 22px;
-  }
 
-  .about-lede,
-  .about-item-title {
-    font-size: 17px;
-  }
 
-  .about-item-summary,
-  .about-item-meta {
-    font-size: 15px;
-  }
 
   .about-colophon {
     margin-top: 64px;
-    font-size: 14px;
   }
 
   :root {
     --gutter: 16px;
     --section-y: 64px;
     --nav-h: 64px;
+    --page-top: 32px;
+    --t-xl: 32px;
+    --t-l: 22px;
+    --t-m: 17px;
+    --t-s: 15px;
   }
 
   .nav-links {
@@ -993,7 +977,6 @@ html[data-boot] .nav {
 
   .nav-links a {
     padding: 8px 10px;
-    font-size: 15px;
   }
 
   .nav-avatar {
@@ -1002,13 +985,8 @@ html[data-boot] .nav {
     border-radius: 12px;
   }
 
-  .hero {
-    padding-top: 32px;
-  }
-
   .hero-title,
   .nf-title {
-    font-size: 48px;
     line-height: 1.04;
   }
 
@@ -1016,13 +994,9 @@ html[data-boot] .nav {
     gap: 20px;
   }
 
-  .hero-lede {
-    font-size: 17px;
-  }
 
   .section-title {
     margin-bottom: 28px;
-    font-size: 28px;
   }
 
   .work-section {
@@ -1042,9 +1016,6 @@ html[data-boot] .nav {
     gap: 2px;
   }
 
-  .work-title {
-    font-size: 17px;
-  }
 
   .site-footer {
     padding: 56px 0 8px;
@@ -1065,9 +1036,6 @@ html[data-boot] .nav {
     font-size: 22px;
   }
 
-  .nf-copy {
-    font-size: 17px;
-  }
   .xp-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -1076,17 +1044,12 @@ html[data-boot] .nav {
 
   .xp-when {
     grid-column: 1 / -1;
-    font-size: 15px;
   }
 
   .xp-org {
     grid-row: 2;
-    font-size: 19px;
   }
 
-  .xp-role {
-    font-size: 16px;
-  }
 
   .xp-role {
     grid-column: 1;
@@ -1101,9 +1064,5 @@ html[data-boot] .nav {
     display: none;
   }
 
-  .hero-title,
-  .nf-title {
-    font-size: 40px;
-  }
 }
 

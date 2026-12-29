@@ -10,7 +10,7 @@ export default function NotFound() {
       <Navbar />
       <PageTransition>
         <main className="nf-main">
-          <div className="wrap">
+          <div className="wrap wrap--wide">
             <h1 className="nf-title">Page not found</h1>
             <p className="nf-copy">This page doesn&rsquo;t exist, but the case studies do.</p>
             <div>

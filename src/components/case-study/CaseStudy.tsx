@@ -198,7 +198,7 @@ function tocFrom(children: ReactNode): TocItem[] {
  */
 export function CsLayout({ project, children }: { project: Project; children: ReactNode }) {
   return (
-    <div className="wrap cs-layout" data-project={project.slug} style={brandStyle(project)}>
+    <div className="wrap wrap--wide cs-layout" data-project={project.slug} style={brandStyle(project)}>
       <aside className="cs-side">
         <div className="cs-side-inner">
           <Link className="cs-back" href="/#projects">

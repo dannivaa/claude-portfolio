@@ -2,19 +2,20 @@
 /* Narrow left column (back link + contents) beside one column for everything else */
 .cs-layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  /* The rail sits on the site's left edge. Text and visuals keep a 960px column, centred once there's room */
+  grid-template-columns: max(200px, calc((100% - 960px) / 2 - 40px)) minmax(0, 960px);
   gap: 40px;
 }
 
 .cs-side-inner {
   position: sticky;
   top: var(--nav-h);
-  padding-top: 40px;
+  padding-top: var(--page-top);
 }
 
 /* ─── CASE STUDY: HEADER ──────────────────────────────────────────────────── */
 .cs-head {
-  padding: 40px 0 40px;
+  padding: var(--page-top) 0 40px;
 }
 
 .cs-back {
@@ -22,7 +23,7 @@
   align-items: center;
   gap: 6px;
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--t-s);
   color: var(--muted);
   transition: color 0.12s;
 }
@@ -40,18 +41,19 @@
 }
 
 .cs-project {
-  font-size: 18px;
+  font-size: var(--t-s);
   color: var(--muted);
 }
 
 .cs-title {
   max-width: 900px;
+  color: var(--accent);
   margin-top: 12px;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 64px;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -71,14 +73,14 @@
 .cs-facts dt,
 .cs-facts-label {
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--t-xs);
   color: var(--muted);
 }
 
 .cs-facts dd {
   margin-top: 8px;
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--t-m);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -118,7 +120,7 @@
   background: var(--cs-soft, var(--panel));
   color: var(--cs-primary, var(--ink));
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--t-xs);
 }
 
 /* ─── CASE STUDY: STAGE (tinted panel with phone screens) ─────────────────── */
@@ -190,7 +192,7 @@
 
 .cs-section-label {
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--t-s);
   color: var(--cs-primary);
 }
 
@@ -199,7 +201,7 @@
   margin-top: 10px;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 32px;
+  font-size: var(--t-l);
   line-height: 1.2;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -237,14 +239,14 @@
 
 .cs-points h3 {
   font-weight: 500;
-  font-size: 20px;
+  font-size: var(--t-m);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 
 .cs-points p {
   margin-top: 6px;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -273,13 +275,13 @@
 .cs-flow h3 {
   margin-top: 16px;
   font-weight: 500;
-  font-size: 19px;
+  font-size: var(--t-m);
   letter-spacing: -0.02em;
 }
 
 .cs-flow p {
   margin-top: 4px;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -296,7 +298,7 @@
 .cs-toc-list a {
   display: block;
   padding: 5px 0;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.4;
   color: rgba(18, 18, 18, 0.3);
   transition: color 0.2s ease;
@@ -312,7 +314,7 @@
 
 .cs-prose {
   max-width: 720px;
-  font-size: 19px;
+  font-size: var(--t-m);
   line-height: 1.7;
   color: var(--ink-2);
 }
@@ -390,14 +392,14 @@
 }
 
 .cs-next-label {
-  font-size: 15px;
+  font-size: var(--t-xs);
   color: var(--muted);
 }
 
 .cs-next-title {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 28px;
+  font-size: var(--t-l);
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
@@ -420,24 +422,20 @@
 
   .cs-side-inner {
     position: static;
-    padding-top: 32px;
+    padding-top: var(--page-top);
+  }
+
+  /* The back link holds the page start here, so the title follows close behind */
+  .cs-head {
+    padding-top: 24px;
   }
 
   .cs-toc {
     display: none;
   }
 
-  .cs-project {
-    font-size: 16px;
-  }
 
-  .cs-title {
-    font-size: 48px;
-  }
 
-  .cs-facts dd {
-    font-size: 19px;
-  }
 
   .cs-stage {
     --phone-h: min(460px, (100vw - 208px) * 0.72);
@@ -448,17 +446,11 @@
     gap: 24px;
   }
 
-  .cs-prose {
-    font-size: 18px;
-  }
 
   .cs-section {
     padding-top: 88px;
   }
 
-  .cs-section-title {
-    font-size: 28px;
-  }
 
   .cs-flow-stage {
     --phone-h: 420px;
@@ -469,19 +461,15 @@
     padding-top: 96px;
   }
 
-  .cs-next-title {
-    font-size: 24px;
-  }
 }
 
 @media (max-width: 768px) {
   .cs-head {
-    padding: 24px 0 32px;
+    padding: 20px 0 32px;
   }
 
   .cs-title {
     margin-top: 8px;
-    font-size: 38px;
   }
 
   .cs-facts {
@@ -495,7 +483,6 @@
 
   .cs-facts dd {
     margin-top: 4px;
-    font-size: 18px;
   }
 
   .cs-facts-scope {
@@ -534,13 +521,7 @@
     padding-top: 64px;
   }
 
-  .cs-section-title {
-    font-size: 24px;
-  }
 
-  .cs-prose {
-    font-size: 17px;
-  }
 
   .cs-points,
   .cs-points--2 {
@@ -590,15 +571,9 @@
     display: none;
   }
 
-  .cs-next-title {
-    font-size: 22px;
-  }
 }
 
 @media (max-width: 480px) {
-  .cs-title {
-    font-size: 32px;
-  }
 
   .cs-stage {
     --phone-h: 380px;
@@ -631,7 +606,7 @@
 
 .cs-fig-tag {
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--t-xs);
   color: var(--cs-primary);
 }
 
@@ -639,7 +614,7 @@
   max-width: 640px;
   margin: 8px 0 28px;
   font-weight: 500;
-  font-size: 24px;
+  font-size: var(--t-m);
   line-height: 1.25;
   letter-spacing: -0.025em;
 }
@@ -647,7 +622,7 @@
 .cs-fig-caption {
   max-width: 720px;
   margin-top: 14px;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -659,7 +634,7 @@
   padding: 16px 20px;
   border-radius: 14px;
   background: color-mix(in srgb, var(--cs-soft) 70%, #fff);
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.55;
   color: var(--ink-2);
 }
