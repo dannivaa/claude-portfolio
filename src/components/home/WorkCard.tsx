@@ -17,7 +17,7 @@ const eyeIcon = (
 export function WorkCard({ project, order, frame }: { project: Project; order: number; frame: string }) {
   return (
     <Link href={`/${project.slug}`} className="work-card" style={{ order, '--frame': frame } as CSSProperties}>
-      <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--accent)" style={{ borderRadius: 8 }}>
+      <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--cursor)" style={{ borderRadius: 8 }}>
         <ProjectScene project={project} />
       </Cursor>
       <div className="work-body">

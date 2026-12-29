@@ -11,6 +11,8 @@
   --accent: #14203a;
   --accent-hover: #24345a;
   --accent-soft: #e8ebf2;
+  /* The dot cursor and its "View case study" badge: the blue at the center of the favicon */
+  --cursor: #3767d7;
 
   --text: var(--ff-geist), 'Helvetica Neue', Arial, sans-serif;
   --display: var(--text);
@@ -683,12 +685,11 @@ html[data-boot] .nav {
   height: 14px;
   margin: -7px 0 0 -7px;
   border-radius: 50%;
-  background: #3767d7;
-  opacity: 0.6;
+  background: var(--cursor);
   transition: transform 0.2s var(--ease);
 }
 
-/* Over a link: slightly smaller, same color and opacity */
+/* Over a link: slightly smaller, same color */
 .dot-cursor.is-over-link::before {
   transform: scale(0.7);
 }
@@ -713,7 +714,8 @@ html[data-boot] .nav {
   position: fixed;
   z-index: 9999;
   pointer-events: none;
-  transform: translate(0, 28px);
+  /* About 7px between the badge's rounded corner and the dot */
+  transform: translate(2px, 6px);
 }
 
 .cursor-chip {
