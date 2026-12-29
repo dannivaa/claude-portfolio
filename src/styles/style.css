@@ -17,7 +17,7 @@
 
   --container: 1200px;
   /* The block every page's content sits in, and the space kept left of it for the navigation */
-  --page: 960px;
+  --page: 1020px;
   --rail: 208px;
   /* Distance from one side menu link to the next, in the navigation and the contents lists */
   --side-step: 32px;
@@ -138,15 +138,45 @@ a {
   animation: none;
 }
 
+/* The browser copies the blur onto the group but not the mask that softens its edge */
+::view-transition-group(site-veil) {
+  animation: none;
+  z-index: 99;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+/* The contents list: fades with the page it leaves, blurs in by itself on the next one */
+::view-transition-group(site-toc) {
+  animation: none;
+  z-index: 98;
+}
+
+::view-transition-old(site-toc) {
+  animation: page-out-fade 140ms ease both;
+}
+
+::view-transition-new(site-toc) {
+  animation: none;
+}
+
+@keyframes page-out-fade {
+  to {
+    opacity: 0;
+  }
+}
+
 ::view-transition-group(site-header) {
   animation: none;
   z-index: 100;
 }
 
+::view-transition-old(site-veil),
 ::view-transition-old(site-header) {
   display: none;
 }
 
+::view-transition-new(site-veil),
 ::view-transition-new(site-header) {
   animation: none;
 }
@@ -274,17 +304,18 @@ html[data-boot] .nav {
 }
 
 /* Content fades and blurs out under the header instead of meeting an edge */
-.nav::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 -24px;
-  z-index: -1;
-  background: linear-gradient(rgba(248, 248, 252, 0.92) 40%, rgba(248, 248, 252, 0));
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  -webkit-mask-image: linear-gradient(#000 60%, transparent);
-  mask-image: linear-gradient(#000 60%, transparent);
+.nav-veil {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 99;
+  height: calc(var(--nav-h) + 24px);
+  background: linear-gradient(rgba(248, 248, 252, 0.9) 50%, rgba(248, 248, 252, 0.6));
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
   pointer-events: none;
+  view-transition-name: site-veil;
 }
 
 .nav > .wrap {
@@ -313,6 +344,53 @@ html[data-boot] .nav {
   color: var(--accent);
 }
 
+/* Whatever trades places in the header and the left menu blurs out as the other blurs in */
+.nav-swap,
+.nav-links {
+  transition: opacity 0.45s var(--ease) 0.1s, filter 0.45s var(--ease) 0.1s, visibility 0s;
+}
+
+.nav-swap[data-off] {
+  visibility: hidden;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.25s ease, filter 0.25s ease, visibility 0s 0.25s;
+}
+
+/* The full bar, so the role inside keeps lining up with the content */
+.nav-swap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 min(var(--gutter), 24px);
+  pointer-events: none;
+}
+
+.nav-swap a {
+  pointer-events: auto;
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-swap,
+  .nav-swap[data-off],
+  .nav .nav-links {
+    transition: none;
+  }
+
+  .nav-crumb-here,
+  .cs-toc {
+    animation: none !important;
+  }
+}
+
 /* Case studies: the way back, in the name's place */
 .nav-crumb {
   display: flex;
@@ -336,6 +414,11 @@ html[data-boot] .nav {
   color: var(--accent);
 }
 
+/* Straight from one case study to the next, only the name changes */
+.nav-crumb-here {
+  animation: blur-in 0.45s var(--ease) 0.1s both;
+}
+
 /* Same size and weight as the name and the links */
 .nav-role {
   display: inline-flex;
@@ -350,7 +433,7 @@ html[data-boot] .nav {
 .nav-links {
   display: flex;
   gap: 4px;
-  margin-right: -16px;
+  margin: 0 -16px 0 auto;
 }
 
 .nav-links a {
@@ -382,7 +465,8 @@ html[data-boot] .nav {
     border-radius: 50%;
     background: var(--accent);
     transform: translateY(calc(var(--i) * var(--side-step)));
-    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s;
+    /* Ease-out only: a new target mid-glide must not restart from a standstill */
+    transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.2s;
   }
 
   .side-dot[data-hidden] {
@@ -427,7 +511,10 @@ html[data-boot] .nav {
   }
 
   .nav[data-case] .nav-links {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.25s ease, filter 0.25s ease, visibility 0s 0.25s;
   }
 }
 
@@ -1145,7 +1232,10 @@ html[data-boot] .nav {
 @media (max-width: 480px) {
   /* No room beside the way back */
   .nav[data-case] .nav-links {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.25s ease, filter 0.25s ease, visibility 0s 0.25s;
   }
 
   /* Room for the name beside the three links down to 320px */

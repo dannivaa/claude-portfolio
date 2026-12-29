@@ -266,6 +266,9 @@
 
 .cs-toc {
   position: relative;
+  /* Its own layer in page changes, so it stays put and blurs in where the page menu was */
+  view-transition-name: site-toc;
+  animation: blur-in 0.45s var(--ease) 0.1s both;
   margin-top: calc((22px - var(--side-step)) / 2);
 }
 

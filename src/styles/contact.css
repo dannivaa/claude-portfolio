@@ -38,13 +38,21 @@
   color: var(--ink);
 }
 
+/* As tall as the title, with the local time on the title's last baseline */
+.contact-intro {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .contact-local {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 20px;
+  margin: auto 0 1.5px;
+  padding-top: 4px;
   font-weight: 500;
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
   color: var(--ink);
 }
 
@@ -177,14 +185,13 @@
     gap: 20px;
   }
 
-
+  .contact-local {
+    padding-top: 14px;
+  }
 
   .contact-channels {
     grid-template-columns: 1fr;
     gap: 8px;
     margin-top: 40px;
   }
-}
-
-@media (max-width: 480px) {
 }
