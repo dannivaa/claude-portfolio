@@ -291,6 +291,10 @@
   color: var(--accent);
 }
 
+.cs-toc-list a[aria-current='location'] {
+  color: var(--cursor);
+}
+
 .cs-prose {
   max-width: 720px;
   font-size: var(--t-m);

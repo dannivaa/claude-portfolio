@@ -11,7 +11,7 @@
   --accent: #14203a;
   --accent-hover: #24345a;
   --accent-soft: #e8ebf2;
-  /* The dot cursor, which opens into the "View case study" badge: the blue at the center of the favicon */
+  /* The cursor's blue, also used for the selected page or section and the dot beside it. It is the blue at the center of the favicon */
   --cursor: #3767d7;
 
   --text: var(--ff-geist), 'Helvetica Neue', Arial, sans-serif;
@@ -451,6 +451,10 @@ html[data-boot] .nav {
   color: var(--accent);
 }
 
+.nav-links a[aria-current] {
+  color: var(--cursor);
+}
+
 /* The dot beside the current link of a side menu, gliding to the next one */
 .side-dot {
   display: none;
@@ -465,7 +469,7 @@ html[data-boot] .nav {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--cursor);
     transform: translateY(calc(var(--i) * var(--side-step)));
     /* Ease-out only: a new target mid-glide must not restart from a standstill */
     transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.2s;
