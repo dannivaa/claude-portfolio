@@ -12,7 +12,7 @@ export type Project = {
   summary: string;
   thumbnail: string;
   thumbnailAlt: string;
-  /** Text, cursor and spark colour; dark enough to read on the paper background. */
+  /** Text and cursor colour; dark enough to read on the paper background. */
   accent: string;
   /** Two stops of the soft gradient behind the project's screens, sampled from its thumbnail. */
   stage: [edge: string, center: string];

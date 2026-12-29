@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import ClickSpark from '@/components/ClickSpark';
 import { Cursor } from '@/components/ui/custom-cursor';
 import { ProjectScene } from '@/components/home/scenes';
 import type { Project } from '@/lib/projects';
@@ -18,11 +17,9 @@ const eyeIcon = (
 export function WorkCard({ project, order, frame }: { project: Project; order: number; frame: string }) {
   return (
     <Link href={`/${project.slug}`} className="work-card" style={{ order, '--frame': frame } as CSSProperties}>
-      <ClickSpark sparkColor="#14203a" sparkSize={10} sparkRadius={15} sparkCount={7} duration={300}>
-        <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--accent)" style={{ borderRadius: 8 }}>
-          <ProjectScene project={project} />
-        </Cursor>
-      </ClickSpark>
+      <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--accent)" style={{ borderRadius: 8 }}>
+        <ProjectScene project={project} />
+      </Cursor>
       <div className="work-body">
         <h3 className="work-title">{project.name}</h3>
         <p className="work-meta">
