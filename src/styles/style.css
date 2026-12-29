@@ -16,9 +16,24 @@
   --display: var(--text);
 
   --container: 1200px;
+  /* The block every page's content sits in, and the space kept left of it for the navigation */
+  --page: 1020px;
+  --rail: 208px;
+  /* Distance from one side menu link to the next, in the navigation and the contents lists */
+  --side-step: 32px;
   --gutter: 32px;
   --section-y: 120px;
   --nav-h: 72px;
+  /* Where content starts under the nav, the same on every page */
+  --page-top: 168px;
+
+  /* The five text sizes pages are set in: page title, section title, reading, interface, label.
+     Smaller screens change the values here, never per element. The research visuals keep their own. */
+  --t-xl: 40px;
+  --t-l: 28px;
+  --t-m: 19px;
+  --t-s: 17px;
+  --t-xs: 15px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -92,10 +107,19 @@ a {
   padding: 0 var(--gutter);
 }
 
-/* Near full-bleed container for the nav, footer and home page (the case studies keep the 1200px reading width) */
+/* Near full-bleed container for the nav, the footer and the case study frame */
 .wrap--wide {
   max-width: 1800px;
   padding: 0 min(var(--gutter), 24px);
+}
+
+/* Every page's content: one block down the middle, two columns and a 16px gutter.
+   On narrower desktops it moves right to clear the navigation. */
+.wrap--page {
+  width: min(var(--page), 100% - var(--rail) - 24px);
+  max-width: none;
+  margin-left: max(var(--rail), calc((100% - var(--page)) / 2));
+  padding: 0;
 }
 
 .section {
@@ -114,15 +138,45 @@ a {
   animation: none;
 }
 
+/* The browser copies the blur onto the group but not the mask that softens its edge */
+::view-transition-group(site-veil) {
+  animation: none;
+  z-index: 99;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+/* The contents list: fades with the page it leaves, blurs in by itself on the next one */
+::view-transition-group(site-toc) {
+  animation: none;
+  z-index: 98;
+}
+
+::view-transition-old(site-toc) {
+  animation: page-out-fade 140ms ease both;
+}
+
+::view-transition-new(site-toc) {
+  animation: none;
+}
+
+@keyframes page-out-fade {
+  to {
+    opacity: 0;
+  }
+}
+
 ::view-transition-group(site-header) {
   animation: none;
   z-index: 100;
 }
 
+::view-transition-old(site-veil),
 ::view-transition-old(site-header) {
   display: none;
 }
 
+::view-transition-new(site-veil),
 ::view-transition-new(site-header) {
   animation: none;
 }
@@ -190,7 +244,7 @@ html[data-boot] .nav {
   margin-bottom: 40px;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 40px;
+  font-size: var(--t-l);
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -207,7 +261,7 @@ html[data-boot] .nav {
   border-radius: 16px;
   font-family: var(--text);
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -247,12 +301,21 @@ html[data-boot] .nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(248, 248, 252, 0.72);
-  border-bottom: 1px solid var(--line);
-  /* Prefixed first: the CSS build keeps only the last of the pair, and Chrome and
-     Firefox need the standard property */
-  -webkit-backdrop-filter: saturate(1.6) blur(20px);
-  backdrop-filter: saturate(1.6) blur(20px);
+}
+
+/* Content fades and blurs out under the header instead of meeting an edge */
+.nav-veil {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 99;
+  height: calc(var(--nav-h) + 24px);
+  background: linear-gradient(rgba(248, 248, 252, 0.9) 50%, rgba(248, 248, 252, 0.6));
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+  pointer-events: none;
+  view-transition-name: site-veil;
 }
 
 .nav > .wrap {
@@ -267,9 +330,9 @@ html[data-boot] .nav {
 .nav-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  padding: 10px 0;
   font-weight: 500;
-  font-size: 16px;
+  font-size: var(--t-xs);
   white-space: nowrap;
 }
 
@@ -281,49 +344,103 @@ html[data-boot] .nav {
   color: var(--accent);
 }
 
-/* Same size and weight as the name and the links, set apart by a dot */
+/* Whatever trades places in the header and the left menu blurs out as the other blurs in */
+.nav-swap,
+.nav-links {
+  transition: opacity 0.45s var(--ease) 0.1s, filter 0.45s var(--ease) 0.1s, visibility 0s;
+}
+
+.nav-swap[data-off] {
+  visibility: hidden;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.25s ease, filter 0.25s ease, visibility 0s 0.25s;
+}
+
+/* The full bar, so the role inside keeps lining up with the content */
+.nav-swap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 min(var(--gutter), 24px);
+  pointer-events: none;
+}
+
+.nav-swap a {
+  pointer-events: auto;
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-swap,
+  .nav-swap[data-off],
+  .nav .nav-links {
+    transition: none;
+  }
+
+  .nav-crumb-here,
+  .cs-toc {
+    animation: none !important;
+  }
+}
+
+/* Case studies: the way back, in the name's place */
+.nav-crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nav-crumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  transition: color 0.15s;
+}
+
+.nav-crumb a:hover,
+.nav-crumb-here {
+  color: var(--accent);
+}
+
+/* Straight from one case study to the next, only the name changes */
+.nav-crumb-here {
+  animation: blur-in 0.45s var(--ease) 0.1s both;
+}
+
+/* Same size and weight as the name and the links */
 .nav-role {
   display: inline-flex;
   gap: 8px;
-  color: rgba(20, 32, 58, 0.36);
+  color: var(--muted);
 }
 
 .nav-role::before {
   content: '·';
 }
 
-.nav-avatar {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--panel);
-  flex-shrink: 0;
-}
-
-.nav-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.12s var(--ease);
-}
-
-.nav-brand:hover .nav-avatar img {
-  transform: scale(1.1);
-}
-
 .nav-links {
   display: flex;
   gap: 4px;
-  margin-right: -16px;
+  margin: 0 -16px 0 auto;
 }
 
 .nav-links a {
   padding: 10px 16px;
-  font-weight: 500;
-  font-size: 16px;
-  color: rgba(20, 32, 58, 0.36);
+  font-weight: 400;
+  font-size: var(--t-xs);
+  color: var(--muted);
   transition: color 0.15s;
 }
 
@@ -332,16 +449,85 @@ html[data-boot] .nav {
   color: var(--accent);
 }
 
+/* The dot beside the current link of a side menu, gliding to the next one */
+.side-dot {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+  .side-dot {
+    position: absolute;
+    top: calc((var(--side-step) - 5px) / 2);
+    left: -13px;
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(calc(var(--i) * var(--side-step)));
+    /* Ease-out only: a new target mid-glide must not restart from a standstill */
+    transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.2s;
+  }
+
+  .side-dot[data-hidden] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-dot {
+    transition: none;
+  }
+}
+
+/* Desktop, Rachel's way: the name in the corner, the role on the content's left edge, and the
+   pages listed down the left side from where the content starts. A case study shows its own
+   contents list there instead. */
+@media (min-width: 1025px) {
+  .nav-role {
+    position: absolute;
+    top: 0;
+    left: max(var(--rail), calc((100% - var(--page)) / 2));
+    align-items: center;
+    height: var(--nav-h);
+  }
+
+  .nav-role::before {
+    content: none;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(var(--nav-h) + var(--page-top));
+    left: 24px;
+    flex-direction: column;
+    gap: 0;
+    margin: calc((22px - var(--side-step)) / 2) 0 0;
+  }
+
+  .nav-links a {
+    padding: 0;
+    line-height: var(--side-step);
+  }
+
+  .nav[data-case] .nav-links {
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.25s ease, filter 0.25s ease, visibility 0s 0.25s;
+  }
+}
+
 /* ─── HERO ────────────────────────────────────────────────────────────────── */
 .hero {
-  padding-top: 22vh;
+  padding-top: var(--page-top);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: end;
+  gap: 24px 16px;
+  align-items: start;
 }
 
 .hero-title {
@@ -349,15 +535,15 @@ html[data-boot] .nav {
   color: var(--accent);
   font-family: var(--display);
   font-weight: 500;
-  font-size: 64px;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .hero-lede {
   max-width: 560px;
-  font-size: 20px;
+  font-size: var(--t-s);
   line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
@@ -376,41 +562,52 @@ html[data-boot] .nav {
 
 /* ─── WORK ────────────────────────────────────────────────────────────────── */
 .work-section {
-  padding-top: 48px;
+  padding-top: 72px;
 }
 
-/* Two columns with 24px gutters; an odd card out sits in the left column */
+/* Rachel's grid: two independent stacks, 16px between them and 32px between cards,
+   with short and tall frames mixed so the rows don't line up */
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 32px 16px;
+}
+
+.work-col {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.work-card .work-stage {
+  aspect-ratio: var(--frame);
 }
 
 .work-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* One caption line: title left, project and discipline right */
+/* Caption under the card, Rachel's: the project, then its status and year in grey. The title waits on the case study */
 .work-body {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 24px;
+  gap: 0 6px;
 }
 
 .work-title {
   font-family: var(--text);
   font-weight: 500;
-  font-size: 19px;
+  font-size: var(--t-s);
   line-height: 1.4;
   letter-spacing: -0.02em;
 }
 
 .work-meta {
   flex-shrink: 0;
-  font-size: 16px;
+  font-size: var(--t-xs);
   color: var(--muted);
 }
 
@@ -418,7 +615,7 @@ html[data-boot] .nav {
 .work-stage {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
   background: radial-gradient(70% 95% at 50% 50%, var(--stage-center), var(--stage-edge));
   isolation: isolate;
@@ -502,38 +699,34 @@ html[data-boot] .nav {
 /* ─── EXPERIENCE ──────────────────────────────────────────────────────────── */
 .xp-list {
   list-style: none;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-/* Period · company | role · link: the role starts on the work grid's right column (50% + half the gutter) */
+/* Period · company | role · platform: the role starts on the work grid's right column (50% + half the gutter) */
 .xp-row {
   display: grid;
-  grid-template-columns: 200px calc(50% - 236px) minmax(0, 1fr);
+  grid-template-columns: 120px calc(50% - 160px) minmax(0, 1fr);
   align-items: baseline;
   gap: 24px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .xp-when {
-  font-size: 16px;
+  font-size: var(--t-s);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .xp-org {
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--t-s);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 
 .xp-role {
-  font-size: 17px;
-  color: var(--ink-2);
-}
-
-.xp-role span {
+  font-size: var(--t-s);
   color: var(--muted);
 }
 
@@ -561,7 +754,7 @@ html[data-boot] .nav {
 /* ─── ABOUT PAGE ──────────────────────────────────────────────────────────── */
 /* One narrow reading column: photo, bio, then ruled lists the way a CV reads */
 .about {
-  padding: 72px 0 0;
+  padding: var(--page-top) 0 0;
 }
 
 /* The home hero's two equal columns. The photo gives up 64px on its right so there's room
@@ -570,7 +763,7 @@ html[data-boot] .nav {
 .about-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 24px 16px;
 }
 
 /* The photo stretches to the bio's height and crops to fit */
@@ -604,8 +797,8 @@ html[data-boot] .nav {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  font-size: 19px;
-  line-height: 1.65;
+  font-size: var(--t-s);
+  line-height: 1.6;
   color: var(--ink-2);
 }
 
@@ -623,13 +816,13 @@ html[data-boot] .nav {
 
 .about-heading {
   font-weight: 500;
-  font-size: 24px;
+  font-size: var(--t-l);
   letter-spacing: -0.02em;
   color: var(--accent);
 }
 
 .about-lede {
-  font-size: 19px;
+  font-size: var(--t-m);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -642,21 +835,21 @@ html[data-boot] .nav {
 
 .about-item-title {
   font-weight: 500;
-  font-size: 19px;
+  font-size: var(--t-m);
   line-height: 1.4;
   color: var(--ink);
 }
 
 .about-item-summary {
   margin-top: 6px;
-  font-size: 17px;
+  font-size: var(--t-s);
   line-height: 1.6;
   color: var(--ink-2);
 }
 
 .about-item-meta {
   margin-top: 6px;
-  font-size: 16px;
+  font-size: var(--t-s);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -676,7 +869,7 @@ html[data-boot] .nav {
 
 .about-colophon {
   margin-top: 64px;
-  font-size: 15px;
+  font-size: var(--t-xs);
   line-height: 1.7;
   color: var(--muted);
 }
@@ -714,7 +907,7 @@ html[data-boot] .nav {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 16px;
+  font-size: var(--t-xs);
   line-height: 1.4;
 }
 
@@ -729,10 +922,16 @@ html[data-boot] .nav {
 }
 
 .connect-meta-value {
-  color: var(--ink);
+  color: inherit;
 }
 
 .connect-link {
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.connect-link:hover,
+.connect-link:focus-visible {
   color: var(--ink);
 }
 
@@ -863,22 +1062,20 @@ html[data-boot] .nav {
 /* ─── NOT FOUND ───────────────────────────────────────────────────────────── */
 .nf-main {
   min-height: calc(100svh - var(--nav-h) - 200px);
-  display: flex;
-  align-items: center;
-  padding-top: 80px;
+  padding-top: var(--page-top);
 }
 
 .nf-title {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 80px;
+  font-size: var(--t-xl);
   line-height: 1.02;
   letter-spacing: -0.04em;
 }
 
 .nf-copy {
   margin: 20px 0 32px;
-  font-size: 20px;
+  font-size: var(--t-m);
   color: var(--muted);
 }
 
@@ -892,41 +1089,26 @@ html[data-boot] .nav {
     display: none;
   }
 
+  .wrap--page {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 var(--gutter);
+  }
+
   :root {
     --gutter: 24px;
     --section-y: 96px;
-  }
-
-  .hero {
-    padding-top: 56px;
-  }
-
-  /* Narrower year column, so company and field stay on one line; the role keeps its 50% start */
-  .xp-row {
-    grid-template-columns: 120px calc(50% - 156px) minmax(0, 1fr);
+    --page-top: 80px;
+    --t-xl: 36px;
+    --t-l: 26px;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero-title,
-  .nf-title {
-    font-size: 60px;
-  }
 
-  .hero-lede {
-    font-size: 18px;
-  }
 
-  .work-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .section-title {
-    font-size: 32px;
-  }
 
   .site-footer {
     padding-top: 80px;
@@ -934,10 +1116,6 @@ html[data-boot] .nav {
 }
 
 @media (max-width: 768px) {
-  .about {
-    padding-top: 32px;
-  }
-
   .about-intro,
   .about-row {
     grid-template-columns: 1fr;
@@ -957,33 +1135,23 @@ html[data-boot] .nav {
     border-radius: 16px;
   }
 
-  .about-bio {
-    font-size: 17px;
-  }
 
-  .about-heading {
-    font-size: 22px;
-  }
 
-  .about-lede,
-  .about-item-title {
-    font-size: 17px;
-  }
 
-  .about-item-summary,
-  .about-item-meta {
-    font-size: 15px;
-  }
 
   .about-colophon {
     margin-top: 64px;
-    font-size: 14px;
   }
 
   :root {
     --gutter: 16px;
     --section-y: 64px;
     --nav-h: 64px;
+    --page-top: 48px;
+    --t-xl: 32px;
+    --t-l: 22px;
+    --t-m: 17px;
+    --t-s: 16px;
   }
 
   .nav-links {
@@ -993,22 +1161,10 @@ html[data-boot] .nav {
 
   .nav-links a {
     padding: 8px 10px;
-    font-size: 15px;
-  }
-
-  .nav-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 12px;
-  }
-
-  .hero {
-    padding-top: 32px;
   }
 
   .hero-title,
   .nf-title {
-    font-size: 48px;
     line-height: 1.04;
   }
 
@@ -1016,35 +1172,24 @@ html[data-boot] .nav {
     gap: 20px;
   }
 
-  .hero-lede {
-    font-size: 17px;
-  }
 
   .section-title {
     margin-bottom: 28px;
-    font-size: 28px;
   }
 
   .work-section {
     padding-top: 40px;
   }
 
+  /* One column: the stacks dissolve and the cards go back to list order */
   .work-grid {
-    gap: 32px;
+    grid-template-columns: 1fr;
   }
 
-  .work-stage {
-    border-radius: 12px;
+  .work-col {
+    display: contents;
   }
 
-  .work-body {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .work-title {
-    font-size: 17px;
-  }
 
   .site-footer {
     padding: 56px 0 8px;
@@ -1065,45 +1210,41 @@ html[data-boot] .nav {
     font-size: 22px;
   }
 
-  .nf-copy {
-    font-size: 17px;
-  }
   .xp-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
-    padding: 18px 0;
   }
 
   .xp-when {
     grid-column: 1 / -1;
-    font-size: 15px;
   }
 
   .xp-org {
     grid-row: 2;
-    font-size: 19px;
-  }
-
-  .xp-role {
-    font-size: 16px;
   }
 
   .xp-role {
     grid-column: 1;
     grid-row: 3;
   }
-
 }
 
 @media (max-width: 480px) {
-  /* Four links need the room: the brand shrinks to the avatar */
-  .nav-name {
-    display: none;
+  /* No room beside the way back */
+  .nav[data-case] .nav-links {
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.25s ease, filter 0.25s ease, visibility 0s 0.25s;
   }
 
-  .hero-title,
-  .nf-title {
-    font-size: 40px;
+  /* Room for the name beside the three links down to 320px */
+  .nav-links {
+    margin-right: -7px;
+  }
+
+  .nav-links a {
+    padding: 8px 7px;
   }
 }
 

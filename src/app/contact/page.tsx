@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import '@/styles/contact.css';
 import { ArrowUpRight, CalendarDays } from 'lucide-react';
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import { KyivTime } from '@/components/KyivTime';
 import { CalBookingLink } from '@/components/CalBooking';
@@ -23,19 +22,17 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <>
-      <Navbar />
-
       <PageTransition>
         <main className="contact">
           {/* The home page's hero pattern: headline left, the why and the how on its baseline right */}
-          <section className="wrap wrap--wide contact-hero">
+          <section className="wrap wrap--page contact-hero">
             <h1 className="contact-title">
               <span>Got a problem</span>
               <span>worth obsessing over?</span>
             </h1>
             <div className="contact-intro">
               <p className="contact-lede">
-                <strong>Hiring a designer, or bringing AI into your product?</strong> Book a 30-minute intro call, or
+                <strong>Hiring a designer, or bringing AI into your product?</strong> Book a 30&#8209;minute intro call, or
                 write to me if that&rsquo;s easier.
               </p>
               <p className="contact-local">
@@ -46,8 +43,8 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* Every way to reach me in one row, all of it visible without scrolling */}
-          <section className="wrap wrap--wide" aria-label="Ways to get in touch">
+          {/* Three cards, then two, all of it visible without scrolling */}
+          <section className="wrap wrap--page" aria-label="Ways to get in touch">
             <ul className="contact-channels">
               <li>
                 <CalBookingLink calLink={CAL_LINK} href={CAL_URL} className="contact-channel">

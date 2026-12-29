@@ -1,4 +1,3 @@
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
 import { WorkCard } from '@/components/home/WorkCard';
@@ -17,17 +16,22 @@ const EXPERIENCE: Job[] = [
   { company: 'Skvot', field: 'Edtech', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
 ];
 
+/* Two stacks that fill left, right, left, right. Short and tall cards alternate down each one,
+   so the rows are staggered. Frame shapes are Rachel's. */
+const WORK_COLUMNS = [0, 1].map((c) =>
+  PROJECTS.map((project, i) => ({ project, i })).filter(({ i }) => i % 2 === c),
+);
+const FRAMES = ['570 / 321', '570 / 449', '570 / 394', '570 / 321'];
+
 export default function Home() {
   return (
     <>
-      <Navbar />
-
       <PageTransition>
         <main>
           {/* HERO */}
           {/* Headline left, intro right on its baseline: the two-column grid the work below follows */}
           <section className="hero">
-            <div className="wrap wrap--wide hero-grid">
+            <div className="wrap wrap--page hero-grid">
               <h1 className="hero-title">
                 <span className="hero-line">I&rsquo;m Danylo,</span>
                 <span className="hero-line">a product designer</span>
@@ -43,18 +47,22 @@ export default function Home() {
 
           {/* WORK */}
           <section id="projects" className="section work-section" aria-label="Selected work">
-            <div className="wrap wrap--wide">
+            <div className="wrap wrap--page">
               <div className="work-grid">
-                {PROJECTS.map((project) => (
-                  <WorkCard key={project.slug} project={project} />
+                {WORK_COLUMNS.map((column, c) => (
+                  <div key={c} className="work-col">
+                    {column.map(({ project, i }) => (
+                      <WorkCard key={project.slug} project={project} order={i} frame={FRAMES[i % FRAMES.length]} />
+                    ))}
+                  </div>
                 ))}
               </div>
             </div>
           </section>
 
-          {/* EXPERIENCE: one ruled line per role, the way the work grid captions read */}
+          {/* EXPERIENCE: one row per role, set apart by space */}
           <section id="experience" className="section" aria-labelledby="experience-title">
-            <div className="wrap wrap--wide">
+            <div className="wrap wrap--page">
               <h2 id="experience-title" className="section-title">
                 Experience
               </h2>

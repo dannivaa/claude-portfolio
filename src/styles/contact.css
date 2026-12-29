@@ -1,23 +1,23 @@
 /* ─── CONTACT PAGE ────────────────────────────────────────────────────────── */
-/* Same rhythm as the home page: a two-column hero, then every way to get in touch
-   in one row, so nothing waits below the fold. */
+/* Same rhythm as the home page: a two-column hero, then every way to get in touch,
+   so nothing waits below the fold. */
 .contact {
-  padding: 22vh 0 120px;
+  padding: var(--page-top) 0 120px;
 }
 
 .contact-hero {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: end;
+  gap: 24px 16px;
+  align-items: start;
 }
 
 .contact-title {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 64px;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   color: var(--accent);
 }
 
@@ -27,7 +27,7 @@
 
 .contact-lede {
   max-width: 560px;
-  font-size: 20px;
+  font-size: var(--t-s);
   line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
@@ -38,13 +38,21 @@
   color: var(--ink);
 }
 
+/* As tall as the title, with the local time on the title's last baseline */
+.contact-intro {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .contact-local {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 20px;
+  margin: auto 0 1.5px;
+  padding-top: 4px;
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--t-xs);
   color: var(--ink);
 }
 
@@ -65,13 +73,29 @@
   content: '· ';
 }
 
-/* Channels: five equal tiles in one row under the hero */
+/* Channels: three cards in the first row, two in the second */
 .contact-channels {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
   margin-top: 72px;
   list-style: none;
+}
+
+.contact-channels li {
+  grid-column: span 2;
+  container-type: inline-size;
+}
+
+.contact-channels li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+/* A narrow card gives the arrow's room to the text, so the email never gets cut */
+@container (max-width: 300px) {
+  .contact-channels .contact-arrow {
+    display: none;
+  }
 }
 
 .contact-channel {
@@ -112,13 +136,13 @@
 
 .contact-label {
   font-weight: 500;
-  font-size: 17px;
+  font-size: var(--t-s);
   color: var(--ink);
 }
 
 .contact-value {
   overflow: hidden;
-  font-size: 14px;
+  font-size: var(--t-xs);
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -137,27 +161,23 @@
 }
 
 @media (max-width: 1024px) {
-  .contact-title {
-    font-size: 48px;
-  }
-
-  .contact-lede {
-    font-size: 18px;
-  }
-
   .contact-channels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-channels li,
+  .contact-channels li:nth-child(n + 4) {
+    grid-column: auto;
   }
 
   .contact-channels li:first-child {
     grid-column: 1 / -1;
   }
-
 }
 
 @media (max-width: 768px) {
   .contact {
-    padding: 56px 0 72px;
+    padding-bottom: 72px;
   }
 
   .contact-hero {
@@ -165,23 +185,13 @@
     gap: 20px;
   }
 
-  .contact-title {
-    font-size: 40px;
-  }
-
-  .contact-lede {
-    font-size: 17px;
+  .contact-local {
+    padding-top: 14px;
   }
 
   .contact-channels {
     grid-template-columns: 1fr;
     gap: 8px;
     margin-top: 40px;
-  }
-}
-
-@media (max-width: 480px) {
-  .contact-title {
-    font-size: 34px;
   }
 }

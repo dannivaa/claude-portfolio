@@ -2,60 +2,36 @@
 /* Narrow left column (back link + contents) beside one column for everything else */
 .cs-layout {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
+  /* Contents list on the site's left edge, text and visuals in the same block as every other page */
+  grid-template-columns: max(144px, calc((100% - var(--page)) / 2 - 40px)) minmax(0, var(--page));
   gap: 40px;
 }
 
 .cs-side-inner {
   position: sticky;
   top: var(--nav-h);
-  padding-top: 40px;
+  padding-top: var(--page-top);
 }
 
 /* ─── CASE STUDY: HEADER ──────────────────────────────────────────────────── */
 .cs-head {
-  padding: 40px 0 40px;
-}
-
-.cs-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  font-size: 16px;
-  color: var(--muted);
-  transition: color 0.12s;
-}
-
-.cs-back svg {
-  transition: transform 0.15s var(--ease);
-}
-
-.cs-back:hover {
-  color: var(--ink);
-}
-
-.cs-back:hover svg {
-  transform: translateX(-3px);
-}
-
-.cs-project {
-  font-size: 18px;
-  color: var(--muted);
+  padding: var(--page-top) 0 0;
+  scroll-margin-top: var(--nav-h);
 }
 
 .cs-title {
   max-width: 900px;
-  margin-top: 12px;
+  margin-top: 40px;
+  color: var(--accent);
   font-family: var(--display);
   font-weight: 500;
-  font-size: 64px;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-/* ─── CASE STUDY: FACTS (under the screens) ───────────────────────────────── */
+/* ─── CASE STUDY: FACTS (under the title) ─────────────────────────────────── */
 /* Role / Timeline / Status in one row, then Scope as tags. No rules: spacing,
    mono labels and the project's colour do the separating. */
 .cs-facts {
@@ -71,14 +47,14 @@
 .cs-facts dt,
 .cs-facts-label {
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--t-xs);
   color: var(--muted);
 }
 
 .cs-facts dd {
   margin-top: 8px;
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--t-m);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -118,7 +94,7 @@
   background: var(--cs-soft, var(--panel));
   color: var(--cs-primary, var(--ink));
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--t-xs);
 }
 
 /* ─── CASE STUDY: STAGE (tinted panel with phone screens) ─────────────────── */
@@ -182,6 +158,10 @@
   overflow: hidden;
 }
 
+.cs-hero-media .work-stage {
+  border-radius: inherit;
+}
+
 /* ─── CASE STUDY: SECTIONS (label, statement headline, text, points) ──────── */
 .cs-section {
   padding-top: 112px;
@@ -190,7 +170,7 @@
 
 .cs-section-label {
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--t-s);
   color: var(--cs-primary);
 }
 
@@ -199,7 +179,7 @@
   margin-top: 10px;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 32px;
+  font-size: var(--t-l);
   line-height: 1.2;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -237,14 +217,14 @@
 
 .cs-points h3 {
   font-weight: 500;
-  font-size: 20px;
+  font-size: var(--t-m);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
 
 .cs-points p {
   margin-top: 6px;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -273,46 +253,47 @@
 .cs-flow h3 {
   margin-top: 16px;
   font-weight: 500;
-  font-size: 19px;
+  font-size: var(--t-m);
   letter-spacing: -0.02em;
 }
 
 .cs-flow p {
   margin-top: 4px;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.5;
   color: var(--muted);
 }
 
 .cs-toc {
   position: relative;
-  margin-top: 40px;
+  /* Its own layer in page changes, so it stays put and blurs in where the page menu was */
+  view-transition-name: site-toc;
+  animation: blur-in 0.45s var(--ease) 0.1s both;
+  margin-top: calc((22px - var(--side-step)) / 2);
 }
 
 .cs-toc-list {
   list-style: none;
 }
 
+/* Same links as the site navigation, which they stand in for */
 .cs-toc-list a {
   display: block;
-  padding: 5px 0;
-  font-size: 16px;
-  line-height: 1.4;
-  color: rgba(18, 18, 18, 0.3);
-  transition: color 0.2s ease;
+  font-size: var(--t-xs);
+  line-height: var(--side-step);
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color 0.15s;
 }
 
-.cs-toc-list a:hover {
-  color: var(--ink);
-}
-
+.cs-toc-list a:hover,
 .cs-toc-list a[aria-current='location'] {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .cs-prose {
   max-width: 720px;
-  font-size: 19px;
+  font-size: var(--t-m);
   line-height: 1.7;
   color: var(--ink-2);
 }
@@ -390,14 +371,14 @@
 }
 
 .cs-next-label {
-  font-size: 15px;
+  font-size: var(--t-xs);
   color: var(--muted);
 }
 
 .cs-next-title {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 28px;
+  font-size: var(--t-l);
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
@@ -418,26 +399,12 @@
     display: block;
   }
 
-  .cs-side-inner {
-    position: static;
-    padding-top: 32px;
-  }
-
-  .cs-toc {
+  .cs-side {
     display: none;
   }
 
-  .cs-project {
-    font-size: 16px;
-  }
 
-  .cs-title {
-    font-size: 48px;
-  }
 
-  .cs-facts dd {
-    font-size: 19px;
-  }
 
   .cs-stage {
     --phone-h: min(460px, (100vw - 208px) * 0.72);
@@ -448,17 +415,11 @@
     gap: 24px;
   }
 
-  .cs-prose {
-    font-size: 18px;
-  }
 
   .cs-section {
     padding-top: 88px;
   }
 
-  .cs-section-title {
-    font-size: 28px;
-  }
 
   .cs-flow-stage {
     --phone-h: 420px;
@@ -469,19 +430,11 @@
     padding-top: 96px;
   }
 
-  .cs-next-title {
-    font-size: 24px;
-  }
 }
 
 @media (max-width: 768px) {
-  .cs-head {
-    padding: 24px 0 32px;
-  }
-
   .cs-title {
-    margin-top: 8px;
-    font-size: 38px;
+    margin-top: 28px;
   }
 
   .cs-facts {
@@ -495,7 +448,6 @@
 
   .cs-facts dd {
     margin-top: 4px;
-    font-size: 18px;
   }
 
   .cs-facts-scope {
@@ -534,13 +486,7 @@
     padding-top: 64px;
   }
 
-  .cs-section-title {
-    font-size: 24px;
-  }
 
-  .cs-prose {
-    font-size: 17px;
-  }
 
   .cs-points,
   .cs-points--2 {
@@ -590,15 +536,9 @@
     display: none;
   }
 
-  .cs-next-title {
-    font-size: 22px;
-  }
 }
 
 @media (max-width: 480px) {
-  .cs-title {
-    font-size: 32px;
-  }
 
   .cs-stage {
     --phone-h: 380px;
@@ -631,7 +571,7 @@
 
 .cs-fig-tag {
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--t-xs);
   color: var(--cs-primary);
 }
 
@@ -639,7 +579,7 @@
   max-width: 640px;
   margin: 8px 0 28px;
   font-weight: 500;
-  font-size: 24px;
+  font-size: var(--t-m);
   line-height: 1.25;
   letter-spacing: -0.025em;
 }
@@ -647,7 +587,7 @@
 .cs-fig-caption {
   max-width: 720px;
   margin-top: 14px;
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -659,7 +599,7 @@
   padding: 16px 20px;
   border-radius: 14px;
   background: color-mix(in srgb, var(--cs-soft) 70%, #fff);
-  font-size: 16px;
+  font-size: var(--t-s);
   line-height: 1.55;
   color: var(--ink-2);
 }

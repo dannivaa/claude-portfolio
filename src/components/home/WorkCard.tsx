@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import ClickSpark from '@/components/ClickSpark';
 import { Cursor } from '@/components/ui/custom-cursor';
@@ -13,18 +14,19 @@ const eyeIcon = (
   </svg>
 );
 
-export function WorkCard({ project }: { project: Project }) {
+/** order: the card's place in the list, for the single column on phones. frame: the media's aspect ratio. */
+export function WorkCard({ project, order, frame }: { project: Project; order: number; frame: string }) {
   return (
-    <Link href={`/${project.slug}`} className="work-card">
+    <Link href={`/${project.slug}`} className="work-card" style={{ order, '--frame': frame } as CSSProperties}>
       <ClickSpark sparkColor="#14203a" sparkSize={10} sparkRadius={15} sparkCount={7} duration={300}>
-        <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--accent)" style={{ borderRadius: 16 }}>
+        <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--accent)" style={{ borderRadius: 8 }}>
           <ProjectScene project={project} />
         </Cursor>
       </ClickSpark>
       <div className="work-body">
-        <h3 className="work-title">{project.title}</h3>
+        <h3 className="work-title">{project.name}</h3>
         <p className="work-meta">
-          {project.name} · {project.status} {project.year}
+          <span aria-hidden="true">/</span> {project.status} {project.year}
         </p>
       </div>
     </Link>

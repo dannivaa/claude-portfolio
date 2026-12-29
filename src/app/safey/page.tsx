@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import '@/styles/case-study.css';
 import '@/styles/case-story.css';
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
-import { CsFacts, CsHeader, CsHeroMedia, CsLayout, CsSection, CsText, CsVisuals } from '@/components/case-study/CaseStudy';
+import { CsFacts, CsHeader, CsLayout, CsSection, CsText, CsVisuals } from '@/components/case-study/CaseStudy';
 import { getProject } from '@/lib/projects';
 import { CsBars, CsJourney, CsSketches } from '@/components/case-study/CsStory';
 import { SafeyIdentity, SafeyPaywall, SafeyPaywallMatrix, SafeyRevenueChart } from '@/components/case-study/research/SafeyResearch';
@@ -19,13 +18,10 @@ export const metadata: Metadata = {
 export default function SafeyCaseStudy() {
   return (
     <>
-      <Navbar />
-
       <PageTransition>
         <main className="cs-main">
           <CsLayout project={project}>
             <CsHeader project={project} />
-            <CsHeroMedia project={project} />
             <CsFacts
               project={project}
               facts={[
