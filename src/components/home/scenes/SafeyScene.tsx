@@ -126,7 +126,7 @@ const A = '/images/motion/safey';
 
 export function SafeyScene({ project, label }: { project: Project; label: string }) {
   return (
-    <CardScene label={label} stage={project.stage} css={T.css()} className="sfy" width={1500} height={844}>
+    <CardScene label={label} stage={project.stage} css={T.css()} className="sfy" width={1500} height={844} bleed={40}>
       <img className="sfy-bg" src={`${A}/bg.svg`} alt="" />
 
       <div className="sfy-main" style={home}>

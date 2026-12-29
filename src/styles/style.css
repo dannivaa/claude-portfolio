@@ -16,6 +16,7 @@
   --display: var(--text);
 
   --container: 1200px;
+  --page: 1156px;
   --gutter: 32px;
   --section-y: 120px;
   --nav-h: 72px;
@@ -102,9 +103,15 @@ a {
   padding: 0 var(--gutter);
 }
 
-/* Near full-bleed container for the nav, footer and home page (the case studies keep the 1200px reading width) */
+/* Near full-bleed container for the nav, the footer and the case study frame */
 .wrap--wide {
   max-width: 1800px;
+  padding: 0 min(var(--gutter), 24px);
+}
+
+/* Every page's content: one block down the middle, two 570px columns and a 16px gutter */
+.wrap--page {
+  max-width: calc(var(--page) + 2 * min(var(--gutter), 24px));
   padding: 0 min(var(--gutter), 24px);
 }
 
@@ -403,8 +410,8 @@ html[data-boot] .nav {
   gap: 32px;
 }
 
-.work-card--tall .work-stage {
-  aspect-ratio: 570 / 394;
+.work-card .work-stage {
+  aspect-ratio: var(--frame);
 }
 
 .work-card {

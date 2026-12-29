@@ -2,8 +2,9 @@
 /* Narrow left column (back link + contents) beside one column for everything else */
 .cs-layout {
   display: grid;
-  /* The rail sits on the site's left edge. Text and visuals keep a 960px column, centred once there's room */
-  grid-template-columns: max(200px, calc((100% - 960px) / 2 - 40px)) minmax(0, 960px);
+  /* The rail sits on the site's left edge. Text and visuals keep a 960px column that starts on
+     the left edge of the other pages' block once there's room */
+  grid-template-columns: max(200px, calc((100% - var(--page)) / 2 - 40px)) minmax(0, 960px);
   gap: 40px;
 }
 

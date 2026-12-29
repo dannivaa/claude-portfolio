@@ -65,7 +65,7 @@ export default function AboutPage() {
         {/* The home page grid throughout: photo and bio side by side, then each section with its
             heading in the left half and its content from the halfway line, like a CV */}
         <main className="about">
-          <div className="wrap wrap--wide">
+          <div className="wrap wrap--page">
             <h1 className="visually-hidden">About Danylo Ivanov</h1>
 
             <section className="about-intro" aria-label="Bio">

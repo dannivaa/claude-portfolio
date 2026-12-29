@@ -28,7 +28,7 @@ export default function ContactPage() {
       <PageTransition>
         <main className="contact">
           {/* The home page's hero pattern: headline left, the why and the how on its baseline right */}
-          <section className="wrap wrap--wide contact-hero">
+          <section className="wrap wrap--page contact-hero">
             <h1 className="contact-title">
               <span>Got a problem</span>
               <span>worth obsessing over?</span>
@@ -46,8 +46,8 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* Every way to reach me in one row, all of it visible without scrolling */}
-          <section className="wrap wrap--wide" aria-label="Ways to get in touch">
+          {/* The call across the block, the rest in its two columns, all of it visible without scrolling */}
+          <section className="wrap wrap--page" aria-label="Ways to get in touch">
             <ul className="contact-channels">
               <li>
                 <CalBookingLink calLink={CAL_LINK} href={CAL_URL} className="contact-channel">

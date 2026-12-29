@@ -18,11 +18,11 @@ const EXPERIENCE: Job[] = [
 ];
 
 /* Two stacks that fill left, right, left, right. Short and tall cards alternate down each one,
-   so the rows are staggered and every four cards the stacks end level. */
+   so the rows are staggered. Frame heights are Rachel's, for a 570px card. */
 const WORK_COLUMNS = [0, 1].map((c) =>
   PROJECTS.map((project, i) => ({ project, i })).filter(({ i }) => i % 2 === c),
 );
-const isTall = (i: number) => i % 4 === 1 || i % 4 === 2;
+const FRAMES = ['570 / 321', '570 / 449', '570 / 394', '570 / 321'];
 
 export default function Home() {
   return (
@@ -34,7 +34,7 @@ export default function Home() {
           {/* HERO */}
           {/* Headline left, intro right on its baseline: the two-column grid the work below follows */}
           <section className="hero">
-            <div className="wrap wrap--wide hero-grid">
+            <div className="wrap wrap--page hero-grid">
               <h1 className="hero-title">
                 <span className="hero-line">I&rsquo;m Danylo,</span>
                 <span className="hero-line">a product designer</span>
@@ -50,12 +50,12 @@ export default function Home() {
 
           {/* WORK */}
           <section id="projects" className="section work-section" aria-label="Selected work">
-            <div className="wrap wrap--wide">
+            <div className="wrap wrap--page">
               <div className="work-grid">
                 {WORK_COLUMNS.map((column, c) => (
                   <div key={c} className="work-col">
                     {column.map(({ project, i }) => (
-                      <WorkCard key={project.slug} project={project} order={i} tall={isTall(i)} />
+                      <WorkCard key={project.slug} project={project} order={i} frame={FRAMES[i % FRAMES.length]} />
                     ))}
                   </div>
                 ))}
@@ -65,7 +65,7 @@ export default function Home() {
 
           {/* EXPERIENCE: one ruled line per role, the way the work grid captions read */}
           <section id="experience" className="section" aria-labelledby="experience-title">
-            <div className="wrap wrap--wide">
+            <div className="wrap wrap--page">
               <h2 id="experience-title" className="section-title">
                 Experience
               </h2>

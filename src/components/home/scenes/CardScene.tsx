@@ -15,12 +15,15 @@ export function CardScene({
   className,
   width = 1200,
   height = 675,
+  bleed = 0,
   children,
 }: {
   label: string;
   /** The artboard the scene was authored on. */
   width?: number;
   height?: number;
+  /** Artboard px the scene can also show above and below itself, so a tall frame trims less off the sides. */
+  bleed?: number;
   stage: [edge: string, center: string];
   /** The scene's @keyframes, from its timeline. */
   css: string;
@@ -36,7 +39,7 @@ export function CardScene({
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => {
       const { width: w, height: h } = entry.contentRect;
-      const s = Math.max(w / width, h / height);
+      const s = Math.max(w / width, h / (height + 2 * bleed));
       setScale({ s, x: (w - width * s) / 2, y: (h - height * s) / 2 });
     });
     const io = new IntersectionObserver(([entry]) => setPlaying(entry.isIntersecting), { threshold: 0.2 });
@@ -46,7 +49,7 @@ export function CardScene({
       ro.disconnect();
       io.disconnect();
     };
-  }, [width, height]);
+  }, [width, height, bleed]);
 
   return (
     <div
@@ -61,7 +64,7 @@ export function CardScene({
         className={`card-scene${className ? ` ${className}` : ''}`}
         aria-hidden="true"
         data-paused={playing ? undefined : ''}
-        style={{ width, height, transform: scale ? `translate(${scale.x}px, ${scale.y}px) scale(${scale.s})` : 'scale(0)', opacity: scale === null ? 0 : 1 }}
+        style={{ width, height, overflow: bleed ? 'visible' : undefined, transform: scale ? `translate(${scale.x}px, ${scale.y}px) scale(${scale.s})` : 'scale(0)', opacity: scale === null ? 0 : 1 }}
       >
         {children}
       </div>
