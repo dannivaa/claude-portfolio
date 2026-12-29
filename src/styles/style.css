@@ -11,6 +11,8 @@
   --accent: #14203a;
   --accent-hover: #24345a;
   --accent-soft: #e8ebf2;
+  /* The cursor's blue, also used for the selected page or section and the dot beside it. It is the blue at the center of the favicon */
+  --cursor: #3767d7;
 
   --text: var(--ff-geist), 'Helvetica Neue', Arial, sans-serif;
   --display: var(--text);
@@ -384,6 +386,10 @@ html[data-boot] .nav {
   color: var(--accent);
 }
 
+.nav-links a[aria-current] {
+  color: var(--cursor);
+}
+
 /* The dot beside the current link of a side menu, gliding to the next one */
 .side-dot {
   display: none;
@@ -398,7 +404,7 @@ html[data-boot] .nav {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--cursor);
     transform: translateY(calc(var(--i) * var(--side-step)));
     /* Ease-out only: a new target mid-glide must not restart from a standstill */
     transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.2s;
@@ -602,34 +608,76 @@ html[data-boot] .nav {
   height: 600px;
 }
 
-/* Cursor chip that follows the pointer over case study cards */
-.cursor-chip-anchor {
+/* The mouse pointer: a dot in the favicon's blue. Hidden until a mouse moves (DotCursor.tsx).
+   The shape is always the full "View case study" badge, centred on the pointer and clipped
+   down to a dot, so over a case study the dot itself opens into the badge. */
+.dot-cursor {
+  --dot: 10px;
   position: fixed;
-  z-index: 9999;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
   pointer-events: none;
-  transform: translate(0, 28px);
+  visibility: hidden;
 }
 
-.cursor-chip {
+.dot-cursor-shape {
+  position: absolute;
+  padding: 6px 16px;
+  background: var(--cursor);
+  color: #fff;
   font-weight: 500;
   font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  clip-path: inset(calc(50% - var(--dot) / 2) calc(50% - var(--dot) / 2) round 16px);
+  transition: clip-path 0.25s var(--ease);
+}
+
+.dot-cursor-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: var(--chip-bg, var(--ink));
-  color: #fff;
-  line-height: 20px;
-  white-space: nowrap;
-  transform: scale(0);
-  transform-origin: left center;
-  transition: transform 0.1s ease-in;
+  opacity: 0;
+  transition: opacity 0.08s linear;
 }
 
-.cursor-chip.is-in {
-  transform: scale(1);
-  transition: transform 0.16s cubic-bezier(0.34, 1.4, 0.64, 1);
+/* Over a link or while the mouse is pressed: slightly smaller, same color.
+   Pressing a link takes it one step further, so that click shows too. */
+.dot-cursor.is-over-link,
+:root:active .dot-cursor {
+  --dot: 7px;
+}
+
+:root:active .dot-cursor.is-over-link {
+  --dot: 5px;
+}
+
+.dot-cursor.is-badge .dot-cursor-shape {
+  clip-path: inset(0px 0px round 16px);
+  transition-duration: 0.35s;
+}
+
+.dot-cursor.is-badge .dot-cursor-label {
+  opacity: 1;
+  transition: opacity 0.18s linear 0.08s;
+}
+
+.has-dot-cursor .dot-cursor {
+  visibility: visible;
+}
+
+.has-dot-cursor,
+.has-dot-cursor * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-cursor-shape,
+  .dot-cursor .dot-cursor-label {
+    transition: none !important;
+  }
 }
 
 /* ─── EXPERIENCE ──────────────────────────────────────────────────────────── */

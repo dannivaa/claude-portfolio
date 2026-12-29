@@ -9,7 +9,7 @@ const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home
 
 /**
  * Sticky "on this page" list beside the case study article. The section crossing the
- * upper third of the viewport is the current one; its link darkens and the dot glides to it.
+ * upper third of the viewport is the current one; its link turns blue and the dot glides to it.
  * Clicking a link glides to its section rather than jumping.
  */
 export function CsToc({ items }: { items: TocItem[] }) {
