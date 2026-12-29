@@ -15,12 +15,13 @@
 
 /* ─── CASE STUDY: HEADER ──────────────────────────────────────────────────── */
 .cs-head {
-  padding: var(--page-top) 0 40px;
+  padding: var(--page-top) 0 0;
   scroll-margin-top: var(--nav-h);
 }
 
 .cs-title {
   max-width: 900px;
+  margin-top: 40px;
   color: var(--accent);
   font-family: var(--display);
   font-weight: 500;
@@ -30,7 +31,7 @@
   text-wrap: balance;
 }
 
-/* ─── CASE STUDY: FACTS (under the screens) ───────────────────────────────── */
+/* ─── CASE STUDY: FACTS (under the title) ─────────────────────────────────── */
 /* Role / Timeline / Status in one row, then Scope as tags. No rules: spacing,
    mono labels and the project's colour do the separating. */
 .cs-facts {
@@ -265,7 +266,7 @@
 
 .cs-toc {
   position: relative;
-  margin-top: -3px;
+  margin-top: calc((22px - var(--side-step)) / 2);
 }
 
 .cs-toc-list {
@@ -274,11 +275,10 @@
 
 /* Same links as the site navigation, which they stand in for */
 .cs-toc-list a {
-  position: relative;
   display: block;
-  padding: 3px 0;
   font-size: var(--t-xs);
-  line-height: 1.5;
+  line-height: var(--side-step);
+  white-space: nowrap;
   color: var(--muted);
   transition: color 0.15s;
 }
@@ -286,17 +286,6 @@
 .cs-toc-list a:hover,
 .cs-toc-list a[aria-current='location'] {
   color: var(--accent);
-}
-
-.cs-toc-list a[aria-current='location']::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: -11px;
-  width: 4px;
-  height: 4px;
-  margin-top: -2px;
-  background: var(--accent);
 }
 
 .cs-prose {
@@ -441,11 +430,8 @@
 }
 
 @media (max-width: 768px) {
-  .cs-head {
-    padding-bottom: 32px;
-  }
-
   .cs-title {
+    margin-top: 28px;
   }
 
   .cs-facts {

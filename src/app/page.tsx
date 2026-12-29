@@ -1,4 +1,3 @@
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
 import { WorkCard } from '@/components/home/WorkCard';
@@ -27,8 +26,6 @@ const FRAMES = ['570 / 321', '570 / 449', '570 / 394', '570 / 321'];
 export default function Home() {
   return (
     <>
-      <Navbar />
-
       <PageTransition>
         <main>
           {/* HERO */}

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import type { MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
+import { SideDot } from '@/components/SideDot';
 import { PROJECTS } from '@/lib/projects';
 
 // The homepage is the work page, and a case study is part of it
@@ -49,6 +50,7 @@ export default function Navbar() {
         )}
 
         <nav className="nav-links" aria-label="Sections">
+          <SideDot index={WORK_PATHS.has(pathname) ? 0 : ['/about', '/contact'].indexOf(pathname) + 1 || -1} />
           <Link href="/" aria-current={WORK_PATHS.has(pathname) ? 'page' : undefined} onClick={toTopIfHome}>
             Work
           </Link>

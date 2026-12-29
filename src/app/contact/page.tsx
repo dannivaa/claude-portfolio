@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import '@/styles/contact.css';
 import { ArrowUpRight, CalendarDays } from 'lucide-react';
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import { KyivTime } from '@/components/KyivTime';
 import { CalBookingLink } from '@/components/CalBooking';
@@ -23,8 +22,6 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <>
-      <Navbar />
-
       <PageTransition>
         <main className="contact">
           {/* The home page's hero pattern: headline left, the why and the how on its baseline right */}

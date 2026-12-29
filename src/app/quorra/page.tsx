@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import '@/styles/case-study.css';
 import '@/styles/case-story.css';
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
-import { CsFacts, CsFigure, CsHeader, CsHeroMedia, CsLayout, CsNote, CsSection, CsText, CsVisuals } from '@/components/case-study/CaseStudy';
+import { CsFacts, CsFigure, CsHeader, CsLayout, CsNote, CsSection, CsText, CsVisuals } from '@/components/case-study/CaseStudy';
 import { CsBars, CsJourney, CsSketches } from '@/components/case-study/CsStory';
 import { AdminConfirm, AdminMarketMaker, AdminWallets } from '@/components/case-study/admin/AdminConcept';
 import { QuorraOrderView } from '@/components/case-study/research/QuorraResearch';
@@ -20,13 +19,10 @@ export const metadata: Metadata = {
 export default function QuorraCaseStudy() {
   return (
     <>
-      <Navbar />
-
       <PageTransition>
         <main className="cs-main">
           <CsLayout project={project}>
             <CsHeader project={project} />
-            <CsHeroMedia project={project} />
             <CsFacts
               project={project}
               facts={[

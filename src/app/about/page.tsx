@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
 import { CompanyLink } from '@/components/CompanyLink';
@@ -59,8 +58,6 @@ const EXPERIENCE: Job[] = [
 export default function AboutPage() {
   return (
     <>
-      <Navbar />
-
       <PageTransition>
         {/* The home page grid throughout: photo and bio side by side, then each section with its
             heading in the left half and its content from the halfway line, like a CV */}

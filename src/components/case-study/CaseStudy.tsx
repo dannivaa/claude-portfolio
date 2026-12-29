@@ -41,13 +41,19 @@ function Phone({ screen, eager }: { screen: Screen; eager?: boolean }) {
   );
 }
 
-/** The top of the page, first in the contents list: title, animation and facts. */
+/** The top of the page, first in the contents list: animation, title and facts. */
 const OVERVIEW: TocItem = { id: 'overview', label: 'Overview' };
 
-/** The project's name is in the header's breadcrumb and its status in the facts, so only the title shows here. */
+/**
+ * The homepage card's motion loop, then the title under it. The project's name is in the header's
+ * breadcrumb and its status in the facts, so neither repeats here.
+ */
 export function CsHeader({ project }: { project: Project }) {
   return (
     <section id={OVERVIEW.id} className="cs-head">
+      <div className="cs-hero-media">
+        <ProjectScene project={project} />
+      </div>
       <h1 className="cs-title">{project.title}</h1>
     </section>
   );
@@ -88,15 +94,6 @@ export function CsFacts({ project, facts }: { project: Project; facts: Fact[] })
         </div>
       )}
     </section>
-  );
-}
-
-/** The homepage card's motion loop, full width under the title. */
-export function CsHeroMedia({ project }: { project: Project }) {
-  return (
-    <div className="cs-hero-media">
-      <ProjectScene project={project} />
-    </div>
   );
 }
 

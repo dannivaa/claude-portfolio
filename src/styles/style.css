@@ -19,6 +19,8 @@
   /* The block every page's content sits in, and the space kept left of it for the navigation */
   --page: 960px;
   --rail: 208px;
+  /* Distance from one side menu link to the next, in the navigation and the contents lists */
+  --side-step: 36px;
   --gutter: 32px;
   --section-y: 120px;
   --nav-h: 72px;
@@ -385,6 +387,36 @@ html[data-boot] .nav {
   color: var(--accent);
 }
 
+/* The dot beside the current link of a side menu, gliding to the next one */
+.side-dot {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+  .side-dot {
+    position: absolute;
+    top: calc((var(--side-step) - 5px) / 2);
+    left: -13px;
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(calc(var(--i) * var(--side-step)));
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s;
+  }
+
+  .side-dot[data-hidden] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-dot {
+    transition: none;
+  }
+}
+
 /* Desktop, Rachel's way: the name in the corner, the role on the content's left edge, and the
    pages listed down the left side from where the content starts. A case study shows its own
    contents list there instead. */
@@ -407,23 +439,12 @@ html[data-boot] .nav {
     left: 24px;
     flex-direction: column;
     gap: 0;
-    margin: -3px 0 0;
+    margin: calc((22px - var(--side-step)) / 2) 0 0;
   }
 
   .nav-links a {
-    position: relative;
-    padding: 3px 0;
-  }
-
-  .nav-links a[aria-current='page']::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: -11px;
-    width: 4px;
-    height: 4px;
-    margin-top: -2px;
-    background: var(--accent);
+    padding: 0;
+    line-height: var(--side-step);
   }
 
   .nav[data-case] .nav-links {

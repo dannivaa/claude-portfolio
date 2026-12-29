@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
 
 export default function NotFound() {
   return (
     <>
-      <Navbar />
       <PageTransition>
         <main className="nf-main">
           <div className="wrap wrap--page">

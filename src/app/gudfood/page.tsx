@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import '@/styles/case-study.css';
 import '@/styles/case-story.css';
-import Navbar from '@/components/Navbar';
 import { PageTransition } from '@/components/PageTransition';
 import Footer from '@/components/Footer';
-import { CsFacts, CsHeader, CsHeroMedia, CsLayout, CsScreens, CsSection, CsText, CsVisuals, type Screen } from '@/components/case-study/CaseStudy';
+import { CsFacts, CsHeader, CsLayout, CsScreens, CsSection, CsText, CsVisuals, type Screen } from '@/components/case-study/CaseStudy';
 import { CsJourney } from '@/components/case-study/CsStory';
 import { GudFoodAffinity, GudFoodBarriers, GudFoodFeedback, GudFoodLostFeedback } from '@/components/case-study/research/GudFoodResearch';
 import { getProject } from '@/lib/projects';
@@ -21,13 +20,10 @@ const screen = (n: number, alt: string): Screen => ({ src: `/images/GudFood/0${n
 export default function GudFoodCaseStudy() {
   return (
     <>
-      <Navbar />
-
       <PageTransition>
         <main className="cs-main">
           <CsLayout project={project}>
             <CsHeader project={project} />
-            <CsHeroMedia project={project} />
             <CsFacts
               project={project}
               facts={[

@@ -1,12 +1,13 @@
 'use client';
 
+import { SideDot } from '@/components/SideDot';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
 export type TocItem = { id: string; label: string };
 
 /**
  * Sticky "on this page" list beside the case study article. The section crossing the
- * upper third of the viewport is the current one; its link darkens and gets a marker.
+ * upper third of the viewport is the current one; its link darkens and the dot glides to it.
  * Clicking a link glides to its section rather than jumping.
  */
 export function CsToc({ items }: { items: TocItem[] }) {
@@ -54,6 +55,7 @@ export function CsToc({ items }: { items: TocItem[] }) {
 
   return (
     <nav className="cs-toc" aria-label="On this page">
+      <SideDot index={items.findIndex((item) => item.id === active)} />
       <ol className="cs-toc-list">
         {items.map((item) => (
           <li key={item.id}>
