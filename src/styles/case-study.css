@@ -2,9 +2,8 @@
 /* Narrow left column (back link + contents) beside one column for everything else */
 .cs-layout {
   display: grid;
-  /* The rail sits on the site's left edge. Text and visuals keep a 960px column that starts on
-     the left edge of the other pages' block once there's room */
-  grid-template-columns: max(200px, calc((100% - var(--page)) / 2 - 40px)) minmax(0, 960px);
+  /* Contents list on the site's left edge, text and visuals in the same block as every other page */
+  grid-template-columns: max(144px, calc((100% - var(--page)) / 2 - 40px)) minmax(0, var(--page));
   gap: 40px;
 }
 
@@ -24,7 +23,7 @@
   align-items: center;
   gap: 6px;
   font-weight: 500;
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
   color: var(--muted);
   transition: color 0.12s;
 }
@@ -299,9 +298,9 @@
 .cs-toc-list a {
   display: block;
   padding: 5px 0;
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
   line-height: 1.4;
-  color: rgba(18, 18, 18, 0.3);
+  color: var(--muted);
   transition: color 0.2s ease;
 }
 

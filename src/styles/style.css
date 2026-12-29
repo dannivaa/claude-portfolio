@@ -16,7 +16,9 @@
   --display: var(--text);
 
   --container: 1200px;
-  --page: 1156px;
+  /* The block every page's content sits in, and the space kept left of it for the navigation */
+  --page: 960px;
+  --rail: 208px;
   --gutter: 32px;
   --section-y: 120px;
   --nav-h: 72px;
@@ -109,10 +111,13 @@ a {
   padding: 0 min(var(--gutter), 24px);
 }
 
-/* Every page's content: one block down the middle, two 570px columns and a 16px gutter */
+/* Every page's content: one block down the middle, two columns and a 16px gutter.
+   On narrower desktops it moves right to clear the navigation. */
 .wrap--page {
-  max-width: calc(var(--page) + 2 * min(var(--gutter), 24px));
-  padding: 0 min(var(--gutter), 24px);
+  width: min(var(--page), 100% - var(--rail) - 24px);
+  max-width: none;
+  margin-left: max(var(--rail), calc((100% - var(--page)) / 2));
+  padding: 0;
 }
 
 .section {
@@ -265,7 +270,6 @@ html[data-boot] .nav {
   top: 0;
   z-index: 100;
   background: rgba(248, 248, 252, 0.72);
-  border-bottom: 1px solid var(--line);
   /* Prefixed first: the CSS build keeps only the last of the pair, and Chrome and
      Firefox need the standard property */
   -webkit-backdrop-filter: saturate(1.6) blur(20px);
@@ -286,7 +290,7 @@ html[data-boot] .nav {
   align-items: center;
   gap: 12px;
   font-weight: 500;
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
   white-space: nowrap;
 }
 
@@ -298,11 +302,11 @@ html[data-boot] .nav {
   color: var(--accent);
 }
 
-/* Same size and weight as the name and the links, set apart by a dot */
+/* Same size and weight as the name and the links */
 .nav-role {
   display: inline-flex;
   gap: 8px;
-  color: rgba(20, 32, 58, 0.36);
+  color: var(--muted);
 }
 
 .nav-role::before {
@@ -339,14 +343,60 @@ html[data-boot] .nav {
 .nav-links a {
   padding: 10px 16px;
   font-weight: 500;
-  font-size: var(--t-s);
-  color: rgba(20, 32, 58, 0.36);
+  font-size: var(--t-xs);
+  color: var(--muted);
   transition: color 0.15s;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current='page'] {
   color: var(--accent);
+}
+
+/* Desktop, Rachel's way: the name in the corner, the role on the content's left edge, and the
+   pages listed down the left side from where the content starts. A case study shows its own
+   contents list there instead. */
+@media (min-width: 1025px) {
+  .nav-role {
+    position: absolute;
+    top: 0;
+    left: max(var(--rail), calc((100% - var(--page)) / 2));
+    align-items: center;
+    height: var(--nav-h);
+  }
+
+  .nav-role::before {
+    content: none;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(var(--nav-h) + var(--page-top));
+    left: 24px;
+    flex-direction: column;
+    gap: 0;
+    margin: -3px 0 0;
+  }
+
+  .nav-links a {
+    position: relative;
+    padding: 3px 0;
+  }
+
+  .nav-links a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -11px;
+    width: 4px;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--accent);
+  }
+
+  .nav[data-case] .nav-links {
+    display: none;
+  }
 }
 
 /* ─── HERO ────────────────────────────────────────────────────────────────── */
@@ -374,7 +424,7 @@ html[data-boot] .nav {
 
 .hero-lede {
   max-width: 560px;
-  font-size: var(--t-m);
+  font-size: var(--t-s);
   line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
@@ -432,7 +482,7 @@ html[data-boot] .nav {
 .work-title {
   font-family: var(--text);
   font-weight: 500;
-  font-size: var(--t-m);
+  font-size: var(--t-s);
   line-height: 1.4;
   letter-spacing: -0.02em;
 }
@@ -442,7 +492,7 @@ html[data-boot] .nav {
   display: none;
 }
 
-@container (min-width: 560px) {
+@container (min-width: 460px) {
   .work-slash {
     display: inline;
   }
@@ -450,7 +500,7 @@ html[data-boot] .nav {
 
 .work-meta {
   flex-shrink: 0;
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
   color: var(--muted);
 }
 
@@ -542,17 +592,17 @@ html[data-boot] .nav {
 /* ─── EXPERIENCE ──────────────────────────────────────────────────────────── */
 .xp-list {
   list-style: none;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 /* Period · company | role · link: the role starts on the work grid's right column (50% + half the gutter) */
 .xp-row {
   display: grid;
-  grid-template-columns: 200px calc(50% - 240px) minmax(0, 1fr);
+  grid-template-columns: 120px calc(50% - 160px) minmax(0, 1fr);
   align-items: baseline;
   gap: 24px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .xp-when {
@@ -563,7 +613,7 @@ html[data-boot] .nav {
 
 .xp-org {
   font-weight: 500;
-  font-size: var(--t-m);
+  font-size: var(--t-s);
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
@@ -754,7 +804,7 @@ html[data-boot] .nav {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
   line-height: 1.4;
 }
 
@@ -769,10 +819,16 @@ html[data-boot] .nav {
 }
 
 .connect-meta-value {
-  color: var(--ink);
+  color: inherit;
 }
 
 .connect-link {
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.connect-link:hover,
+.connect-link:focus-visible {
   color: var(--ink);
 }
 
@@ -930,6 +986,12 @@ html[data-boot] .nav {
     display: none;
   }
 
+  .wrap--page {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 var(--gutter);
+  }
+
   :root {
     --gutter: 24px;
     --section-y: 96px;
@@ -937,11 +999,6 @@ html[data-boot] .nav {
     --t-xl: 36px;
     --t-l: 26px;
     --t-m: 18px;
-  }
-
-  /* Narrower year column, so company and field stay on one line; the role keeps its 50% start */
-  .xp-row {
-    grid-template-columns: 120px calc(50% - 160px) minmax(0, 1fr);
   }
 
   .hero-grid {
@@ -1064,7 +1121,6 @@ html[data-boot] .nav {
   .xp-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
-    padding: 18px 0;
   }
 
   .xp-when {

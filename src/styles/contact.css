@@ -27,7 +27,7 @@
 
 .contact-lede {
   max-width: 560px;
-  font-size: var(--t-m);
+  font-size: var(--t-s);
   line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
@@ -138,9 +138,6 @@
 .contact-channel:hover .contact-arrow {
   color: var(--accent);
   transform: translate(2px, -2px);
-}
-
-@media (max-width: 1024px) {
 }
 
 @media (max-width: 768px) {

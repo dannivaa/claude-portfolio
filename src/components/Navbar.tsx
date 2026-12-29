@@ -7,7 +7,8 @@ import { usePathname } from 'next/navigation';
 import { PROJECTS } from '@/lib/projects';
 
 // The homepage is the work page, and a case study is part of it
-const WORK_PATHS = new Set(['/', ...PROJECTS.map((p) => `/${p.slug}`)]);
+const CASE_PATHS = new Set(PROJECTS.map((p) => `/${p.slug}`));
+const WORK_PATHS = new Set(['/', ...CASE_PATHS]);
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -22,7 +23,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="nav" style={{ viewTransitionName: 'site-header' }}>
+    <header className="nav" data-case={CASE_PATHS.has(pathname) ? '' : undefined} style={{ viewTransitionName: 'site-header' }}>
       <div className="wrap wrap--wide">
         <Link href="/" className="nav-brand" onClick={toTopIfHome}>
           <span className="nav-avatar">

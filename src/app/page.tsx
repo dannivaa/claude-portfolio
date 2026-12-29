@@ -18,7 +18,7 @@ const EXPERIENCE: Job[] = [
 ];
 
 /* Two stacks that fill left, right, left, right. Short and tall cards alternate down each one,
-   so the rows are staggered. Frame heights are Rachel's, for a 570px card. */
+   so the rows are staggered. Frame shapes are Rachel's. */
 const WORK_COLUMNS = [0, 1].map((c) =>
   PROJECTS.map((project, i) => ({ project, i })).filter(({ i }) => i % 2 === c),
 );
@@ -63,7 +63,7 @@ export default function Home() {
             </div>
           </section>
 
-          {/* EXPERIENCE: one ruled line per role, the way the work grid captions read */}
+          {/* EXPERIENCE: one row per role, set apart by space */}
           <section id="experience" className="section" aria-labelledby="experience-title">
             <div className="wrap wrap--page">
               <h2 id="experience-title" className="section-title">
