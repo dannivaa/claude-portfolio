@@ -29,10 +29,10 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Beside the header, not in it: the header's view-transition-name cuts anything inside it off
-          from the page behind, and a blur in there has nothing to blur */}
+      {/* Beside the header, not in it: while the header fades in on first load, a blur inside it
+          has nothing to blur */}
       <div className="nav-veil" aria-hidden="true" />
-      <header className="nav" data-case={project ? '' : undefined} style={{ viewTransitionName: 'site-header' }}>
+      <header className="nav" data-case={project ? '' : undefined}>
         <div className="wrap wrap--wide">
           {/* The name and the way back share one spot and blur into each other, so both stay mounted */}
           <div className="nav-swap" data-off={project ? '' : undefined}>
