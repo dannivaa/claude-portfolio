@@ -576,46 +576,43 @@ html[data-boot] .nav {
 }
 
 /* ─── EXPERIENCE ──────────────────────────────────────────────────────────── */
-/* Rachel's list: the year, then the company with the role in grey under it. The heading takes
-   the left column and the list the right, as on About. */
-.xp {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 16px;
-}
-
 .xp-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
 }
 
+/* Period · company | role · platform: the role starts on the work grid's right column (50% + half the gutter) */
 .xp-row {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  column-gap: 20px;
-  font-size: var(--t-s);
-  line-height: 1.5;
-}
-
-.xp-when,
-.xp-role,
-.xp-org span {
-  font-weight: 400;
-  color: var(--muted);
+  grid-template-columns: 120px calc(50% - 160px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 24px;
 }
 
 .xp-when {
+  font-size: var(--t-s);
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .xp-org {
   font-weight: 500;
+  font-size: var(--t-s);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
-.xp-org .company-link:not(:hover, :focus-visible) {
-  text-decoration-color: transparent;
+.xp-role {
+  font-size: var(--t-s);
+  color: var(--muted);
+}
+
+/* Company field rides the name in the role line's muted grey, at body weight so the name still leads */
+.xp-org span {
+  font-weight: 400;
+  color: var(--muted);
 }
 
 /* Company names in Experience, here and on About: a faint underline marks the link, hover brings the brand's colour */
@@ -1098,9 +1095,22 @@ html[data-boot] .nav {
     font-size: 22px;
   }
 
-  .xp {
-    grid-template-columns: 1fr;
-    row-gap: 0;
+  .xp-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .xp-when {
+    grid-column: 1 / -1;
+  }
+
+  .xp-org {
+    grid-row: 2;
+  }
+
+  .xp-role {
+    grid-column: 1;
+    grid-row: 3;
   }
 }
 

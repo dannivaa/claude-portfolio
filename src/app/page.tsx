@@ -6,14 +6,15 @@ import { CompanyLink } from '@/components/CompanyLink';
 import type { Company } from '@/lib/companies';
 import { PROJECTS } from '@/lib/projects';
 
-type Job = { company: Company; role: string; platform: string; period: string };
+/** field: what the company does, so a recruiter knows the domain without looking it up. */
+type Job = { company: Company; field: string; role: string; platform: string; period: string };
 
 /** Years only, no months. Keep roles and years in step with the About page, the CV and LinkedIn. */
 const EXPERIENCE: Job[] = [
-  { company: 'Homecrowd', role: 'Product Designer', platform: 'iOS', period: '2026' },
-  { company: 'Lyxonn', role: 'Product Designer & UX/UI Designer', platform: 'Mobile & desktop', period: '2024 – 2026' },
-  { company: 'GudFood Home', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
-  { company: 'Skvot', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
+  { company: 'Homecrowd', field: 'Sports-fan rewards', role: 'Product Designer', platform: 'iOS', period: '2026' },
+  { company: 'Lyxonn', field: 'Crypto & fintech', role: 'Product Designer & UX/UI Designer', platform: 'Mobile & desktop', period: '2024 – 2026' },
+  { company: 'GudFood Home', field: 'Food delivery', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
+  { company: 'Skvot', field: 'Edtech', role: 'UX/UI Designer', platform: 'iOS', period: '2024' },
 ];
 
 /* Two stacks that fill left, right, left, right. Short and tall cards alternate down each one,
@@ -62,9 +63,9 @@ export default function Home() {
             </div>
           </section>
 
-          {/* EXPERIENCE: the year, then company and role */}
+          {/* EXPERIENCE: one row per role, set apart by space */}
           <section id="experience" className="section" aria-labelledby="experience-title">
-            <div className="wrap wrap--page xp">
+            <div className="wrap wrap--page">
               <h2 id="experience-title" className="section-title">
                 Experience
               </h2>
@@ -72,12 +73,12 @@ export default function Home() {
                 {EXPERIENCE.map((job) => (
                   <li key={job.company} className="xp-row">
                     <p className="xp-when">{job.period}</p>
-                    <div>
-                      <h3 className="xp-org">
-                        <CompanyLink name={job.company} /> <span>· {job.platform}</span>
-                      </h3>
-                      <p className="xp-role">{job.role}</p>
-                    </div>
+                    <h3 className="xp-org">
+                      <CompanyLink name={job.company} /> <span>· {job.field}</span>
+                    </h3>
+                    <p className="xp-role">
+                      {job.role} <span>· {job.platform}</span>
+                    </p>
                   </li>
                 ))}
               </ol>
