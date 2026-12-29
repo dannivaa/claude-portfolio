@@ -46,7 +46,7 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* The call across the block, the rest in its two columns, all of it visible without scrolling */}
+          {/* Three cards, then two, all of it visible without scrolling */}
           <section className="wrap wrap--page" aria-label="Ways to get in touch">
             <ul className="contact-channels">
               <li>

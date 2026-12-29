@@ -65,17 +65,29 @@
   content: '· ';
 }
 
-/* Channels: the call across the block, the rest in its two columns */
+/* Channels: three cards in the first row, two in the second */
 .contact-channels {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
   margin-top: 72px;
   list-style: none;
 }
 
-.contact-channels li:first-child {
-  grid-column: 1 / -1;
+.contact-channels li {
+  grid-column: span 2;
+  container-type: inline-size;
+}
+
+.contact-channels li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+/* A narrow card gives the arrow's room to the text, so the email never gets cut */
+@container (max-width: 300px) {
+  .contact-channels .contact-arrow {
+    display: none;
+  }
 }
 
 .contact-channel {
@@ -138,6 +150,21 @@
 .contact-channel:hover .contact-arrow {
   color: var(--accent);
   transform: translate(2px, -2px);
+}
+
+@media (max-width: 1024px) {
+  .contact-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-channels li,
+  .contact-channels li:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .contact-channels li:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 768px) {

@@ -184,6 +184,10 @@
   overflow: hidden;
 }
 
+.cs-hero-media .work-stage {
+  border-radius: inherit;
+}
+
 /* ─── CASE STUDY: SECTIONS (label, statement headline, text, points) ──────── */
 .cs-section {
   padding-top: 112px;

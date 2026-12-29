@@ -19,14 +19,13 @@ export function WorkCard({ project, order, frame }: { project: Project; order: n
   return (
     <Link href={`/${project.slug}`} className="work-card" style={{ order, '--frame': frame } as CSSProperties}>
       <ClickSpark sparkColor="#14203a" sparkSize={10} sparkRadius={15} sparkCount={7} duration={300}>
-        <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--accent)" style={{ borderRadius: 16 }}>
+        <Cursor name="View case study" customSVG={eyeIcon} cursorColor="var(--accent)" style={{ borderRadius: 8 }}>
           <ProjectScene project={project} />
         </Cursor>
       </ClickSpark>
       <div className="work-body">
         <h3 className="work-title">{project.title}</h3>
         <p className="work-meta">
-          <span className="work-slash" aria-hidden="true">/ </span>
           {project.name} · {project.status} {project.year}
         </p>
       </div>

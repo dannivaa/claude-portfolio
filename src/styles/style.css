@@ -30,8 +30,8 @@
   --t-xl: 40px;
   --t-l: 28px;
   --t-m: 19px;
-  --t-s: 16px;
-  --t-xs: 14px;
+  --t-s: 17px;
+  --t-xs: 15px;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -470,13 +470,10 @@ html[data-boot] .nav {
   gap: 8px;
 }
 
-/* One caption line under the card: title, then project, status and year */
+/* Caption under the card: the title, then project, status and year in grey */
 .work-body {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 6px;
-  container-type: inline-size;
+  flex-direction: column;
 }
 
 .work-title {
@@ -485,17 +482,6 @@ html[data-boot] .nav {
   font-size: var(--t-s);
   line-height: 1.4;
   letter-spacing: -0.02em;
-}
-
-/* The slash only shows where the caption is sure to stay on one line */
-.work-slash {
-  display: none;
-}
-
-@container (min-width: 460px) {
-  .work-slash {
-    display: inline;
-  }
 }
 
 .work-meta {
@@ -508,7 +494,7 @@ html[data-boot] .nav {
 .work-stage {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
   background: radial-gradient(70% 95% at 50% 50%, var(--stage-center), var(--stage-edge));
   isolation: isolate;
@@ -590,47 +576,46 @@ html[data-boot] .nav {
 }
 
 /* ─── EXPERIENCE ──────────────────────────────────────────────────────────── */
+/* Rachel's list: the year, then the company with the role in grey under it. The heading takes
+   the left column and the list the right, as on About. */
+.xp {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
 .xp-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
-/* Period · company | role · link: the role starts on the work grid's right column (50% + half the gutter) */
 .xp-row {
   display: grid;
-  grid-template-columns: 120px calc(50% - 160px) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 24px;
+  grid-template-columns: 104px minmax(0, 1fr);
+  column-gap: 20px;
+  font-size: var(--t-s);
+  line-height: 1.5;
+}
+
+.xp-when,
+.xp-role,
+.xp-org span {
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .xp-when {
-  font-size: var(--t-s);
-  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .xp-org {
   font-weight: 500;
-  font-size: var(--t-s);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
 }
 
-.xp-role {
-  font-size: var(--t-s);
-  color: var(--ink-2);
-}
-
-.xp-role span {
-  color: var(--muted);
-}
-
-/* Company field rides the name in the role line's muted grey, at body weight so the name still leads */
-.xp-org span {
-  font-weight: 400;
-  color: var(--muted);
+.xp-org .company-link:not(:hover, :focus-visible) {
+  text-decoration-color: transparent;
 }
 
 /* Company names in Experience, here and on About: a faint underline marks the link, hover brings the brand's colour */
@@ -998,7 +983,6 @@ html[data-boot] .nav {
     --page-top: 56px;
     --t-xl: 36px;
     --t-l: 26px;
-    --t-m: 18px;
   }
 
   .hero-grid {
@@ -1049,7 +1033,7 @@ html[data-boot] .nav {
     --t-xl: 32px;
     --t-l: 22px;
     --t-m: 17px;
-    --t-s: 15px;
+    --t-s: 16px;
   }
 
   .nav-links {
@@ -1094,10 +1078,6 @@ html[data-boot] .nav {
     display: contents;
   }
 
-  .work-stage {
-    border-radius: 12px;
-  }
-
 
   .site-footer {
     padding: 56px 0 8px;
@@ -1118,25 +1098,10 @@ html[data-boot] .nav {
     font-size: 22px;
   }
 
-  .xp-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
+  .xp {
+    grid-template-columns: 1fr;
+    row-gap: 0;
   }
-
-  .xp-when {
-    grid-column: 1 / -1;
-  }
-
-  .xp-org {
-    grid-row: 2;
-  }
-
-
-  .xp-role {
-    grid-column: 1;
-    grid-row: 3;
-  }
-
 }
 
 @media (max-width: 480px) {
