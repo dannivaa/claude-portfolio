@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 const CLICKABLE = 'a[href], button:not(:disabled), summary, label, [role="button"]';
 
 /**
- * The favicon's dot in place of the mouse pointer. It grows and turns see-through over
+ * A dot in the favicon's blue in place of the mouse pointer. It shrinks slightly over
  * anything clickable. The system pointer is only hidden once a mouse has moved, so touch
  * screens and pages without JavaScript never lose it, and it comes back over embeds,
  * which don't report the mouse to the page.

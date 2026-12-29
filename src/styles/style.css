@@ -666,7 +666,7 @@ html[data-boot] .nav {
   height: 600px;
 }
 
-/* The mouse pointer: the favicon's dot, same gradient. Hidden until a mouse moves (DotCursor.tsx). */
+/* The mouse pointer: a dot in the favicon's blue. Hidden until a mouse moves (DotCursor.tsx). */
 .dot-cursor {
   position: fixed;
   top: 0;
@@ -676,41 +676,21 @@ html[data-boot] .nav {
   visibility: hidden;
 }
 
-.dot-cursor::before,
-.dot-cursor::after {
+.dot-cursor::before {
   content: '';
   position: absolute;
   width: 14px;
   height: 14px;
   margin: -7px 0 0 -7px;
   border-radius: 50%;
-  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
-}
-
-.dot-cursor::before {
-  background: radial-gradient(circle closest-side, #3767d7, #15203a);
-  /* Invisible on the page background, keeps the dot readable on dark screens and buttons */
-  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
-}
-
-/* Over a link the dot opens into a see-through circle of the gradient's blue, so the label
-   stays readable. The gradient itself turns grey when it's made transparent. */
-.dot-cursor::after {
   background: #3767d7;
-  opacity: 0;
+  opacity: 0.6;
+  transition: transform 0.2s var(--ease);
 }
 
-.dot-cursor.is-over-link::before,
-.dot-cursor.is-over-link::after {
-  transform: scale(2.4);
-}
-
+/* Over a link: slightly smaller, same color and opacity */
 .dot-cursor.is-over-link::before {
-  opacity: 0;
-}
-
-.dot-cursor.is-over-link::after {
-  opacity: 0.3;
+  transform: scale(0.7);
 }
 
 .has-dot-cursor .dot-cursor {
@@ -723,8 +703,7 @@ html[data-boot] .nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot-cursor::before,
-  .dot-cursor::after {
+  .dot-cursor::before {
     transition: none;
   }
 }
